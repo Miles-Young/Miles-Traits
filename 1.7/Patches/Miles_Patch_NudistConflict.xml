@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 生成特性时只检查候选特性的 conflictingTraits，因此需双向写入互斥关系 -->
+<Patch>
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationConditional">
+				<xpath>Defs/TraitDef[defName="Nudist"]/conflictingTraits/li[normalize-space(text())="Miles_CoveringDoctrine"]</xpath>
+				<match Class="PatchOperationSequence">
+					<operations/>
+				</match>
+				<nomatch Class="PatchOperationConditional">
+					<xpath>Defs/TraitDef[defName="Nudist"]/conflictingTraits</xpath>
+					<match Class="PatchOperationAdd">
+						<xpath>Defs/TraitDef[defName="Nudist"]/conflictingTraits</xpath>
+						<value>
+							<li>Miles_CoveringDoctrine</li>
+						</value>
+					</match>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>Defs/TraitDef[defName="Nudist"]</xpath>
+						<value>
+							<conflictingTraits>
+								<li>Miles_CoveringDoctrine</li>
+							</conflictingTraits>
+						</value>
+					</nomatch>
+				</nomatch>
+			</li>
+		</operations>
+	</Operation>
+</Patch>

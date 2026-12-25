@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 裹身主义：原版裸体主义（Nudist）的对位特性，仅影响心情 -->
+	<TraitDef>
+		<defName>Miles_CoveringDoctrine</defName>
+		<commonality>0.7</commonality>
+		<degreeDatas>
+			<li>
+				<label>裹身主义</label>
+				<description>{PAWN_nameDef}认为衣物与遮蔽是体面和秩序的象征，赤身露体会让{PAWN_pronoun}坐立难安。{PAWN_pronoun}并不排斥穿衣，反而会在衣衫妥帖时感到踏实自在。\n\n&lt;color=#00FF00&gt; - 穿戴遮蔽衣物时心情 +5\n - 裸露时额外心情 -8（与原版裸露心情叠加）&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>Nudist</li>
+		</conflictingTraits>
+	</TraitDef>
+</Defs>

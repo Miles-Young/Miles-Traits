@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Miles' Traits</name>
+	<author>Miles</author>
+	<packageId>Miles.Traits</packageId>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<description>Adds the "Covering Doctrine" trait: the opposite of the vanilla Nudist trait. Covered colonists feel decent and reassured (+5 mood), while being uncovered adds extra discomfort (-8 mood, stacking with the vanilla naked thought).</description>
+</ModMetaData>

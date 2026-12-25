@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 复用原版 ThoughtWorker_NudistNude：与原版裸体主义完全相同的裸体判定 -->
+	<ThoughtDef>
+		<defName>Miles_CoveringDoctrine_Clothed</defName>
+		<workerClass>ThoughtWorker_NudistNude</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<invert>true</invert>
+		<requiredTraits>
+			<li>Miles_CoveringDoctrine</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>衣着得体</label>
+				<description>我穿戴整齐，感到安心而体面。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>Miles_CoveringDoctrine_Naked</defName>
+		<workerClass>ThoughtWorker_NudistNude</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<requiredTraits>
+			<li>Miles_CoveringDoctrine</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>暴露不安</label>
+				<description>就这样露着身体让我浑身不自在，简直无地自容。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>
