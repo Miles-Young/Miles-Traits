@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Miles_NaturalLeader.degreeDatas.0.label>natural leader</Miles_NaturalLeader.degreeDatas.0.label>
+	<Miles_NaturalLeader.degreeDatas.0.description>{PAWN_nameDef} has a natural presence that steadies and inspires those nearby. Others are more inclined to trust and admire {PAWN_objective}.\n\n&lt;color=#00FF00&gt; - +6 mood to other colonists on the same map\n - +25 opinion of {PAWN_objective} from other colonists on the same map\n - -12 mood to other colonists on the same map for 6 days if {PAWN_pronoun} dies\n - Aura inactive while downed or in mental break; multiple leaders do not stack&lt;/color&gt;</Miles_NaturalLeader.degreeDatas.0.description>
+</LanguageData>

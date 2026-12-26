@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 领袖气质：鼓舞同地图其他殖民者，并赢得他们的敬佩 -->
+	<TraitDef>
+		<defName>Miles_NaturalLeader</defName>
+		<commonality>0.4</commonality>
+		<degreeDatas>
+			<li>
+				<label>领袖气质</label>
+				<description>{PAWN_nameDef}天生具有号召力，能让身边的人感到安心与振奋。众人也更愿意追随和敬佩{PAWN_objective}。\n\n&lt;color=#00FF00&gt; - 同地图其他殖民者心情 +6\n - 同地图其他殖民者对{PAWN_objective}好感 +25\n - 若{PAWN_pronoun}身故，同地图其他殖民者心情 -12 持续 6 天\n - 倒地或精神崩溃时光环失效；多名领袖不叠加&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+</Defs>

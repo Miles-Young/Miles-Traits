@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 复用原版时间窗 worker：与 NightOwl 相同判定，仅通过 requiredTraits 限定为本特性 -->
+	<ThoughtDef>
+		<defName>Miles_EarlyBird_Day</defName>
+		<workerClass>ThoughtWorker_IsDayForNightOwl</workerClass>
+		<requiredTraits>
+			<li>Miles_EarlyBird</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>日间振奋</label>
+				<description>白天清醒让我感觉精神饱满。</description>
+				<baseMoodEffect>12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>Miles_EarlyBird_Night</defName>
+		<workerClass>ThoughtWorker_IsNightForNightOwl</workerClass>
+		<requiredTraits>
+			<li>Miles_EarlyBird</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>夜间困倦</label>
+				<description>这么晚还没睡，我又困又烦。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

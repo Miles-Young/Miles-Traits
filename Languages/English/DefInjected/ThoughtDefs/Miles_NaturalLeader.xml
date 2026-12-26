@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Miles_NaturalLeader_Mood.stages.0.label>inspired by a leader</Miles_NaturalLeader_Mood.stages.0.label>
+	<Miles_NaturalLeader_Mood.stages.0.description>Having a capable leader nearby makes me feel more at ease.</Miles_NaturalLeader_Mood.stages.0.description>
+	<Miles_NaturalLeader_Opinion.stages.0.label>natural leader</Miles_NaturalLeader_Opinion.stages.0.label>
+	<Miles_NaturalLeader_DeathMourning.stages.0.label>lost a leader</Miles_NaturalLeader_DeathMourning.stages.0.label>
+	<Miles_NaturalLeader_DeathMourning.stages.0.description>A leader is gone. The colony feels like it lost its anchor.</Miles_NaturalLeader_DeathMourning.stages.0.description>
+</LanguageData>

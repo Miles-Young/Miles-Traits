@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- 生成特性时只检查候选特性的 conflictingTraits，因此需双向写入互斥关系 -->
+<Patch>
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationConditional">
+				<xpath>Defs/TraitDef[defName="NightOwl"]/conflictingTraits/li[normalize-space(text())="Miles_EarlyBird"]</xpath>
+				<match Class="PatchOperationSequence">
+					<operations/>
+				</match>
+				<nomatch Class="PatchOperationConditional">
+					<xpath>Defs/TraitDef[defName="NightOwl"]/conflictingTraits</xpath>
+					<match Class="PatchOperationAdd">
+						<xpath>Defs/TraitDef[defName="NightOwl"]/conflictingTraits</xpath>
+						<value>
+							<li>Miles_EarlyBird</li>
+						</value>
+					</match>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>Defs/TraitDef[defName="NightOwl"]</xpath>
+						<value>
+							<conflictingTraits>
+								<li>Miles_EarlyBird</li>
+							</conflictingTraits>
+						</value>
+					</nomatch>
+				</nomatch>
+			</li>
+		</operations>
+	</Operation>
+</Patch>

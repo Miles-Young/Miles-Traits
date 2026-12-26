@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 领袖光环：同地图存在任一合格领袖时给予其他殖民者一份心情加成，不叠加 -->
+	<ThoughtDef>
+		<defName>Miles_NaturalLeader_Mood</defName>
+		<workerClass>MilesTraits.ThoughtWorker_MilesNaturalLeaderMood</workerClass>
+		<stages>
+			<li>
+				<label>领袖鼓舞</label>
+				<description>有领袖在身边，我感到更安心。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 他人对领袖本人的好感 -->
+	<ThoughtDef>
+		<defName>Miles_NaturalLeader_Opinion</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>MilesTraits.ThoughtWorker_MilesNaturalLeaderOpinion</workerClass>
+		<stages>
+			<li>
+				<label>领袖气质</label>
+				<baseOpinionOffset>25</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 领袖身故哀悼：由 Harmony 挂钩死亡思绪时施加，持续 6 天 -->
+	<ThoughtDef>
+		<defName>Miles_NaturalLeader_DeathMourning</defName>
+		<durationDays>6</durationDays>
+		<stackLimit>5</stackLimit>
+		<stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+		<nullifyingTraits>
+			<li>Psychopath</li>
+			<li>Bloodlust</li>
+		</nullifyingTraits>
+		<stages>
+			<li>
+				<label>领袖逝去</label>
+				<description>一位领袖离开了我们，营地仿佛失去了主心骨。</description>
+				<baseMoodEffect>-12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

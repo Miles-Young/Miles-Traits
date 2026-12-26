@@ -7,4 +7,14 @@
 		<li>1.7</li>
 	</supportedVersions>
 	<description>Adds the "Covering Doctrine" trait: the opposite of the vanilla Nudist trait. Covered colonists feel decent and reassured (+5 mood), while being uncovered adds extra discomfort (-8 mood, stacking with the vanilla naked thought).</description>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>brrainz.harmony</li>
+	</loadAfter>
 </ModMetaData>
