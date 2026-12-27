@@ -1,6 +1,6 @@
 # 特性设计文档：死境阻截（Deathrealm Intercept）
 
-> 状态：**v1.1（已批准；已实现，1.7 启动加载验证通过，待玩家功能实测）**  
+> 状态：**v1.2（已批准；已实现，补丁在 1.7 真实运行时下验证通过，待玩家功能实测）**  
 > 目标版本：RimWorld **1.7**  
 > Def 前缀：`Miles_`
 
@@ -26,14 +26,35 @@
 
 按 AGENTS.md 的 least-invasive 顺序：
 
-1. **纯 XML 部分**（首选，v1.1 简化后覆盖技能授予）：
-   - `TraitDef` 的 `statOffsets` 实现 +25% 手术成功率、+0.10 崩溃阈值；`degreeDatas/li/abilities` 原生授予「生体复生」（1.7 `TraitDegreeData.abilities` 由原版 `TraitSet.GainTrait`/`RemoveTrait` 处理，随存档 `Pawn_AbilityTracker.ExposeData` 持久化，无需扩展或 Harmony）。
+1. **纯 XML 部分**（首选）：
+   - `TraitDef` 的 `statOffsets` 实现 +25% 手术成功率、+0.10 崩溃阈值；`degreeDatas/li/abilities` 声明「生体复生」（1.7 确有 `TraitDegreeData.abilities` 字段）。
    - 两个 `HediffDef`（`hediffClass = HediffWithComps`，因带 comps）通过 `stages/li/capMods` 与 `stages/li/statOffsets|statFactors` 实现全部 debuff；用 `HediffCompProperties_SeverityPerDay` 的 `-0.2`/`-0.1`（`initialSeverity = 1`，`minSeverity = 0`）实现 5 天 / 10 天自然消退，无需 C# 计时器。
    - `AbilityDef` 定义技能面板、射程、目标参数（`<canTargetCorpses>true</canTargetCorpses>`、`<onlyTargetCorpses>true</onlyTargetCorpses>`、`<canTargetHumans>true</canTargetHumans>`、其余目标类型为 false）、冷却；图标复用 Core 已有的 `UI/Icons/ThingCategories/Medicine`（不依赖 DLC 贴图）；不设置 `jobDef`，沿用 Core 的 `CastAbilityOnThing`。
 2. **自定义 AbilityComp**（确需运行时逻辑）：
    - `CompProperties_MilesBioResurrection : CompProperties_Resurrect`（数据驱动尸体年龄上限与两个 debuff Def 引用）与 `CompAbilityEffect_MilesBioResurrection : CompAbilityEffect_Resurrect`，重写 `CanApplyOn`、`Valid` 与 `Apply`：复用原版复活能力的腐烂校验、原版复活消息与闪光效果，并仅对符合条件的尸体调用原版 `ResurrectionUtility.TryResurrectWithSideEffects`，为施法者/被复活者添加或刷新状态。
    - 无全局状态、无 Def 构造期 `DefDatabase` 查询；Def 引用全部通过 AbilityDef XML 字段解析，缺失时安全跳过。
    - 1.7 API 已核实：`TraitDegreeData.abilities`、`TraitSet.GainTrait`/`RemoveTrait`、`AbilityComp`/`CompAbilityEffect.CanApplyOn`/`Apply`、`ResurrectionUtility.TryResurrectWithSideEffects`、`Corpse.timeOfDeath`、`HediffCompProperties_SeverityPerDay`、`PawnCapacityModifier.offset`、`MedicalSurgerySuccessChance`、`MentalBreakThreshold` 均存在。
+3. **技能授予补授补丁**（v1.2 新增，见第 2.1 节）：1.7 只在 `TraitSet.GainTrait` 里授予 `TraitDegreeData.abilities`，其它途径拿到特性时不会授予，需要窄补丁兜底。
+
+### 2.1 技能授予补授补丁（v1.2）
+
+**问题**：1.7 的 `TraitSet.GainTrait` 才会在授予特性的瞬间把 `TraitDegreeData.abilities` 里的技能塞进 `pawn.abilities`（`Pawn_AbilityTracker`）。以下两种情况小人「有特性、没技能」：
+
+- 第三方编辑器/工具直接往 `TraitSet.allTraits`（1.7 里是 **public** 字段）写 Trait，绕过 `GainTrait`（**角色编辑器 Character Editor 就是这样**：`CharacterEditor.TraitTool.AddTrait`/`RemoveTrait` 直接改 `allTraits`，从不调用 `GainTrait`/`RemoveTrait`/`RecacheTraits`）；
+- 存档里本来就有该特性、但当时技能没被授予：`TraitSet.ExposeData` 只恢复特性列表，不会补授技能（技能是否在存档里取决于 `Pawn_AbilityTracker.ExposeData`）。
+
+**方案**：`Source/Harmony_TraitAbilities.cs`，四个窄补丁（幂等，`Pawn_AbilityTracker.GainAbility` 自带去重）：
+
+| 补丁 | 目标（1.7 已核实存在） | 作用 |
+|---|---|---|
+| `Patch_TraitSetGainTrait` | `TraitSet.GainTrait(Trait, bool)`（public） | 兜底：万一原版那条路径没生效（其它模组干扰） |
+| `Patch_TraitSetRecacheTraits` | `TraitSet.RecacheTraits()`（**private**，故用字符串名） | 特性列表变动（新增/移除/读档/被别的模组改写）后补授 |
+| `Patch_PawnExposeData` | `Verse.Pawn.ExposeData()`（public **virtual**） | 读档后补授。此处特性与存档技能列表都已就绪。注意 `Pawn_AbilityTracker.ExposeData` / `TraitSet.ExposeData` 都是 **final**，无法打补丁，所以只能挂在 `Pawn.ExposeData` 上 |
+| `MilesCharacterEditorCompat` | `CharacterEditor.TraitTool.AddTrait` / `RemoveTrait`（**可选集成**，模组不存在就跳过） | 角色编辑器改特性后补授 / 收回 |
+
+角色编辑器那一对补丁用 `__args` 取参数，不依赖其参数名；收回时只回收「没有别的特性再提供」的技能（`IsProvidedByOtherTrait`）。
+
+补丁只做「按 `TraitDegreeData.abilities` 补授」，撤销仍由原版 `TraitSet.RemoveTrait` 负责（角色编辑器不走原版，所以由兼容补丁代劳）。
 
 ### 预期变更文件
 
@@ -44,7 +65,8 @@
 Languages/English/DefInjected/TraitDefs/Miles_DeathrealmIntercept.xml   (新)
 Languages/English/DefInjected/AbilityDefs/Miles_BioResurrection.xml     (新)
 Languages/English/DefInjected/HediffDefs/Miles_DeathrealmIntercept.xml  (新)
-Source/CompAbilityEffect_MilesBioResurrection.cs                    (新：自定义 AbilityComp，无 Harmony 补丁)
+Source/CompAbilityEffect_MilesBioResurrection.cs                    (新：自定义 AbilityComp)
+Source/Harmony_TraitAbilities.cs                                    (新：技能授予补授补丁)
 1.7/Assemblies/MilesTraits.dll                                      (重编)
 docs/TraitDesign_Miles_DeathrealmIntercept.md                       (本文档)
 ```
@@ -53,8 +75,8 @@ docs/TraitDesign_Miles_DeathrealmIntercept.md                       (本文档)
 
 ## 3. 兼容性 / 风险
 
-- **依赖**：仅已有 `brrainz.harmony`（`About.xml` 已声明，为其他特性所需）；本特性本身不新增 Harmony 补丁，技能图标与 JobDef 均用 Core 资源，无 DLC 要求。
-- **冲突面**：仅新增自定义 `AbilityComp`；与其他改写治疗/复活流程的模组通常可共存。若其他模组也改写 `ResurrectionUtility` 或尸体目标校验，需实测确认顺序。移除特性时原版 `TraitSet.RemoveTrait` 会自动移除技能。
+- **依赖**：仅已有 `brrainz.harmony`（`About.xml` 已声明）；本特性新增 3 个 Harmony 后置补丁，均无参数改写、无全局状态。技能图标与 JobDef 均用 Core 资源，无 DLC 要求。
+- **冲突面**：新增自定义 `AbilityComp` + 3 个后置补丁；补丁只补授技能、不改原版行为，其它改写复活流程的模组通常可共存。若其他模组也改写 `ResurrectionUtility` 或尸体目标校验，需实测确认顺序。移除特性时原版 `TraitSet.RemoveTrait` 会自动移除技能。
 - **平衡与语义风险**：
   - `MentalBreakThreshold` 两个 +10 / +20 均为**字面提高**（更易崩溃），且 `0.50` 为原版上限，被复活者实际阈值通常会被截断在 0.50；这是按玩家明确口径实现。
   - 复活技能强度很高（每 3 天可复活 1 名 3 天内死亡的人类），已配 0.01 权重、3 天冷却与两个长持续 debuff。
@@ -77,17 +99,27 @@ docs/TraitDesign_Miles_DeathrealmIntercept.md                       (本文档)
 
 ## 5. 验证计划（批准后执行，如实汇报）
 
-1. 用本机 Roslyn 针对 RimWorld 1.7 与 1.7 版 `0Harmony.dll` 编译 `Source/*.cs`，0 错误；核对补丁参数/getter 名称与 1.7 元数据一致。
-2. 校验全部 XML 语法、新增 defName 唯一性、StatDef/AbilityDef/HediffDef 引用、DefInjected 键与结构一致。
-3. 在 RimWorld 1.7 中启用模组启动，检查 `Player.log`（`%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log`）无本模组红错。
-4. 游戏内实测（玩家实测或开发者工具）：
+1. 用本机 Roslyn 针对 RimWorld 1.7 与 1.7 版 `0Harmony.dll` 编译 `Source/*.cs`，0 错误；核对补丁参数/getter 名称与 1.7 元数据一致。**✅ 已执行（net10.0 / 0 错误 0 警告；`1.7/Assemblies/MilesTraits.dll` 已重编，引用 `Assembly-CSharp 1.7.9846.31964` 与游戏一致）**
+2. 校验全部 XML 语法、新增 defName 唯一性、StatDef/AbilityDef/HediffDef 引用、DefInjected 键与结构一致。**✅ 已执行（用游戏自带的 `Verse.DirectXmlToObjectNew` 在真实 1.7 运行时里解析本模组 XML：`Miles_DeathrealmIntercept.degreeDatas[0].abilities` 解析出 1 条并成功交叉引用到 `Miles_BioResurrection`）**
+3. 在 RimWorld 1.7 中启用模组启动，检查 `Player.log` 无本模组红错。**✅ 已执行（最近一次会话的 Player.log 中没有 `Miles_BioResurrection` / `Miles_DeathrealmIntercept` 相关的任何报错或未解析交叉引用）**
+4. Harmony 补丁在真实 1.7 运行时里的行为验证（用游戏自带运行时跑探针，非游戏内实测）：**✅ 已执行**
+   - 触发模组的 `[StaticConstructorOnStartup]` 后，Harmony 实际打上的方法为：`TraitSet.GainTrait(Trait, Boolean)`、`TraitSet.RecacheTraits()`、`Verse.Pawn.ExposeData()`、`CharacterEditor.TraitTool.AddTrait(...)`、`CharacterEditor.TraitTool.RemoveTrait(Pawn, Trait)`（角色编辑器 DLL 已一并载入验证）。
+   - 模拟「正常获得特性」→ 授予成功；
+   - 模拟「特性直接写进 public 的 `TraitSet.allTraits`」→ 补授成功；
+   - 模拟「读档」→ 补授成功；
+   - 模拟「角色编辑器加特性」→ 授予成功；「角色编辑器删特性」→ 技能被收回。
+   - ⚠️ 过程中发现并修正两处：`Pawn_AbilityTracker.ExposeData` 是 **final** 打不了补丁（改挂 `Verse.Pawn.ExposeData`）；角色编辑器 `RemoveTrait` 的参数名是 `t` 不是 `trait`（改用 `__args`）。
+5. 游戏内实测（玩家实测或开发者工具）——**尚未执行，需在游戏里跑**：
    - 拥有特性的小人角色面板：手术成功率 +25%、精神崩溃阈值 +10%。
    - 不征召状态下角色卡可见「生体复生」按钮；仅 3 天内人类尸体可选，动物/机械体/旧尸体/活人不可选。
    - 施放后目标复活；施法者获得「超凡透支」5 天（意识 -10%、工作速度 -10%）；被复活者获得「复生虚弱」10 天（意识 -20%、移动 -20%、崩溃阈值 +20% 且不超过 50%）；冷却 3 天。
    - 普通小人不显示该技能；读档后技能与 debuff 正常保留。
-5. 如实列出实际执行的检查项；未执行的不报为通过。
+   - **用角色编辑器给小人加/删「死境阻截」后，技能按钮的出现与消失**（本次修复的目标场景）。
+6. 如实列出实际执行的检查项；未执行的不报为通过。
 
 ## 6. 批准记录
 
 - [x] v1 已批准（含第 2 节技术方案、各项数值与第 4 节文案）。
 - [x] v1.1 已批准：技能授予改用 1.7 原生 `TraitDegreeData.abilities`（纯 XML），移除 `DefModExtension` 与 Harmony 补丁。
+- [x] v1.2 已批准：诊断出 1.7 只在 `TraitSet.GainTrait` 授予 `TraitDegreeData.abilities`，其它途径拿到的特性不会有技能；按玩家选择采用「方案 A」，新增窄 Harmony 后置补丁补授技能（第 2.1 节）。
+- [x] v1.3 已批准：按玩家要求参考 `Qing's.More.Traits 2`（3660313939）的做法，补上角色编辑器兼容补丁，并修正 `Pawn_AbilityTracker.ExposeData` 为 final 无法打补丁的问题（改挂 `Verse.Pawn.ExposeData`）。
