@@ -6,7 +6,7 @@
 		<label>生体复生</label>
 		<description>指定一具 3 天内死亡的人类尸体，将其复活。施法者将承受「超凡透支」，被复活者将承受「复生虚弱」。</description>
 		<iconPath>UI/Icons/ThingCategories/Medicine</iconPath>
-		<cooldownTicksRange>180000</cooldownTicksRange>
+		<cooldownTicksRange>2400000</cooldownTicksRange>
 		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
 		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
 		<showPsycastEffects>false</showPsycastEffects>

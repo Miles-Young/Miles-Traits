@@ -1,3 +1,4 @@
+using MilesTraits;
 using RimWorld;
 using Verse;
 
@@ -57,23 +58,9 @@ public class CompAbilityEffect_MilesBioResurrection : CompAbilityEffect_Resurrec
 		if (pawn.Dead)
 			return;
 
-		ApplyOrRefresh(pawn, BioProps.revivedHediff);
+		MilesHediffUtility.ApplyOrRefresh(pawn, BioProps.revivedHediff);
 		Pawn caster = parent?.pawn;
 		if (caster != null)
-			ApplyOrRefresh(caster, BioProps.casterHediff);
-	}
-
-	private static void ApplyOrRefresh(Pawn pawn, HediffDef def)
-	{
-		if (pawn == null || def == null || pawn.Dead || pawn.health == null || pawn.health.hediffSet == null)
-			return;
-
-		Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def, false);
-		if (existing != null)
-		{
-			existing.Severity = def.initialSeverity;
-			return;
-		}
-		pawn.health.AddHediff(def);
+			MilesHediffUtility.ApplyOrRefresh(caster, BioProps.casterHediff);
 	}
 }

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 肢体再生：随机为目标复原一个缺失的肢体或器官 -->
+	<AbilityDef>
+		<defName>Miles_LimbRegeneration</defName>
+		<label>肢体再生</label>
+		<description>指定一名仍有肢体或器官缺失的小人，随机为其再生一个缺失部位。施法者将承受「超凡透支」，被再生者将承受「新生组织」。</description>
+		<iconPath>UI/Icons/ThingCategories/Medicine</iconPath>
+		<cooldownTicksRange>900000</cooldownTicksRange>
+		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<showPsycastEffects>false</showPsycastEffects>
+		<aiCanUse>false</aiCanUse>
+		<hostile>false</hostile>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<canUseAoeToGetTargets>false</canUseAoeToGetTargets>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<range>9.9</range>
+			<warmupTime>2</warmupTime>
+			<requireLineOfSight>false</requireLineOfSight>
+			<targetParams>
+				<canTargetLocations>false</canTargetLocations>
+				<canTargetSelf>false</canTargetSelf>
+				<canTargetPawns>true</canTargetPawns>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetItems>false</canTargetItems>
+				<canTargetAnimals>false</canTargetAnimals>
+				<canTargetHumans>true</canTargetHumans>
+				<canTargetMechs>false</canTargetMechs>
+				<canTargetSubhumans>false</canTargetSubhumans>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="CompProperties_MilesLimbRegeneration">
+				<casterHediff>Miles_Overexertion</casterHediff>
+				<targetHediff>Miles_NewlyGrownTissue</targetHediff>
+			</li>
+		</comps>
+	</AbilityDef>
+</Defs>

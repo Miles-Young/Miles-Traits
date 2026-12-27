@@ -1,6 +1,6 @@
 # 特性设计文档：死境阻截（Deathrealm Intercept）
 
-> 状态：**v1.3（已批准；已实现，补丁在 1.7 真实运行时下验证通过，待玩家功能实测）**  
+> 状态：**v1.4（已批准；已实现，补丁在 1.7 真实运行时下验证通过，待玩家功能实测）**  
 > 目标版本：RimWorld **1.7**  
 > Def 前缀：`Miles_`
 
@@ -13,7 +13,7 @@
 | 特性名 | `死境阻截` / `deathrealm interceptor` | `defName = Miles_DeathrealmIntercept`，`commonality = 0.01` |
 | 正面属性 | 手术成功率 | `statOffsets MedicalSurgerySuccessChance 0.25`（加算 +25 个百分点） |
 | 混合属性 | 精神崩溃阈值 | `statOffsets MentalBreakThreshold 0.10`（字面 +10 个百分点；原版语义为**更容易**精神崩溃，0.35 → 0.45，属玩家明确要求的正负混合设计） |
-| 主动技能 | `生体复生` / `bio-resurrection` | 指定 3 天内死亡的人类尸体并复活；射程 9.9 格；冷却 3 天（180000 ticks）；不征召也可使用；AI 不自动施放 |
+| 主动技能 | `生体复生` / `bio-resurrection` | 指定 3 天内死亡的人类尸体并复活；射程 9.9 格；冷却 **40 天**（2400000 ticks）；不征召也可使用；AI 不自动施放 |
 | 释放代价 | 负面状态 `超凡透支` / `overexertion` | 施加于施法者，持续 **5 天**；意识 -10%（`capMods Consciousness offset -0.10`）、工作速度 -10%（`statFactors WorkSpeedGlobal 0.9`） |
 | 接受代价 | 负面状态 `复生虚弱` / `resurrection weakness` | 施加于被复活者，持续 **10 天**；意识 -20%（`capMods Consciousness offset -0.20`）、移动速度 -20%（`statFactors MoveSpeed 0.8`）、精神崩溃阈值 +20 个百分点（`statOffsets MentalBreakThreshold 0.20`，原版上限 0.50 截断） |
 
@@ -79,14 +79,14 @@ docs/TraitDesign_Miles_DeathrealmIntercept.md                       (本文档)
 - **冲突面**：新增自定义 `AbilityComp` + 4 处补丁；补丁只补授/收回技能、不改原版行为，其它改写复活流程的模组通常可共存。若其他模组也改写 `ResurrectionUtility` 或尸体目标校验，需实测确认顺序。移除特性时原版 `TraitSet.RemoveTrait` 会自动移除技能；角色编辑器不走原版，由兼容补丁代劳。
 - **平衡与语义风险**：
   - `MentalBreakThreshold` 两个 +10 / +20 均为**字面提高**（更易崩溃），且 `0.50` 为原版上限，被复活者实际阈值通常会被截断在 0.50；这是按玩家明确口径实现。
-  - 复活技能强度很高（每 3 天可复活 1 名 3 天内死亡的人类），已配 0.01 权重、3 天冷却与两个长持续 debuff。
+  - 复活技能强度很高（每 40 天可复活 1 名 3 天内死亡的人类），已配 0.01 权重、40 天冷却与两个长持续 debuff。
   - 5/10 天 debuff 用 severity 衰减显示倒计时；如果其他模组修改了 severity 规则，时长可能受影响。
 - **存档兼容**：无新增持久组件或全局状态；技能与 hediff 均由原版 `ExposeData` 存档。特性被移除时技能随之收回（原版 `TraitSet.RemoveTrait` 或角色编辑器兼容补丁）；只有「特性在、但技能从未被授予」的旧存档会在读档时由 `Pawn.ExposeData` 补丁补上。
 
 ## 4. 文案草案（待批准）
 
 **特性 `Miles_DeathrealmIntercept`**
-- 中文：`死境阻截` / `{PAWN_nameDef}游走于生死之间，能以惊人的成功率完成手术，甚至把刚逝去的人从死境拉回。\\n\\n<color=#00FF00> - 手术成功率 +25%\\n - 主动技能：生体复生（复活 3 天内死亡的人类，冷却 3 天）\\n - 施法者获得「超凡透支」5 天，被复活者获得「复生虚弱」10 天\\n\\n<color=#FF7070> - 精神崩溃阈值 +10%（更易精神崩溃）</color></color>`
+- 中文：`死境阻截` / `{PAWN_nameDef}游走于生死之间，能以惊人的成功率完成手术，甚至把刚逝去的人从死境拉回。\\n\\n<color=#00FF00> - 手术成功率 +25%\\n - 主动技能：生体复生（复活 3 天内死亡的人类，冷却 40 天）\\n - 施法者获得「超凡透支」5 天，被复活者获得「复生虚弱」10 天\\n\\n<color=#FF7070> - 精神崩溃阈值 +10%（更易精神崩溃）</color></color>`
 - 英文：`deathrealm interceptor` / `{PAWN_nameDef} walks the border between life and death, performing surgery with uncanny success and sometimes pulling the recently departed back from the brink.\\n\\n<color=#00FF00> - +25% surgery success chance\\n - Active ability: bio-resurrection (revive a human who died within 3 days; 3-day cooldown)\\n - Caster gains overexertion for 5 days; the revived pawn gains resurrection weakness for 10 days\\n\\n<color=#FF7070> - +10% mental break threshold (more prone to mental breaks)</color></color>`
 
 **技能 `Miles_BioResurrection`**
@@ -112,7 +112,7 @@ docs/TraitDesign_Miles_DeathrealmIntercept.md                       (本文档)
 5. 游戏内实测（玩家实测或开发者工具）——**尚未执行，需在游戏里跑**：
    - 拥有特性的小人角色面板：手术成功率 +25%、精神崩溃阈值 +10%。
    - 不征召状态下角色卡可见「生体复生」按钮；仅 3 天内人类尸体可选，动物/机械体/旧尸体/活人不可选。
-   - 施放后目标复活；施法者获得「超凡透支」5 天（意识 -10%、工作速度 -10%）；被复活者获得「复生虚弱」10 天（意识 -20%、移动 -20%、崩溃阈值 +20% 且不超过 50%）；冷却 3 天。
+   - 施放后目标复活；施法者获得「超凡透支」5 天（意识 -10%、工作速度 -10%）；被复活者获得「复生虚弱」10 天（意识 -20%、移动 -20%、崩溃阈值 +20% 且不超过 50%）；冷却 40 天。
    - 普通小人不显示该技能；读档后技能与 debuff 正常保留。
    - **用角色编辑器给小人加/删「死境阻截」后，技能按钮的出现与消失**（本次修复的目标场景）。
 6. 如实列出实际执行的检查项；未执行的不报为通过。
@@ -123,3 +123,4 @@ docs/TraitDesign_Miles_DeathrealmIntercept.md                       (本文档)
 - [x] v1.1 已批准：技能授予改用 1.7 原生 `TraitDegreeData.abilities`（纯 XML），移除 `DefModExtension` 与 Harmony 补丁。
 - [x] v1.2 已批准：诊断出 1.7 只在 `TraitSet.GainTrait` 授予 `TraitDegreeData.abilities`，其它途径拿到的特性不会有技能；按玩家选择采用「方案 A」，新增窄 Harmony 后置补丁补授技能（第 2.1 节）。
 - [x] v1.3 已批准：按玩家要求参考 `Qing's.More.Traits 2`（3660313939）的做法，补上角色编辑器兼容补丁，并修正 `Pawn_AbilityTracker.ExposeData` 为 final 无法打补丁的问题（改挂 `Verse.Pawn.ExposeData`）。
+- [x] v1.4 已批准：按玩家要求把「生体复生」冷却由 3 天改为 **40 天**（180000 → 2400000 ticks），中英文描述同步更新。

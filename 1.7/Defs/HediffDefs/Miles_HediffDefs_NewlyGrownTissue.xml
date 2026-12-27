@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 新生组织：被再生者的代价，持续 10 天（severity 1 → 0，-0.1/天） -->
+	<HediffDef>
+		<defName>Miles_NewlyGrownTissue</defName>
+		<label>新生组织</label>
+		<description>新生的组织尚未成熟：休克阈值 -10%，移动速度 -25%，持续 10 天。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>1</maxSeverity>
+		<isBad>true</isBad>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-0.1</severityPerDay>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<statOffsets>
+					<PainShockThreshold>-0.10</PainShockThreshold>
+				</statOffsets>
+				<statFactors>
+					<MoveSpeed>0.75</MoveSpeed>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>
