@@ -1,6 +1,6 @@
 # 特性设计文档：死境阻截（Deathrealm Intercept）
 
-> 状态：**v1.2（已批准；已实现，补丁在 1.7 真实运行时下验证通过，待玩家功能实测）**  
+> 状态：**v1.3（已批准；已实现，补丁在 1.7 真实运行时下验证通过，待玩家功能实测）**  
 > 目标版本：RimWorld **1.7**  
 > Def 前缀：`Miles_`
 
@@ -34,9 +34,9 @@
    - `CompProperties_MilesBioResurrection : CompProperties_Resurrect`（数据驱动尸体年龄上限与两个 debuff Def 引用）与 `CompAbilityEffect_MilesBioResurrection : CompAbilityEffect_Resurrect`，重写 `CanApplyOn`、`Valid` 与 `Apply`：复用原版复活能力的腐烂校验、原版复活消息与闪光效果，并仅对符合条件的尸体调用原版 `ResurrectionUtility.TryResurrectWithSideEffects`，为施法者/被复活者添加或刷新状态。
    - 无全局状态、无 Def 构造期 `DefDatabase` 查询；Def 引用全部通过 AbilityDef XML 字段解析，缺失时安全跳过。
    - 1.7 API 已核实：`TraitDegreeData.abilities`、`TraitSet.GainTrait`/`RemoveTrait`、`AbilityComp`/`CompAbilityEffect.CanApplyOn`/`Apply`、`ResurrectionUtility.TryResurrectWithSideEffects`、`Corpse.timeOfDeath`、`HediffCompProperties_SeverityPerDay`、`PawnCapacityModifier.offset`、`MedicalSurgerySuccessChance`、`MentalBreakThreshold` 均存在。
-3. **技能授予补授补丁**（v1.2 新增，见第 2.1 节）：1.7 只在 `TraitSet.GainTrait` 里授予 `TraitDegreeData.abilities`，其它途径拿到特性时不会授予，需要窄补丁兜底。
+3. **技能授予补授补丁**（v1.2 新增，v1.3 补上角色编辑器兼容，见第 2.1 节）：1.7 只在 `TraitSet.GainTrait` 里授予 `TraitDegreeData.abilities`，其它途径拿到特性时不会授予，需要窄补丁兜底。
 
-### 2.1 技能授予补授补丁（v1.2）
+### 2.1 技能授予补授补丁（v1.2 / v1.3）
 
 **问题**：1.7 的 `TraitSet.GainTrait` 才会在授予特性的瞬间把 `TraitDegreeData.abilities` 里的技能塞进 `pawn.abilities`（`Pawn_AbilityTracker`）。以下两种情况小人「有特性、没技能」：
 
@@ -75,13 +75,13 @@ docs/TraitDesign_Miles_DeathrealmIntercept.md                       (本文档)
 
 ## 3. 兼容性 / 风险
 
-- **依赖**：仅已有 `brrainz.harmony`（`About.xml` 已声明）；本特性新增 3 个 Harmony 后置补丁，均无参数改写、无全局状态。技能图标与 JobDef 均用 Core 资源，无 DLC 要求。
-- **冲突面**：新增自定义 `AbilityComp` + 3 个后置补丁；补丁只补授技能、不改原版行为，其它改写复活流程的模组通常可共存。若其他模组也改写 `ResurrectionUtility` 或尸体目标校验，需实测确认顺序。移除特性时原版 `TraitSet.RemoveTrait` 会自动移除技能。
+- **依赖**：仅已有 `brrainz.harmony`（`About.xml` 已声明）；本特性新增 4 处 Harmony 补丁（3 处特性授予补授 + 1 处角色编辑器可选集成），均无参数改写、无全局状态。技能图标与 JobDef 均用 Core 资源，无 DLC 要求。
+- **冲突面**：新增自定义 `AbilityComp` + 4 处补丁；补丁只补授/收回技能、不改原版行为，其它改写复活流程的模组通常可共存。若其他模组也改写 `ResurrectionUtility` 或尸体目标校验，需实测确认顺序。移除特性时原版 `TraitSet.RemoveTrait` 会自动移除技能；角色编辑器不走原版，由兼容补丁代劳。
 - **平衡与语义风险**：
   - `MentalBreakThreshold` 两个 +10 / +20 均为**字面提高**（更易崩溃），且 `0.50` 为原版上限，被复活者实际阈值通常会被截断在 0.50；这是按玩家明确口径实现。
   - 复活技能强度很高（每 3 天可复活 1 名 3 天内死亡的人类），已配 0.01 权重、3 天冷却与两个长持续 debuff。
   - 5/10 天 debuff 用 severity 衰减显示倒计时；如果其他模组修改了 severity 规则，时长可能受影响。
-- **存档兼容**：无新增持久组件或全局状态；技能与 hediff 均由原版 `ExposeData` 存档。若在 dev 模式移除该特性，已授予的技能不会自动撤销（可后续按需补充）。
+- **存档兼容**：无新增持久组件或全局状态；技能与 hediff 均由原版 `ExposeData` 存档。特性被移除时技能随之收回（原版 `TraitSet.RemoveTrait` 或角色编辑器兼容补丁）；只有「特性在、但技能从未被授予」的旧存档会在读档时由 `Pawn.ExposeData` 补丁补上。
 
 ## 4. 文案草案（待批准）
 
