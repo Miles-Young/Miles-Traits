@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Miles_Overexertion.label>overexertion</Miles_Overexertion.label>
+	<Miles_Overexertion.description>Overexertion from casting: consciousness -10%, work speed -10%, lasts 5 days.</Miles_Overexertion.description>
+	<Miles_ResurrectionWeakness.label>resurrection weakness</Miles_ResurrectionWeakness.label>
+	<Miles_ResurrectionWeakness.description>Weak after resurrection: consciousness -20%, moving -20%, +20% mental break threshold, lasts 10 days.</Miles_ResurrectionWeakness.description>
+</LanguageData>

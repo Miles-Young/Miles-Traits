@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 生体复生：仅可指定 3 天内死亡的人类尸体，冷却 3 天 -->
+	<AbilityDef>
+		<defName>Miles_BioResurrection</defName>
+		<label>生体复生</label>
+		<description>指定一具 3 天内死亡的人类尸体，将其复活。施法者将承受「超凡透支」，被复活者将承受「复生虚弱」。</description>
+		<iconPath>UI/Icons/ThingCategories/Medicine</iconPath>
+		<cooldownTicksRange>180000</cooldownTicksRange>
+		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<showPsycastEffects>false</showPsycastEffects>
+		<aiCanUse>false</aiCanUse>
+		<hostile>false</hostile>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<canUseAoeToGetTargets>false</canUseAoeToGetTargets>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<range>9.9</range>
+			<warmupTime>2</warmupTime>
+			<requireLineOfSight>false</requireLineOfSight>
+			<targetParams>
+				<canTargetLocations>false</canTargetLocations>
+				<canTargetSelf>false</canTargetSelf>
+				<canTargetPawns>false</canTargetPawns>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetItems>false</canTargetItems>
+				<canTargetCorpses>true</canTargetCorpses>
+				<onlyTargetCorpses>true</onlyTargetCorpses>
+				<canTargetAnimals>false</canTargetAnimals>
+				<canTargetHumans>true</canTargetHumans>
+				<canTargetMechs>false</canTargetMechs>
+				<canTargetSubhumans>false</canTargetSubhumans>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="CompProperties_MilesBioResurrection">
+				<maxCorpseAgeTicks>108000</maxCorpseAgeTicks>
+				<casterHediff>Miles_Overexertion</casterHediff>
+				<revivedHediff>Miles_ResurrectionWeakness</revivedHediff>
+			</li>
+		</comps>
+	</AbilityDef>
+</Defs>

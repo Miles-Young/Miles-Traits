@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 超凡透支：施法者代价，持续 5 天（severity 1 → 0，-0.2/天） -->
+	<HediffDef>
+		<defName>Miles_Overexertion</defName>
+		<label>超凡透支</label>
+		<description>施法后的超凡透支：意识 -10%，工作速度 -10%，持续 5 天。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>1</maxSeverity>
+		<isBad>true</isBad>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-0.2</severityPerDay>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.1</offset>
+					</li>
+				</capMods>
+				<statFactors>
+					<WorkSpeedGlobal>0.9</WorkSpeedGlobal>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- 复生虚弱：被复活者代价，持续 10 天（severity 1 → 0，-0.1/天） -->
+	<HediffDef>
+		<defName>Miles_ResurrectionWeakness</defName>
+		<label>复生虚弱</label>
+		<description>刚刚复生，身体虚弱：意识 -20%，移动速度 -20%，精神崩溃阈值 +20%，持续 10 天。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>1</maxSeverity>
+		<isBad>true</isBad>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-0.1</severityPerDay>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.2</offset>
+					</li>
+				</capMods>
+				<statFactors>
+					<MoveSpeed>0.8</MoveSpeed>
+				</statFactors>
+				<statOffsets>
+					<MentalBreakThreshold>0.20</MentalBreakThreshold>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>
