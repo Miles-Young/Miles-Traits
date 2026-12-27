@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Miles_MiracleDoctor.degreeDatas.0.label>miracle doctor</Miles_MiracleDoctor.degreeDatas.0.label>
+	<Miles_MiracleDoctor.degreeDatas.0.description>{PAWN_nameDef} has a nearly miraculous gift for healing, tending wounds with remarkable speed and skill. Sometimes, a treated wound simply closes on its own.\n\n&lt;color=#00FF00&gt; - +30% medical tend speed\n - +30% medical tend quality\n - 25% chance for each treated wound to heal instantly (non-permanent injuries only)&lt;/color&gt;</Miles_MiracleDoctor.degreeDatas.0.description>
+</LanguageData>

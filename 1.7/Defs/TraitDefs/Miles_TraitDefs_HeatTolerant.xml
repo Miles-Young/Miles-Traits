@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 耐热体质：提升舒适温度上限（安全温度上限随原版联动同步提升） -->
+	<TraitDef>
+		<defName>Miles_HeatTolerant</defName>
+		<commonality>2.0</commonality>
+		<degreeDatas>
+			<li>
+				<label>耐热体质</label>
+				<description>{PAWN_nameDef}对高温格外耐受，在炎热环境里依然保持舒适。\n\n&lt;color=#00FF00&gt; - 舒适温度上限 +10°C&lt;/color&gt;</description>
+				<statOffsets>
+					<ComfyTemperatureMax>10</ComfyTemperatureMax>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+</Defs>

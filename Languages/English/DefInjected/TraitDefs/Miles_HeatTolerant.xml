@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Miles_HeatTolerant.degreeDatas.0.label>heat tolerant</Miles_HeatTolerant.degreeDatas.0.label>
+	<Miles_HeatTolerant.degreeDatas.0.description>{PAWN_nameDef} handles heat unusually well and stays comfortable in hot weather.\n\n&lt;color=#00FF00&gt; - +10°C to max comfortable temperature&lt;/color&gt;</Miles_HeatTolerant.degreeDatas.0.description>
+</LanguageData>
