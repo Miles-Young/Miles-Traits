@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Miles_MistTouchedScholar.label>anomaly-touched scholar</Miles_MistTouchedScholar.label>
+	<Miles_MistTouchedScholar.letterLabel>A scholar touched by the anomaly is approaching your colony.</Miles_MistTouchedScholar.letterLabel>
+	<Miles_MistTouchedScholar.letterPrompt>A scholar slouches in front of you, mist seeping from beneath twisted scars; only {PAWN_possessive} eyes still seem alive. {PAWN_pronoun} says {PAWN_pronoun} was marked by something and needs a place to stay. {PAWN_pronoun}'s tone leaves no room for refusal.</Miles_MistTouchedScholar.letterPrompt>
+</LanguageData>

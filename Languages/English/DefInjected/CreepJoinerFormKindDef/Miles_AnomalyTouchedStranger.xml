@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<LanguageData>
-	<Miles_AnomalyTouchedStranger.label>anomaly-touched stranger</Miles_AnomalyTouchedStranger.label>
-	<Miles_AnomalyTouchedStranger.letterLabel>A stranger touched by the anomaly is approaching your colony.</Miles_AnomalyTouchedStranger.letterLabel>
-	<Miles_AnomalyTouchedStranger.letterPrompt>A stranger walks up with slow steps, mist seeping from beneath leathery skin. {PAWN_pronoun} says {PAWN_pronoun} was marked by something and needs a place to stay. {PAWN_pronoun}'s tone leaves no room for refusal.</Miles_AnomalyTouchedStranger.letterPrompt>
-</LanguageData>

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<LanguageData>
-	<Miles_AnomalyTouched.label>anomaly-touched</Miles_AnomalyTouched.label>
-	<Miles_AnomalyTouched.letterExtra>{PAWN_nameDef} carries the mark of the anomaly: mist coils around {PAWN_objective}, and there is hunger in the way {PAWN_pronoun} looks at corpses. {PAWN_pronoun} says the anomaly left a mark on {PAWN_objective}.</Miles_AnomalyTouched.letterExtra>
-</LanguageData>

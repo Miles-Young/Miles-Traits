@@ -1,25 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 怪奇盟友：被异象触碰的同伴。加入时携带本模组的异象特性（迷雾之主 + 厄兆胃口） -->
-	<CreepJoinerBenefitDef MayRequire="Ludeon.RimWorld.Anomaly">
-		<defName>Miles_AnomalyTouched</defName>
-		<label>异象触碰</label>
-		<canOccurRandomly>false</canOccurRandomly>
-		<letterExtra>{PAWN_nameDef}身上残留着异象的气息：迷雾在{PAWN_objective}周身缠绕，而{PAWN_pronoun}望向尸骸的目光里带着饥渴。{PAWN_pronoun}说，异象在{PAWN_pronoun}身上留下了印记。</letterExtra>
-		<traits>
-			<Miles_Anomaly_MistLord/>
-			<Miles_Anomaly_HarbingerAppetite/>
-		</traits>
-	</CreepJoinerBenefitDef>
-
+	<!-- 异象学者：携带「迷雾之主」Miles_Anomaly_MistLord -->
 	<!-- 继承原版抽象基类「BaseCreepJoinerKind」（Verse 的 XML 继承只接受带 Name= 的抽象父节点，具体 Def 不能当父节点）；
-	     外观、头部与随身物品沿用原版「粗糙的陌生人」LeatheryStranger 的配置 -->
+	     头部与服装沿用原版「黑暗学者」DarkScholar 的配置 -->
 	<CreepJoinerFormKindDef ParentName="BaseCreepJoinerKind" MayRequire="Ludeon.RimWorld.Anomaly">
-		<defName>Miles_AnomalyTouchedStranger</defName>
-		<label>被异象触碰的陌生人</label>
+		<defName>Miles_MistTouchedScholar</defName>
+		<label>异象学者</label>
 		<weight>1</weight>
-		<letterLabel>一个被异象触碰的陌生人正接近你的殖民地。</letterLabel>
-		<letterPrompt>一个陌生人拖着缓慢的步伐走近，皮革般的皮肤下渗出不属于这个世界的雾气。{PAWN_pronoun}说自己被某种东西标记了，需要一处容身之所。{PAWN_pronoun}的语气不容拒绝。</letterPrompt>
+		<letterLabel>一个被异象触碰的学者正接近你的殖民地。</letterLabel>
+		<letterPrompt>一个学者弓着背站在你面前，纹身的伤疤下渗出不属于这个世界的雾气，只有{PAWN_possessive}眼睛还像是活的。{PAWN_pronoun}说自己被某种东西标记了，需要一处容身之所。{PAWN_pronoun}的语气不容拒绝。</letterPrompt>
+		<minGenerationAge>40</minGenerationAge>
+		<maxGenerationAge>70</maxGenerationAge>
+		<forcedHeadTypes>
+			<li>DarkScholar_Male</li>
+			<li>DarkScholar_Female</li>
+		</forcedHeadTypes>
+		<beardTagFilter>
+			<whitelist>true</whitelist>
+			<tags>
+				<li>NoBeard</li>
+			</tags>
+		</beardTagFilter>
+		<forcedTraits>
+			<Miles_Anomaly_MistLord/>
+		</forcedTraits>
+		<apparelTags>
+			<li>IndustrialAdvanced</li>
+		</apparelTags>
+		<apparelRequired>
+			<li>Apparel_Robe</li>
+		</apparelRequired>
+		<itemQuality>Poor</itemQuality>
+		<minApparelQuality>Poor</minApparelQuality>
+		<maxApparelQuality>Poor</maxApparelQuality>
+		<forceNormalGearQuality>false</forceNormalGearQuality>
+		<apparelColor>(58,58,58)</apparelColor>
+		<ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+	</CreepJoinerFormKindDef>
+
+	<!-- 饥渴的陌生人：携带「厄兆胃口」Miles_Anomaly_HarbingerAppetite -->
+	<!-- 外观、头部与随身物品沿用原版「粗糙的陌生人」LeatheryStranger 的配置 -->
+	<CreepJoinerFormKindDef ParentName="BaseCreepJoinerKind" MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>Miles_HarbingTouchedStranger</defName>
+		<label>饥渴的陌生人</label>
+		<weight>1</weight>
+		<letterLabel>一个饥渴的陌生人正接近你的殖民地。</letterLabel>
+		<letterPrompt>一个陌生人拖着缓慢的步伐走近，皮革般的皮肤下渗出不属于这个世界的雾气。{PAWN_pronoun}的目光一再滑向营地里那些已经凉透的尸体。{PAWN_pronoun}说自己被某种东西标记了，需要一处容身之所。{PAWN_pronoun}的语气不容拒绝。</letterPrompt>
 		<minGenerationAge>35</minGenerationAge>
 		<maxGenerationAge>70</maxGenerationAge>
 		<bodyTypeGraphicPaths>
@@ -39,6 +65,9 @@
 				<li>NoBeard</li>
 			</tags>
 		</beardTagFilter>
+		<forcedTraits>
+			<Miles_Anomaly_HarbingerAppetite/>
+		</forcedTraits>
 		<fixedInventory>
 			<Gun_BoltActionRifle />
 			<Apparel_BasicShirt>
@@ -54,8 +83,5 @@
 				<quality>Poor</quality>
 			</Apparel_Pants>
 		</fixedInventory>
-		<requires>
-			<li>Miles_AnomalyTouched</li>
-		</requires>
 	</CreepJoinerFormKindDef>
 </Defs>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Miles_HarbingTouchedStranger.label>hungry stranger</Miles_HarbingTouchedStranger.label>
+	<Miles_HarbingTouchedStranger.letterLabel>A hungry stranger is approaching your colony.</Miles_HarbingTouchedStranger.letterLabel>
+	<Miles_HarbingTouchedStranger.letterPrompt>A stranger walks up with slow steps, mist seeping from beneath leathery skin. {PAWN_pronoun}'s gaze keeps sliding towards the bodies lying cold in the colony. {PAWN_pronoun} says {PAWN_pronoun} was marked by something and needs a place to stay. {PAWN_pronoun}'s tone leaves no room for refusal.</Miles_HarbingTouchedStranger.letterPrompt>
+</LanguageData>
