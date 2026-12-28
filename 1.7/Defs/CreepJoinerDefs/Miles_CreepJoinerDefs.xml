@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 怪奇盟友：被异象触碰的同伴。加入时携带本模组的异象特性（迷雾之主 + 厄兆胃口） -->
+	<CreepJoinerBenefitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>Miles_AnomalyTouched</defName>
+		<label>异象触碰</label>
+		<canOccurRandomly>false</canOccurRandomly>
+		<letterExtra>{PAWN_nameDef}身上残留着异象的气息：迷雾在{PAWN_objective}周身缠绕，而{PAWN_pronoun}望向尸骸的目光里带着饥渴。{PAWN_pronoun}说，异象在{PAWN_pronoun}身上留下了印记。</letterExtra>
+		<traits>
+			<Miles_Anomaly_MistLord/>
+			<Miles_Anomaly_HarbingerAppetite/>
+		</traits>
+	</CreepJoinerBenefitDef>
+
+	<!-- 继承原版「粗糙的陌生人」形态，只替换收益需求与信件文案 -->
+	<CreepJoinerFormKindDef ParentName="LeatheryStranger" MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>Miles_AnomalyTouchedStranger</defName>
+		<label>被异象触碰的陌生人</label>
+		<weight>1</weight>
+		<letterLabel>一个被异象触碰的陌生人正接近你的殖民地。</letterLabel>
+		<letterPrompt>一个陌生人拖着缓慢的步伐走近，皮革般的皮肤下渗出不属于这个世界的雾气。{PAWN_pronoun}说自己被某种东西标记了，需要一处容身之所。{PAWN_pronoun}的语气不容拒绝。</letterPrompt>
+		<requires>
+			<li>Miles_AnomalyTouched</li>
+		</requires>
+	</CreepJoinerFormKindDef>
+</Defs>

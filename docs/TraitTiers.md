@@ -24,6 +24,7 @@
 - 非标准权重按最接近的基准权重归档，原 `commonality` 数值保留。
 - `史诗 (A)`、`传奇 (S)` 目前无特性，留待后续新增。
 - `异象 (Anomaly)` 为独立分类，不属于六档序列；「厄兆胃口」仅采用异象风味，无 Anomaly DLC 硬依赖；「迷雾之主」使用异象的灰帷与死灵尘，特性与能力均以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
+- 异象档特性还可通过**怪奇盟友（Creepjoiner）加入事件**出现在加入的小人身上：本模组新增形态 `Miles_AnomalyTouchedStranger`（约 1/9 概率），该形态必定携带「迷雾之主」+「厄兆胃口」。详见 `docs/Anomaly_异象/TraitDesign_Miles_AnomalyTouched.md`。
 
 ## 3. defName 对照（旧 → 新）
 
@@ -63,7 +64,7 @@
 | `docs/C_优良/` | `Miles_TraitDefs_C.xml` | `TraitDesign_Miles_EarlyBird.md` |
 | `docs/B_卓越/` | `Miles_TraitDefs_B.xml` | `TraitDesign_Miles_CoveringDoctrine.md`、`TraitDesign_Miles_NaturalLeader.md` |
 | `docs/EX_超凡/` | `Miles_TraitDefs_EX.xml` | `TraitDesign_Miles_MiracleDoctor.md`、`TraitDesign_Miles_WovenFlesh.md`、`TraitDesign_Miles_DeathrealmIntercept.md` |
-| `docs/Anomaly_异象/` | `Miles_TraitDefs_Anomaly.xml` | `TraitDesign_Miles_HarbingerAppetite.md`（厄兆胃口）、`TraitDesign_Miles_MistLord.md`（迷雾之主） |
+| `docs/Anomaly_异象/` | `Miles_TraitDefs_Anomaly.xml` | `TraitDesign_Miles_HarbingerAppetite.md`（厄兆胃口）、`TraitDesign_Miles_MistLord.md`（迷雾之主）、`TraitDesign_Miles_AnomalyTouched.md`（被异象触碰的怪奇盟友） |
 
 ## 5. 兼容性与维护说明
 

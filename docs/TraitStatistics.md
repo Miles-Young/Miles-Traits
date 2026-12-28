@@ -153,6 +153,15 @@
   - 主动技能「唤起迷雾」`Miles_SummonMist`（冷却 5 天 = 300000 ticks）：自身周围释放半径 5 格死灵尘，被笼罩的尸体可能被唤醒为游荡者。
 - **机制备注**：常驻数值与免疫用 XML 实现；技能用自定义 C# 组件（`Source/CompAbilityEffect_MilesSummonMist.cs`）：`GasUtility.AddGas(center, map, GasType.DeadlifeDust, radius)` 精确铺满半径 5 格（每格 2 点），`GasUtility.AddDeadifeGas` 保留原版「标记尸体以便唤醒为游荡者」的行为。特性与能力均以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
 
+### 3.15 被异象触碰的怪奇盟友（`Miles_AnomalyTouched` / `Miles_AnomalyTouchedStranger`）
+- **定位**：不是新特性，而是**异象 DLC「怪奇盟友加入」事件的变体**——让加入的小人携带本模组的异象档特性。
+- **效果**：
+  - 新增收益 `CreepJoinerBenefitDef Miles_AnomalyTouched`：授予「迷雾之主」+「厄兆胃口」两个特性。
+  - 新增形态 `CreepJoinerFormKindDef Miles_AnomalyTouchedStranger`（继承原版「粗糙的陌生人」`LeatheryStranger` 的外观与随身物品），其 `requires` 只含本模组的收益。
+  - 概率：形态池 8 个原版 + 1 个本模组，权重相同 → 约 **1/9** 的怪奇盟友是被异象触碰的陌生人，且该形态**必定**带上述两个特性；其他形态不会出现我们的特性。
+  - 两者均以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不存在。
+- **机制备注**：纯 XML（`1.7/Defs/CreepJoinerDefs/Miles_CreepJoinerDefs.xml`），无 C#、无需重编 DLL。怪奇盟友的特性来自被抽中的收益/代价的 `traits` 列表（`CreepJoinerUtility.ApplyExtraTraits` → `TraitSet.GainTrait`）；形态的 `requires` 是硬过滤，收益设 `canOccurRandomly=false` 以免被其他形态抽中。详见 `docs/Anomaly_异象/TraitDesign_Miles_AnomalyTouched.md`。
+
 ## 4. 原版特性对照（与本模组直接相关）
 
 > 本节用于解释本模组的对位/冲突关系。数值以 RimWorld 1.7 Core Defs 为最终准；其中“早起鸟”相关的 NightOwl 时间窗/原版效果曾在本模组设计文档中按本机 1.7.5041 参照核对。
