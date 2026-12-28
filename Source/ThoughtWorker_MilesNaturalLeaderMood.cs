@@ -16,13 +16,11 @@ namespace MilesTraits
 			if (map == null || map.mapPawns == null || leaderTrait == null)
 				return ThoughtState.Inactive;
 
-			List<Pawn> colonists = map.mapPawns.FreeColonists;
-			for (int i = 0; i < colonists.Count; i++)
+			List<Pawn> leaders = MilesNaturalLeaderUtility.ActiveLeadersOnMap(map, leaderTrait, p.Faction);
+			for (int i = 0; i < leaders.Count; i++)
 			{
-				Pawn candidate = colonists[i];
-				if (candidate == null || candidate == p)
-					continue;
-				if (MilesNaturalLeaderUtility.IsActiveLeader(candidate, leaderTrait, p.Faction))
+				// The leader does not give itself the buff.
+				if (leaders[i] != p)
 					return ThoughtState.ActiveAtStage(0);
 			}
 			return ThoughtState.Inactive;

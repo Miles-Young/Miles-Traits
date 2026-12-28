@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -18,9 +19,13 @@ namespace MilesTraits
 			if (otherPawn.Map != pawn.Map || otherPawn.Faction != pawn.Faction)
 				return ThoughtState.Inactive;
 
-			return MilesNaturalLeaderUtility.IsActiveLeader(otherPawn, leaderTrait, pawn.Faction)
-				? ThoughtState.ActiveAtStage(0)
-				: ThoughtState.Inactive;
+			List<Pawn> leaders = MilesNaturalLeaderUtility.ActiveLeadersOnMap(pawn.Map, leaderTrait, pawn.Faction);
+			for (int i = 0; i < leaders.Count; i++)
+			{
+				if (leaders[i] == otherPawn)
+					return ThoughtState.ActiveAtStage(0);
+			}
+			return ThoughtState.Inactive;
 		}
 	}
 }
