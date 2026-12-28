@@ -12,13 +12,48 @@
 		</traits>
 	</CreepJoinerBenefitDef>
 
-	<!-- 继承原版「粗糙的陌生人」形态，只替换收益需求与信件文案 -->
-	<CreepJoinerFormKindDef ParentName="LeatheryStranger" MayRequire="Ludeon.RimWorld.Anomaly">
+	<!-- 继承原版抽象基类「BaseCreepJoinerKind」（Verse 的 XML 继承只接受带 Name= 的抽象父节点，具体 Def 不能当父节点）；
+	     外观、头部与随身物品沿用原版「粗糙的陌生人」LeatheryStranger 的配置 -->
+	<CreepJoinerFormKindDef ParentName="BaseCreepJoinerKind" MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>Miles_AnomalyTouchedStranger</defName>
 		<label>被异象触碰的陌生人</label>
 		<weight>1</weight>
 		<letterLabel>一个被异象触碰的陌生人正接近你的殖民地。</letterLabel>
 		<letterPrompt>一个陌生人拖着缓慢的步伐走近，皮革般的皮肤下渗出不属于这个世界的雾气。{PAWN_pronoun}说自己被某种东西标记了，需要一处容身之所。{PAWN_pronoun}的语气不容拒绝。</letterPrompt>
+		<minGenerationAge>35</minGenerationAge>
+		<maxGenerationAge>70</maxGenerationAge>
+		<bodyTypeGraphicPaths>
+			<Male>Things/Pawn/Humanlike/Bodies/Leathery_Male</Male>
+			<Female>Things/Pawn/Humanlike/Bodies/Leathery_Female</Female>
+			<Hulk>Things/Pawn/Humanlike/Bodies/Leathery_Hulk</Hulk>
+			<Fat>Things/Pawn/Humanlike/Bodies/Leathery_Fat</Fat>
+			<Thin>Things/Pawn/Humanlike/Bodies/Leathery_Thin</Thin>
+		</bodyTypeGraphicPaths>
+		<forcedHeadTypes>
+			<li>Leathery_Female</li>
+			<li>Leathery_Male</li>
+		</forcedHeadTypes>
+		<beardTagFilter>
+			<whitelist>true</whitelist>
+			<tags>
+				<li>NoBeard</li>
+			</tags>
+		</beardTagFilter>
+		<fixedInventory>
+			<Gun_BoltActionRifle />
+			<Apparel_BasicShirt>
+				<stuff>WoolBison</stuff>
+				<quality>Poor</quality>
+			</Apparel_BasicShirt>
+			<Apparel_Duster>
+				<stuff>WoolBison</stuff>
+				<quality>Poor</quality>
+			</Apparel_Duster>
+			<Apparel_Pants>
+				<stuff>WoolBison</stuff>
+				<quality>Poor</quality>
+			</Apparel_Pants>
+		</fixedInventory>
 		<requires>
 			<li>Miles_AnomalyTouched</li>
 		</requires>
