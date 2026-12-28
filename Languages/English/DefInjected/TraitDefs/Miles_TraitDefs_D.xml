@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 普通（D）档位特性英文翻译 -->
+	<Miles_D_ColdTolerant.degreeDatas.0.description>{PAWN_nameDef} handles cold unusually well and stays comfortable in freezing weather.\n\n&lt;color=#00FF00&gt; - -10°C to min comfortable temperature&lt;/color&gt;</Miles_D_ColdTolerant.degreeDatas.0.description>
+	<Miles_D_ColdTolerant.degreeDatas.0.label>cold tolerant</Miles_D_ColdTolerant.degreeDatas.0.label>
+	<Miles_D_HeatTolerant.degreeDatas.0.description>{PAWN_nameDef} handles heat unusually well and stays comfortable in hot weather.\n\n&lt;color=#00FF00&gt; - +10°C to max comfortable temperature&lt;/color&gt;</Miles_D_HeatTolerant.degreeDatas.0.description>
+	<Miles_D_HeatTolerant.degreeDatas.0.label>heat tolerant</Miles_D_HeatTolerant.degreeDatas.0.label>
+	<Miles_D_QuickBuilder.degreeDatas.0.description>{PAWN_nameDef} works construction jobs quickly and efficiently, getting structures up faster than most.\n\n&lt;color=#00FF00&gt; - +25% construction speed&lt;/color&gt;</Miles_D_QuickBuilder.degreeDatas.0.description>
+	<Miles_D_QuickBuilder.degreeDatas.0.label>quick builder</Miles_D_QuickBuilder.degreeDatas.0.label>
+	<Miles_D_SkilledBandager.degreeDatas.0.description>{PAWN_nameDef} is quick and steady when dressing wounds, tending injuries faster than most.\n\n&lt;color=#00FF00&gt; - +25% medical tend speed&lt;/color&gt;</Miles_D_SkilledBandager.degreeDatas.0.description>
+	<Miles_D_SkilledBandager.degreeDatas.0.label>skilled bandager</Miles_D_SkilledBandager.degreeDatas.0.label>
+	<Miles_D_SkilledSower.degreeDatas.0.description>{PAWN_nameDef} has a deft hand for sowing and fieldwork, getting plant work done faster than most.\n\n&lt;color=#00FF00&gt; - +25% plant work speed&lt;/color&gt;</Miles_D_SkilledSower.degreeDatas.0.description>
+	<Miles_D_SkilledSower.degreeDatas.0.label>skilled sower</Miles_D_SkilledSower.degreeDatas.0.label>
+	<Miles_D_StoveHand.degreeDatas.0.description>{PAWN_nameDef} works the stove with quick, practiced hands, and handles butchering a bit faster than most.\n\n&lt;color=#00FF00&gt; - +25% cooking speed\n - +5% butchery speed&lt;/color&gt;</Miles_D_StoveHand.degreeDatas.0.description>
+	<Miles_D_StoveHand.degreeDatas.0.label>stove hand</Miles_D_StoveHand.degreeDatas.0.label>
+</LanguageData>
+

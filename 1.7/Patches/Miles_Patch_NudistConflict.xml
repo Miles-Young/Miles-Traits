@@ -4,7 +4,7 @@
 	<Operation Class="PatchOperationSequence">
 		<operations>
 			<li Class="PatchOperationConditional">
-				<xpath>Defs/TraitDef[defName="Nudist"]/conflictingTraits/li[normalize-space(text())="Miles_CoveringDoctrine"]</xpath>
+				<xpath>Defs/TraitDef[defName="Nudist"]/conflictingTraits/li[normalize-space(text())="Miles_B_CoveringDoctrine"]</xpath>
 				<match Class="PatchOperationSequence">
 					<operations/>
 				</match>
@@ -13,14 +13,14 @@
 					<match Class="PatchOperationAdd">
 						<xpath>Defs/TraitDef[defName="Nudist"]/conflictingTraits</xpath>
 						<value>
-							<li>Miles_CoveringDoctrine</li>
+							<li>Miles_B_CoveringDoctrine</li>
 						</value>
 					</match>
 					<nomatch Class="PatchOperationAdd">
 						<xpath>Defs/TraitDef[defName="Nudist"]</xpath>
 						<value>
 							<conflictingTraits>
-								<li>Miles_CoveringDoctrine</li>
+								<li>Miles_B_CoveringDoctrine</li>
 							</conflictingTraits>
 						</value>
 					</nomatch>

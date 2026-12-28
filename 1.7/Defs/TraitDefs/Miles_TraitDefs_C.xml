@@ -1,8 +1,10 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
+	<!-- 优良（C）档位特性 -->
+
 	<!-- 早起鸟：原版夜猫子（NightOwl）的对位特性，仅影响作息相关心情 -->
 	<TraitDef>
-		<defName>Miles_EarlyBird</defName>
+		<defName>Miles_C_EarlyBird</defName>
 		<commonality>1.3</commonality>
 		<degreeDatas>
 			<li>

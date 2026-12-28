@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<LanguageData>
-	<Miles_ColdTolerant.degreeDatas.0.label>cold tolerant</Miles_ColdTolerant.degreeDatas.0.label>
-	<Miles_ColdTolerant.degreeDatas.0.description>{PAWN_nameDef} handles cold unusually well and stays comfortable in freezing weather.\n\n&lt;color=#00FF00&gt; - -10°C to min comfortable temperature&lt;/color&gt;</Miles_ColdTolerant.degreeDatas.0.description>
-</LanguageData>

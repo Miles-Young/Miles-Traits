@@ -21,13 +21,13 @@
 | 常驻抗压 | 领袖本人 | **-10% 精神崩溃阈值（已确认，更不易崩溃）** | 始终生效（`MentalBreakThreshold` -0.10） |
 | 心情加成 | 同地图其他殖民者 | **+6（已确认）** | 领袖存活、未倒地、未精神崩溃、同地图、同阵营；领袖本人不获得此心情 |
 | 对领袖好感 | 同地图其他殖民者对领袖的 opinion | **+25（已确认）** | 同上 |
-| 领袖身故哀悼 | 同地图其他殖民者（同阵营） | **-12（已确认），持续 6 天（已确认）** | 拥有 `Miles_NaturalLeader` 的小人**死亡**时给予一次性记忆思绪；人数/叠加规则见下 |
+| 领袖身故哀悼 | 同地图其他殖民者（同阵营） | **-12（已确认），持续 6 天（已确认）** | 拥有 `Miles_B_NaturalLeader` 的小人**死亡**时给予一次性记忆思绪；人数/叠加规则见下 |
 
 - **commonality**：**0.4**（已确认，偏稀有）。
 - **多领袖规则**：**不叠加**（已确认）。地图上存在多名合格领袖时，其他殖民者只获得 1 份心情加成；对每位领袖的好感度按各自独立关系计算（但心情不重复堆叠）。
 - **生效条件**（已确认）：领袖必须存活、未倒地（Downed）、未精神崩溃（MentalState），且与目标殖民者同地图、同阵营。
 - **身故哀悼细则（第 5 条，已确认）**：
-  - 触发时机：拥有 `Miles_NaturalLeader` 的小人死亡时（倒地/精神崩溃不触发）。
+  - 触发时机：拥有 `Miles_B_NaturalLeader` 的小人死亡时（倒地/精神崩溃不触发）。
   - 作用对象：**同地图、同阵营的其他殖民者**（已确认；领袖本人不获得）。
   - 时长：**6 天**（已确认，与原版 `KnowColonistDied` 一致）。
   - 叠加：`stackLimitForSameOtherPawn=1`（同一位领袖死亡每人最多 1 条）；多名不同领袖先后死亡可叠加但有总 `stackLimit`（按原版记忆思绪惯例，已确认）。
@@ -39,7 +39,7 @@
 
 | 项目 | 值 |
 |---|---|
-| TraitDef defName | `Miles_NaturalLeader` |
+| TraitDef defName | `Miles_B_NaturalLeader` |
 | 中文 label | 领袖气质 |
 | 英文 label | natural leader |
 | 心情 ThoughtDef | `Miles_NaturalLeader_Mood` |
@@ -52,18 +52,18 @@
 “影响**其他**殖民者”的光环效果无法用纯 XML 表达：`ThoughtDef.requiredTraits` 只会把 thought 应用到拥有该特性的 pawn 自己。需要自定义 `ThoughtWorker` 在运行时扫描同地图合格领袖。
 
 ### 4.2 基础光环方案（最小侵入 C#，无 Harmony）
-- **TraitDef**（XML）：`Miles_NaturalLeader`，commonality 0.4，含少量常驻 `statOffsets`（SocialImpact/NegotiationAbility/MentalBreakThreshold）。
+- **TraitDef**（XML）：`Miles_B_NaturalLeader`，commonality 0.4，含少量常驻 `statOffsets`（SocialImpact/NegotiationAbility/MentalBreakThreshold）。
 - **ThoughtDef（心情）**（XML）：`Miles_NaturalLeader_Mood`，`workerClass` 指向自定义 C# `ThoughtWorker_MilesNaturalLeaderMood`，`stages` 含 +6 心情；worker 只要找到任一合格领袖即 Active，天然不叠加。
 - **ThoughtDef（好感）**（XML）：`Miles_NaturalLeader_Opinion`，`thoughtClass=Thought_SituationalSocial`，`workerClass` 指向自定义 C# `ThoughtWorker_MilesNaturalLeaderOpinion`，`stages` 含 +25 opinion。
 - **C#**（新，小型）：
-  - `ThoughtWorker_MilesNaturalLeaderMood`：对非本人 pawn 检查同地图同阵营是否存在任一合格领袖（有 `Miles_NaturalLeader`、存活、未 Downed、未 InMentalState）；存在则返回 Active，否则 Inactive。只产生一份心情（不因多领袖叠加）。
+  - `ThoughtWorker_MilesNaturalLeaderMood`：对非本人 pawn 检查同地图同阵营是否存在任一合格领袖（有 `Miles_B_NaturalLeader`、存活、未 Downed、未 InMentalState）；存在则返回 Active，否则 Inactive。只产生一份心情（不因多领袖叠加）。
   - `ThoughtWorker_MilesNaturalLeaderOpinion`：对 `(pawn, otherPawn)` 检查 `otherPawn` 是否为合格领袖；是则 Active。用于社交 opinion。
   - 代码仅做空值/地图/状态检查，不使用 Harmony，不反射，不查 DefDatabase 于构造期，不修改全局状态。
 - **无 Harmony**、无原版 Def 源文件修改、无 PatchOperation（本特性不需要与原版特性互斥，除非你额外要求）。
 
 ### 4.3 身故哀悼（第 5 条；已批准窄 Harmony 补丁）
 - 原版 `Thought_Memory`（`durationDays`）必须在死亡事件发生时由代码主动施加；仅靠 XML/ThoughtWorker 无法在领袖死亡瞬间给其他人生成“持续 6 天”的记忆思绪。原版是通过 `PawnDiedOrDownedThoughtsUtility.TryGiveThoughts` 施加 `KnowColonistDied` 等记忆（已核实 1.7 `Assembly-CSharp.dll` 中存在该类与 `TryGiveThoughts` 方法名）。
-- **方案**：新增 `ThoughtDef` `Miles_NaturalLeader_DeathMourning`（`class=Thought_Memory`，`durationDays=6`，`baseMoodEffect=-12`；`nullifyingTraits` 与 `stackLimit` 按第 2 节），并添加**一条窄 Harmony Postfix** 到 `PawnDiedOrDownedThoughtsUtility.TryGiveThoughts`：当死者拥有 `Miles_NaturalLeader` 且为殖民者时，给同地图、同阵营的其他殖民者施加该记忆思绪。补丁幂等、快速、空值安全，不改原版返回值。
+- **方案**：新增 `ThoughtDef` `Miles_NaturalLeader_DeathMourning`（`class=Thought_Memory`，`durationDays=6`，`baseMoodEffect=-12`；`nullifyingTraits` 与 `stackLimit` 按第 2 节），并添加**一条窄 Harmony Postfix** 到 `PawnDiedOrDownedThoughtsUtility.TryGiveThoughts`：当死者拥有 `Miles_B_NaturalLeader` 且为殖民者时，给同地图、同阵营的其他殖民者施加该记忆思绪。补丁幂等、快速、空值安全，不改原版返回值。
 - 实现前会进一步核实目标方法在 1.7 中的精确签名与补丁点。
 
 ### 4.4 构建/程序集
@@ -74,7 +74,7 @@
 
 ## 5. 文案（已批准）
 
-**TraitDef `Miles_NaturalLeader`**
+**TraitDef `Miles_B_NaturalLeader`**
 - 中文 label：`领袖气质`
 - 中文 description（草案）：
   > `{PAWN_nameDef}天生具有号召力，能让身边的人感到安心与振奋。众人也更愿意追随和敬佩{PAWN_objective}。`
@@ -98,16 +98,16 @@
 ## 6. 计划文件清单（批准后才创建）
 
 ```
-1.7/Defs/TraitDefs/Miles_TraitDefs_NaturalLeader.xml      (新)
+1.7/Defs/TraitDefs/Miles_TraitDefs_B.xml      (新)
 1.7/Defs/ThoughtDefs/Miles_Thoughts_NaturalLeader.xml     (新)
-Languages/English/DefInjected/TraitDefs/Miles_NaturalLeader.xml   (新)
+Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_B.xml   (新)
 Languages/English/DefInjected/ThoughtDefs/Miles_NaturalLeader.xml (新)
 Source/MilesTraits.csproj                                   (新)
 Source/ThoughtWorker_MilesNaturalLeaderMood.cs              (新)
 Source/ThoughtWorker_MilesNaturalLeaderOpinion.cs           (新)
 Source/Harmony_LeaderDeathMourning.cs                       (新，需批准)
 1.7/Assemblies/MilesTraits.dll                              (构建产物)
-docs/TraitDesign_Miles_NaturalLeader.md                     (本文档)
+docs/B_卓越/TraitDesign_Miles_NaturalLeader.md                     (本文档)
 ```
 
 可能按构建惯例新增（机械性）：`Source/Properties/` 或 SDK-style csproj 无需 Properties；按 RimWorld 1.7 惯例在 `About/About.xml` 中补充 Harmony 依赖声明（具体引用方式实现时按 1.7 环境核实）。
@@ -131,7 +131,7 @@ docs/TraitDesign_Miles_NaturalLeader.md                     (本文档)
    - 领袖本人不获得该心情。
    - 领袖倒地/精神崩溃/离开地图/死亡：效果消失。
    - 两名领袖同时在场：心情不叠加（仍为单一 +6）。
-   - 拥有 `Miles_NaturalLeader` 的小人死亡：同地图其他殖民者获得 `领袖逝去` 减益，持续 6 天后消失；倒地/精神崩溃不触发；`Psychopath`/`Bloodlust` 不获得该减益。
+   - 拥有 `Miles_B_NaturalLeader` 的小人死亡：同地图其他殖民者获得 `领袖逝去` 减益，持续 6 天后消失；倒地/精神崩溃不触发；`Psychopath`/`Bloodlust` 不获得该减益。
 5. 列出实际执行的检查项；未执行的测试不报为通过。
 
 ## 9. 批准与实现状态
@@ -154,5 +154,5 @@ docs/TraitDesign_Miles_NaturalLeader.md                     (本文档)
 
 ### v4 增强记录（2026-12-28）
 - 玩家批准：在方案 A 基础上再增加 `MentalBreakThreshold -0.10`（-10% 崩溃临界值，更不易精神崩溃），保持 `defName` 不变并同步文档。
-- 实现：为 `Miles_NaturalLeader` 增加常驻 `statOffsets`（`SocialImpact +0.10`、`NegotiationAbility +0.10`、`MentalBreakThreshold -0.10`），同步中英文文案与统计文档。
+- 实现：为 `Miles_B_NaturalLeader` 增加常驻 `statOffsets`（`SocialImpact +0.10`、`NegotiationAbility +0.10`、`MentalBreakThreshold -0.10`），同步中英文文案与统计文档。
 - 验证：已做 XML 静态解析检查；未在 RimWorld 1.7 内实测，未检查 `Player.log`。

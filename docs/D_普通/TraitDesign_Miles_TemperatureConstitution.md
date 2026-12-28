@@ -1,4 +1,4 @@
-# 特性设计文档：耐热体质 / 耐寒体质（Heat Tolerant / Cold Tolerant）
+﻿# 特性设计文档：耐热体质 / 耐寒体质（Heat Tolerant / Cold Tolerant）
 
 > 状态：**v1（已获玩家批准，已实现；待游戏内实测）**  
 > 目标版本：RimWorld **1.7**  
@@ -10,8 +10,8 @@
 
 | 特性 | 中文 / 英文 label | defName | commonality | 效果 |
 |---|---|---|---:|---|
-| 耐热体质 | `耐热体质` / `heat tolerant` | `Miles_HeatTolerant` | 2.0 | `ComfyTemperatureMax` +10°C（默认 40°C → 50°C） |
-| 耐寒体质 | `耐寒体质` / `cold tolerant` | `Miles_ColdTolerant` | 2.0 | `ComfyTemperatureMin` -10°C（默认 0°C → -10°C） |
+| 耐热体质 | `耐热体质` / `heat tolerant` | `Miles_D_HeatTolerant` | 2.0 | `ComfyTemperatureMax` +10°C（默认 40°C → 50°C） |
+| 耐寒体质 | `耐寒体质` / `cold tolerant` | `Miles_D_ColdTolerant` | 2.0 | `ComfyTemperatureMin` -10°C（默认 0°C → -10°C） |
 
 - **可共存**：两者不设互斥，同一小人可同时拥有，从而同时扩宽上下限。
 - **与原版温度系统的关系（已核实 1.7 代码）**：
@@ -25,7 +25,7 @@
 
 ```xml
 <TraitDef>
-  <defName>Miles_HeatTolerant</defName>
+  <defName>Miles_D_HeatTolerant</defName>
   <commonality>2.0</commonality>
   <degreeDatas>
     <li>
@@ -39,7 +39,7 @@
 </TraitDef>
 ```
 
-`Miles_ColdTolerant` 结构相同，`statOffsets` 为 `<ComfyTemperatureMin>-10</ComfyTemperatureMin>`。
+`Miles_D_ColdTolerant` 结构相同，`statOffsets` 为 `<ComfyTemperatureMin>-10</ComfyTemperatureMin>`。
 
 - 已核实 1.7 Core `Stats_Pawns_General.xml` 中 `ComfyTemperatureMin`（`defaultBaseValue=0`）与 `ComfyTemperatureMax`（`defaultBaseValue=40`）存在，`toStringStyle=Temperature`，偏移单位为摄氏度（华氏显示由原版 `GenTemperature.CelsiusTo` 自动换算）。
 - `statOffsets` 放在 `degreeDatas/li` 内，符合 1.7 `TraitDegreeData` 结构；无 PatchOperation、无 Def 冲突、无 C# 与程序集改动。
@@ -47,11 +47,11 @@
 ### 预期变更文件
 
 ```text
-1.7/Defs/TraitDefs/Miles_TraitDefs_HeatTolerant.xml             (新)
-1.7/Defs/TraitDefs/Miles_TraitDefs_ColdTolerant.xml             (新)
-Languages/English/DefInjected/TraitDefs/Miles_HeatTolerant.xml  (新)
-Languages/English/DefInjected/TraitDefs/Miles_ColdTolerant.xml  (新)
-docs/TraitDesign_Miles_TemperatureConstitution.md               (本文档)
+1.7/Defs/TraitDefs/Miles_TraitDefs_D.xml             (新)
+1.7/Defs/TraitDefs/Miles_TraitDefs_D.xml             (新)
+Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_D.xml  (新)
+Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_D.xml  (新)
+docs/D_普通/TraitDesign_Miles_TemperatureConstitution.md               (本文档)
 ```
 
 不修改：`About/About.xml`、`LoadFolders.xml`、已有 Def/Patch/翻译、`packageId`、`supportedVersions`（保持仅 `1.7`）。
@@ -64,11 +64,11 @@ docs/TraitDesign_Miles_TemperatureConstitution.md               (本文档)
 
 ## 4. 文案草案（待批准）
 
-**`Miles_HeatTolerant`**
+**`Miles_D_HeatTolerant`**
 - 中文：`耐热体质` / `{PAWN_nameDef}对高温格外耐受，在炎热环境里依然保持舒适。\n\n<color=#00FF00> - 舒适温度上限 +10°C</color>`
 - 英文：`heat tolerant` / `{PAWN_nameDef} handles heat unusually well and stays comfortable in hot weather.\n\n<color=#00FF00> - +10°C to max comfortable temperature</color>`
 
-**`Miles_ColdTolerant`**
+**`Miles_D_ColdTolerant`**
 - 中文：`耐寒体质` / `{PAWN_nameDef}对低温格外耐受，在寒冷环境里依然保持舒适。\n\n<color=#00FF00> - 舒适温度下限 -10°C</color>`
 - 英文：`cold tolerant` / `{PAWN_nameDef} handles cold unusually well and stays comfortable in freezing weather.\n\n<color=#00FF00> - -10°C to min comfortable temperature</color>`
 
@@ -88,7 +88,7 @@ docs/TraitDesign_Miles_TemperatureConstitution.md               (本文档)
 - [x] 已按批准实现（纯 XML）。
 
 ### 静态验证（已执行，2026-12-27）
-1. 仓库全部 28 个 XML 语法解析通过；新增 `Miles_HeatTolerant`、`Miles_ColdTolerant` 与已有 Def 无 defName 重复。
+1. 仓库全部 28 个 XML 语法解析通过；新增 `Miles_D_HeatTolerant`、`Miles_D_ColdTolerant` 与已有 Def 无 defName 重复。
 2. 核对 `ComfyTemperatureMin` / `ComfyTemperatureMax` 为 1.7 Core `Stats_Pawns_General.xml` 已有 StatDef；`statOffsets` 位于 `degreeDatas/li` 内。
 3. 英文 DefInjected 键（`*.degreeDatas.0.label` / `*.degreeDatas.0.description`）与 TraitDef 结构一致。
 4. **未执行**：RimWorld 1.7 游戏内实测与 `Player.log` 复查（需玩家实测）。

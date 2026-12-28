@@ -1,4 +1,4 @@
-# 特性设计文档：奇迹医师（Miracle Doctor）
+﻿# 特性设计文档：奇迹医师（Miracle Doctor）
 
 > 状态：**v1（已获玩家批准，已实现；100% 测试通过，正式数值 25%）**  
 > 目标版本：RimWorld **1.7**  
@@ -32,11 +32,11 @@
 ## 3. 实现方案
 
 ### 3.1 XML（数值部分，零 C#）
-新增 `1.7/Defs/TraitDefs/Miles_TraitDefs_MiracleDoctor.xml`：
+新增 `1.7/Defs/TraitDefs/Miles_TraitDefs_EX.xml`：
 
 ```xml
 <TraitDef>
-  <defName>Miles_MiracleDoctor</defName>
+  <defName>Miles_EX_MiracleDoctor</defName>
   <commonality>0.01</commonality>
   <degreeDatas>
     <li>
@@ -53,7 +53,7 @@
 
 - 已核实 RimWorld 1.7 `Stats_Pawns_WorkMedical.xml` 中 `MedicalTendSpeed`、`MedicalTendQuality` 两个 `StatDef` 存在，且为百分比显示（基础值 1.0）；`statOffsets` 放在 `degreeDatas/li` 内，符合 `TraitDegreeData` 结构。
 - 加算说明（1.7 `StatWorker.GetValueUnfinalized` IL 核实）：`Trait.statOffsets` 在基础值上加算，随后才应用技能/能力倍率；`Trait.statFactors` 则在倍率之后乘算。两者在本特性的基础值 1.0 下最终结果接近，但加算与其它加算加成按加法叠加，玩家明确要求使用加算。
-- 英文翻译放入 `Languages/English/DefInjected/TraitDefs/Miles_MiracleDoctor.xml`；中文描述直接写在 Def XML，沿用现有惯例。
+- 英文翻译放入 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_EX.xml`；中文描述直接写在 Def XML，沿用现有惯例。
 
 ### 3.2 C# + 窄 Harmony（25% 奇迹治愈部分）
 
@@ -63,20 +63,20 @@
 
 方案：在现有 `Source/MilesTraits.csproj` / `1.7/Assemblies/MilesTraits.dll` 中追加**一条 Harmony 补丁（Prefix + Postfix，仅针对 `TendUtility.DoTend`）**：
 
-- **Prefix**：仅当 `doctor` 拥有 `Miles_MiracleDoctor` 时，调用原版 `GetOptimalHediffsToTendWithSingleTreatment(patient, medicine != null, list, null)` 取得本次将被治疗的 hediff 快照，写入 Harmony `__state`（不使用全局状态）；若施治者没有该特性则立即返回，额外开销仅一次 `HasTrait` 检查。
+- **Prefix**：仅当 `doctor` 拥有 `Miles_EX_MiracleDoctor` 时，调用原版 `GetOptimalHediffsToTendWithSingleTreatment(patient, medicine != null, list, null)` 取得本次将被治疗的 hediff 快照，写入 Harmony `__state`（不使用全局状态）；若施治者没有该特性则立即返回，额外开销仅一次 `HasTrait` 检查。
 - **Postfix**：读取 `__state` 中的 hediff 列表，对每个符合范围的非永久性 `Hediff_Injury` 独立调用 `Rand.Chance(0.25f)`；成功则调用 `hediff.Heal(hediff.Severity)`（1.7 中该虚方法会设置 severity、通知 comps 并触发 `Notify_HediffChanged`，与自然愈合路径一致），并弹出本地化浮字。
 - Def 引用通过 `DefDatabase<TraitDef>.GetNamedSilentFail` 在安全生命周期惰性解析；所有空值与死亡/离图状态均安全处理；不修改原版返回值，不新增 Harmony 依赖（`brrainz.harmony` 已在 `About/About.xml` 中声明）。
 
 ### 3.3 预期变更文件
 
 ```text
-1.7/Defs/TraitDefs/Miles_TraitDefs_MiracleDoctor.xml             (新)
-Languages/English/DefInjected/TraitDefs/Miles_MiracleDoctor.xml  (新)
+1.7/Defs/TraitDefs/Miles_TraitDefs_EX.xml             (新)
+Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_EX.xml  (新)
 Languages/English/Keyed/Miles_MiracleDoctor.xml                 (新，若保留浮字)
 Languages/ChineseSimplified/Keyed/Miles_MiracleDoctor.xml       (新，若保留浮字)
 Source/Harmony_MiracleDoctor.cs                                 (新)
 1.7/Assemblies/MilesTraits.dll                                  (重编)
-docs/TraitDesign_Miles_MiracleDoctor.md                         (本文档)
+docs/EX_超凡/TraitDesign_Miles_MiracleDoctor.md                         (本文档)
 ```
 
 不修改：`About/About.xml`、`LoadFolders.xml`、已有 Def/Patch/翻译、`packageId`、已有 `defName`、`supportedVersions`（保持仅 `1.7`）。
@@ -90,7 +90,7 @@ docs/TraitDesign_Miles_MiracleDoctor.md                         (本文档)
 
 ## 5. 文案草案（待批准）
 
-**TraitDef `Miles_MiracleDoctor`**
+**TraitDef `Miles_EX_MiracleDoctor`**
 - 中文 label：`奇迹医师`
 - 中文 description：
   > `{PAWN_nameDef}拥有近乎奇迹般的医术，治疗起来又快又稳，偶尔甚至能让重伤瞬间痊愈。`

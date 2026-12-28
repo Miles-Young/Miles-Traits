@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 厄兆饱足带来的异常满足感 -->
+	<ThoughtDef>
+		<defName>Miles_HarbingerSatietyMood</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>Miles_HarbingerSatiety</hediff>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<label>厄兆饱足</label>
+				<description>那顿亵渎的饱餐让我浑身发热，仿佛有什么东西正在体内疯狂修补。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

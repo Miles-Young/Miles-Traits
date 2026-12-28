@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 普通（D）档位特性 -->
+
+	<!-- 耐寒体质：降低舒适温度下限（安全温度下限随原版联动同步降低） -->
+	<TraitDef>
+		<defName>Miles_D_ColdTolerant</defName>
+		<commonality>2.0</commonality>
+		<degreeDatas>
+			<li>
+				<label>耐寒体质</label>
+				<description>{PAWN_nameDef}对低温格外耐受，在寒冷环境里依然保持舒适。\n\n&lt;color=#00FF00&gt; - 舒适温度下限 -10°C&lt;/color&gt;</description>
+				<statOffsets>
+					<ComfyTemperatureMin>-10</ComfyTemperatureMin>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<!-- 耐热体质：提升舒适温度上限（安全温度上限随原版联动同步提升） -->
+	<TraitDef>
+		<defName>Miles_D_HeatTolerant</defName>
+		<commonality>2.0</commonality>
+		<degreeDatas>
+			<li>
+				<label>耐热体质</label>
+				<description>{PAWN_nameDef}对高温格外耐受，在炎热环境里依然保持舒适。\n\n&lt;color=#00FF00&gt; - 舒适温度上限 +10°C&lt;/color&gt;</description>
+				<statOffsets>
+					<ComfyTemperatureMax>10</ComfyTemperatureMax>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<!-- 速建者：提升建造速度 -->
+	<TraitDef>
+		<defName>Miles_D_QuickBuilder</defName>
+		<commonality>2.0</commonality>
+		<degreeDatas>
+			<li>
+				<label>速建者</label>
+				<description>{PAWN_nameDef}干起建筑活来又快又利索，总能比别人更早把框架搭好。\n\n&lt;color=#00FF00&gt; - 建造速度 +25%&lt;/color&gt;</description>
+				<statOffsets>
+					<ConstructionSpeed>0.25</ConstructionSpeed>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<!-- 包扎熟手：提升治疗速度 -->
+	<TraitDef>
+		<defName>Miles_D_SkilledBandager</defName>
+		<commonality>2.0</commonality>
+		<degreeDatas>
+			<li>
+				<label>包扎熟手</label>
+				<description>{PAWN_nameDef}包扎伤口又快又稳，处理起伤情来手脚麻利。\n\n&lt;color=#00FF00&gt; - 治疗速度 +25%&lt;/color&gt;</description>
+				<statOffsets>
+					<MedicalTendSpeed>0.25</MedicalTendSpeed>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<!-- 播种熟手：种植工作速度 +25% -->
+	<TraitDef>
+		<defName>Miles_D_SkilledSower</defName>
+		<commonality>2.0</commonality>
+		<degreeDatas>
+			<li>
+				<label>播种熟手</label>
+				<description>{PAWN_nameDef}对播种和田间活计很上手，干起农活来又快又稳。\n\n&lt;color=#00FF00&gt; - 种植速度 +25%&lt;/color&gt;</description>
+				<statOffsets>
+					<PlantWorkSpeed>0.25</PlantWorkSpeed>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<!-- 灶台熟手：烹饪与屠宰速度加成 -->
+	<TraitDef>
+		<defName>Miles_D_StoveHand</defName>
+		<commonality>2.0</commonality>
+		<degreeDatas>
+			<li>
+				<label>灶台熟手</label>
+				<description>{PAWN_nameDef}在灶台前手脚利落，切配烹煮都很麻利，处理肉食也比常人更快。\n\n&lt;color=#00FF00&gt; - 烹饪速度 +25%\n - 屠宰速度 +5%&lt;/color&gt;</description>
+				<statOffsets>
+					<CookSpeed>0.25</CookSpeed>
+					<ButcheryFleshSpeed>0.05</ButcheryFleshSpeed>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+</Defs>

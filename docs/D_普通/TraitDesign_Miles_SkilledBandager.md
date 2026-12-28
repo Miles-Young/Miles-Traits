@@ -32,9 +32,9 @@
 ## 4. 文件清单
 
 ```
-1.7/Defs/TraitDefs/Miles_TraitDefs_SkilledBandager.xml          (新)
-Languages/English/DefInjected/TraitDefs/Miles_SkilledBandager.xml (新)
-docs/TraitDesign_Miles_SkilledBandager.md                        (本文档)
+1.7/Defs/TraitDefs/Miles_TraitDefs_D.xml          (新)
+Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_D.xml (新)
+docs/D_普通/TraitDesign_Miles_SkilledBandager.md                        (本文档)
 docs/TraitStatistics.md                                          (同步更新统计)
 ```
 
@@ -42,7 +42,7 @@ docs/TraitStatistics.md                                          (同步更新�
 
 ## 5. 文案
 
-**TraitDef `Miles_SkilledBandager`**
+**TraitDef `Miles_D_SkilledBandager`**
 - 中文 label：`包扎熟手`
 - 中文 description：
   > `{PAWN_nameDef}包扎伤口又快又稳，处理起伤情来手脚麻利。`
@@ -68,7 +68,7 @@ docs/TraitStatistics.md                                          (同步更新�
 ## 8. 批准记录
 
 - [x] 玩家批准方案 A（治疗速度 +25%，commonality 2.0）。
-- [x] 玩家确认 defName/英文名：`Miles_SkilledBandager` / `skilled bandager`。
+- [x] 玩家确认 defName/英文名：`Miles_D_SkilledBandager` / `skilled bandager`。
 - [x] 玩家确认文案可用。
 - [x] 玩家同意同步更新 `docs/TraitStatistics.md`。
 

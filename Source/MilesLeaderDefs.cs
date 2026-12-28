@@ -6,7 +6,7 @@ namespace MilesTraits
 	// Resolve optional Def references lazily, only after Def loading has completed.
 	internal static class MilesLeaderDefs
 	{
-		private const string LeaderTraitName = "Miles_NaturalLeader";
+		private const string LeaderTraitName = "Miles_B_NaturalLeader";
 		private const string DeathMourningName = "Miles_NaturalLeader_DeathMourning";
 
 		private static TraitDef leaderTrait;

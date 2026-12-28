@@ -8,7 +8,7 @@ namespace MilesTraits
 	// Resolve optional Def references lazily, only after Def loading has completed.
 	internal static class MilesMiracleDoctorDefs
 	{
-		private const string DoctorTraitName = "Miles_MiracleDoctor";
+		private const string DoctorTraitName = "Miles_EX_MiracleDoctor";
 
 		private static TraitDef doctorTrait;
 		private static bool doctorTraitResolved;

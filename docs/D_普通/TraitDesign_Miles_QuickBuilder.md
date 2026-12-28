@@ -32,9 +32,9 @@
 ## 4. 文件清单
 
 ```
-1.7/Defs/TraitDefs/Miles_TraitDefs_QuickBuilder.xml          (新)
-Languages/English/DefInjected/TraitDefs/Miles_QuickBuilder.xml (新)
-docs/TraitDesign_Miles_QuickBuilder.md                        (本文档)
+1.7/Defs/TraitDefs/Miles_TraitDefs_D.xml          (新)
+Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_D.xml (新)
+docs/D_普通/TraitDesign_Miles_QuickBuilder.md                        (本文档)
 docs/TraitStatistics.md                                       (同步更新统计)
 ```
 
@@ -42,7 +42,7 @@ docs/TraitStatistics.md                                       (同步更新统�
 
 ## 5. 文案
 
-**TraitDef `Miles_QuickBuilder`**
+**TraitDef `Miles_D_QuickBuilder`**
 - 中文 label：`速建者`
 - 中文 description：
   > `{PAWN_nameDef}干起建筑活来又快又利索，总能比别人更早把框架搭好。`
@@ -68,7 +68,7 @@ docs/TraitStatistics.md                                       (同步更新统�
 ## 8. 批准记录
 
 - [x] 玩家批准方案 A（建造速度 +25%，commonality 2.0）。
-- [x] 玩家确认 defName/英文名：`Miles_QuickBuilder` / `quick builder`。
+- [x] 玩家确认 defName/英文名：`Miles_D_QuickBuilder` / `quick builder`。
 - [x] 玩家确认文案可用（按 +25% 调整）。
 - [x] 玩家同意同步更新 `docs/TraitStatistics.md`。
 

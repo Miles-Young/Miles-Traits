@@ -2,11 +2,12 @@
 
 > 目标版本：**RimWorld 1.7**（本模组 `About.xml` 当前仅声明 `1.7`）  
 > 文档用途：特性查阅/对照统计（非玩法设计变更）  
-> 最后整理：2026-12-28（基于当前仓库内容；新增速建者、包扎熟手；增强领袖气质）
+> 最后整理：2026-12-28（基于当前仓库内容；新增档位 defName 分类，见 `docs/TraitTiers.md`）
 
 ## 1. 统计口径与说明
 
-- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 10 个）。
+- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 12 个）。
+- **档位命名**：TraitDef `defName` 已按 `Miles_<档位代码>_<特性名>` 分类（D/C/B/A/S/EX/Anomaly），规则与对照见 `docs/TraitTiers.md`；关联的 Thought/Hediff/Ability Def 与 Keyed 键名不变。
 - **原版特性（C 方案）**：
   - 提供“与本模组直接相关的原版特性”准确对照（含本模组设计文档中已参照 1.7.5041 的信息）。
   - 提供“原版 Core 常见特性”总表用于查阅覆盖；**该总表未在本工作区按 RimWorld 1.7 Core Defs 逐条核对**，条目/数值/文本可能随版本或 DLC/模组环境存在差异，使用前请以 1.7 Core Defs 为准。
@@ -15,46 +16,49 @@
 
 ## 2. 本模组特性总表（已核对）
 
-| 中文名 | 代码英文（defName / 英文 label） | 稀有度 commonality | 主要效果（摘要） | 冲突/关系 |
-|---|---|---:|---|---|
-| 裹身主义 | `Miles_CoveringDoctrine` / covering doctrine | 0.7 | 穿戴遮蔽衣物时心情 +5；裸露时额外心情 -8（与原版裸露心情叠加） | 与原版 `Nudist` 互斥（对位） |
-| 早起鸟 | `Miles_EarlyBird` / early bird | 1.3 | 白天（11h-18h）清醒心情 +12；夜间（23h-6h）清醒心情 -8；复用原版 NightOwl 时间窗判定 | 与原版 `NightOwl` 互斥（对位） |
-| 耐寒体质 | `Miles_ColdTolerant` / cold tolerant | 2.0 | 最低舒适温度 -10°C（`ComfyTemperatureMin -10`） | 无 |
-| 耐热体质 | `Miles_HeatTolerant` / heat tolerant | 2.0 | 最高舒适温度 +10°C（`ComfyTemperatureMax +10`） | 无 |
-| 领袖气质 | `Miles_NaturalLeader` / natural leader | 0.4 | 社交效果 +10%；谈判能力 +10%；精神崩溃阈值 -10%（更不易崩溃）；同地图其他殖民者心情 +6；同地图其他殖民者对其好感 +25；领袖死亡后同地图其他殖民者心情 -12（6天）；倒地/精神崩溃时光环失效；多名领袖不叠加 | 无（实现含 Thought/Harmony） |
-| 奇迹医师 | `Miles_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +30%；治疗质量 +30%；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
-| 编制血肉 | `Miles_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
-| 死境阻截 | `Miles_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +25%；精神崩溃阈值 +10%（更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
-| 速建者 | `Miles_QuickBuilder` / quick builder | 2.0 | 建造速度 +25%（`ConstructionSpeed +0.25`） | 无 |
-| 包扎熟手 | `Miles_SkilledBandager` / skilled bandager | 2.0 | 治疗速度 +25%（`MedicalTendSpeed +0.25`） | 无 |
+| 中文名 | 档位 | 代码英文（defName / 英文 label） | 稀有度 commonality | 主要效果（摘要） | 冲突/关系 |
+|---|---|---|---:|---|---|
+| 普通 (D) | 包扎熟手 | `Miles_D_SkilledBandager` / skilled bandager | 2.0 | 治疗速度 +25%（`MedicalTendSpeed +0.25`） | 无 |
+| 普通 (D) | 速建者 | `Miles_D_QuickBuilder` / quick builder | 2.0 | 建造速度 +25%（`ConstructionSpeed +0.25`） | 无 |
+| 普通 (D) | 耐寒体质 | `Miles_D_ColdTolerant` / cold tolerant | 2.0 | 最低舒适温度 -10°C（`ComfyTemperatureMin -10`） | 无 |
+| 普通 (D) | 耐热体质 | `Miles_D_HeatTolerant` / heat tolerant | 2.0 | 最高舒适温度 +10°C（`ComfyTemperatureMax +10`） | 无 |
+| 普通 (D) | 播种熟手 | `Miles_D_SkilledSower` / skilled sower | 2.0 | 种植工作速度 +25%（`PlantWorkSpeed +0.25`） | 无 |
+| 普通 (D) | 灶台熟手 | `Miles_D_StoveHand` / stove hand | 2.0 | 烹饪速度 +25%（`CookSpeed +0.25`）；屠宰速度 +5%（`ButcheryFleshSpeed +0.05`） | 无 |
+| 优良 (C) | 早起鸟 | `Miles_C_EarlyBird` / early bird | 1.3 | 白天（11h-18h）清醒心情 +12；夜间（23h-6h）清醒心情 -8；复用原版 NightOwl 时间窗判定 | 与原版 `NightOwl` 互斥（对位） |
+| 卓越 (B) | 裹身主义 | `Miles_B_CoveringDoctrine` / covering doctrine | 0.7 | 穿戴遮蔽衣物时心情 +5；裸露时额外心情 -8（与原版裸露心情叠加） | 与原版 `Nudist` 互斥（对位） |
+| 卓越 (B) | 领袖气质 | `Miles_B_NaturalLeader` / natural leader | 0.4 | 社交效果 +10%；谈判能力 +10%；精神崩溃阈值 -10%（更不易精神崩溃）；同地图其他殖民者心情 +6；同地图其他殖民者对其好感 +25；领袖死亡后同地图其他殖民者心情 -12（6天）；倒地/精神崩溃时光环失效；多名领袖不叠加 | 无（实现含 Thought/Harmony） |
+| 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +30%；治疗质量 +30%；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
+| 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
+| 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +25%；精神崩溃阈值 +10%（更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
+| 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0.01 | 进食速度 -50%（`EatingSpeed -0.50`）；免疫食用尸体/人肉与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（XML Patch nullifyingTraits）；直接食用尸体后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`） | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
 
 ## 3. 本模组特性明细
 
-### 3.1 裹身主义（`Miles_CoveringDoctrine` / covering doctrine）
+### 3.1 裹身主义（`Miles_B_CoveringDoctrine` / covering doctrine）
 - **定位**：原版裸体主义（`Nudist`）的对位特性（情绪向）。
 - **效果**：
   - 穿戴遮蔽衣物时：心情 +5（`Miles_CoveringDoctrine_Clothed`）。
   - 裸露时：额外心情 -8（`Miles_CoveringDoctrine_Naked`），与原版裸露心情叠加。
 - **机制备注**：复用原版 `ThoughtWorker_NudistNude` 判定裸体状态；通过 `invert` 区分穿衣/裸露；与 `Nudist` 双向互斥（TraitDef 冲突 + Patch 补丁）。
 
-### 3.2 早起鸟（`Miles_EarlyBird` / early bird）
+### 3.2 早起鸟（`Miles_C_EarlyBird` / early bird）
 - **定位**：原版夜猫子（`NightOwl`）的对位作息特性（情绪向）。
 - **效果**：
   - 白天（11h-18h）清醒：心情 +12（`Miles_EarlyBird_Day`）。
   - 夜间（23h-6h）清醒：心情 -8（`Miles_EarlyBird_Night`）。
 - **机制备注**：复用原版 `ThoughtWorker_IsDayForNightOwl` / `ThoughtWorker_IsNightForNightOwl` 时间窗；与 `NightOwl` 双向互斥；不提供 NightOwl 的黑暗心情免疫。
 
-### 3.3 耐寒体质（`Miles_ColdTolerant` / cold tolerant）
+### 3.3 耐寒体质（`Miles_D_ColdTolerant` / cold tolerant）
 - **定位**：温度舒适度特性。
 - **效果**：最低舒适温度 -10°C（`ComfyTemperatureMin` offset -10）。
 - **机制备注**：纯 XML `statOffsets`；安全温度下限按原版联动规则同步变化。
 
-### 3.4 耐热体质（`Miles_HeatTolerant` / heat tolerant）
+### 3.4 耐热体质（`Miles_D_HeatTolerant` / heat tolerant）
 - **定位**：温度舒适度特性。
 - **效果**：最高舒适温度 +10°C（`ComfyTemperatureMax` offset +10）。
 - **机制备注**：纯 XML `statOffsets`；安全温度上限按原版联动规则同步变化。
 
-### 3.5 领袖气质（`Miles_NaturalLeader` / natural leader）
+### 3.5 领袖气质（`Miles_B_NaturalLeader` / natural leader）
 - **定位**：光环/社交特性。
 - **效果**：
   - 常驻：社交效果 +10%（`SocialImpact` +0.10）。
@@ -66,7 +70,7 @@
   - 倒地或精神崩溃时光环失效；多名领袖不叠加。
 - **机制备注**：常驻加成为 TraitDef `statOffsets`；光环/哀悼含自定义 ThoughtWorker 与 Harmony 死亡思绪挂钩。
 
-### 3.6 奇迹医师（`Miles_MiracleDoctor` / miracle doctor）
+### 3.6 奇迹医师（`Miles_EX_MiracleDoctor` / miracle doctor）
 - **定位**：医疗特性（被动）。
 - **效果**：
   - 治疗速度 +30%（`MedicalTendSpeed`）。
@@ -74,7 +78,7 @@
   - 每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤）。
 - **机制备注**：基础数值为 XML `statOffsets`；“直接痊愈”概率由 C# Harmony 逻辑实现。
 
-### 3.7 编制血肉（`Miles_WovenFlesh` / woven flesh）
+### 3.7 编制血肉（`Miles_EX_WovenFlesh` / woven flesh）
 - **定位**：医疗/主动能力特性。
 - **效果**：
   - 手术成功率 +10%（`MedicalSurgerySuccessChance`）。
@@ -89,7 +93,7 @@
   - `Miles_Overexertion`（超凡透支）：持续 5 天；意识 -10%；全局工作速度 x90%。
   - `Miles_NewlyGrownTissue`（新生组织）：持续 10 天；疼痛休克阈值 -10%；移动速度 x75%。
 
-### 3.8 死境阻截（`Miles_DeathrealmIntercept` / deathrealm interceptor）
+### 3.8 死境阻截（`Miles_EX_DeathrealmIntercept` / deathrealm interceptor）
 - **定位**：医疗/复活主动能力特性（高收益高代价）。
 - **效果**：
   - 手术成功率 +25%（`MedicalSurgerySuccessChance`）。
@@ -103,16 +107,40 @@
 - **关联状态**：
   - `Miles_Overexertion`（超凡透支）：持续 5 天；意识 -10%；全局工作速度 x90%。
   - `Miles_ResurrectionWeakness`（复生虚弱）：持续 10 天；意识 -20%；移动速度 x80%；精神崩溃阈值 +20%。
-### 3.9 速建者（`Miles_QuickBuilder` / quick builder）
+
+### 3.9 速建者（`Miles_D_QuickBuilder` / quick builder）
 - **定位**：建造向正面特性（纯数值增益）。
 - **效果**：
   - 建造速度 +25%（`ConstructionSpeed` offset +0.25）。
 - **机制备注**：纯 XML `statOffsets`，无额外机制。
-### 3.10 包扎熟手（`Miles_SkilledBandager` / skilled bandager）
+
+### 3.10 包扎熟手（`Miles_D_SkilledBandager` / skilled bandager）
 - **定位**：医疗向正面特性（纯数值增益）。
 - **效果**：
   - 治疗速度 +25%（`MedicalTendSpeed` offset +0.25）。
 - **机制备注**：纯 XML `statOffsets`，无额外机制。
+
+### 3.11 播种熟手（`Miles_D_SkilledSower` / skilled sower）
+- **定位**：种植向正面特性（纯数值增益）。
+- **效果**：
+  - 种植工作速度 +25%（`PlantWorkSpeed` offset +0.25）。
+- **机制备注**：纯 XML `statOffsets`，无额外机制；PlantWorkSpeed 的 1.7 实际作用范围（是否含收获等）需游戏内实测确认。
+
+### 3.12 厄兆胃口（`Miles_Anomaly_HarbingerAppetite` / harbinger appetite）
+- **定位**：异象风味稀有特性（参考原版 Harbinger Tree 命名风格；无 Anomaly DLC 硬依赖）。
+- **效果**：
+  - 常驻：进食速度 -50%（`EatingSpeed -0.50`）。
+  - 常驻免疫（负面心情）：食用尸体/人肉（`AteCorpse`、`AteHumanlikeMeatDirect`、`AteHumanlikeMeatAsIngredient`、`AteRawHumanlikeMeat`）以及观察尸体、屠宰人类、穿戴死者衣物/人皮衣物（`ObservedLayingCorpse`、`ObservedLayingRottingCorpse`、`ButcheredHumanlikeCorpse`、`KnowButcheredHumanlikeCorpse`、`ButcheredHumanlikeCorpseOpinion`、`DeadMansApparel`、`HumanLeatherApparelSad`）。
+  - 触发：仅直接食用尸体（Corpse）后，获得/刷新“厄兆饱足”（1天，60000 ticks，可刷新）。
+  - 厄兆饱足：心情 +6（Thought `Miles_HarbingerSatietyMood`，`ThoughtWorker_Hediff`）；伤口愈合速度 x11.0（Hediff `Miles_HarbingerSatiety`，`InjuryHealingFactor` factor 11.0）。
+- **机制备注**：常驻数值与免疫通过 XML/Patch 实现；尸体摄入触发通过 C# Harmony Postfix（`Thing.Ingested(Pawn ingester, float nutritionWanted)`，RimWorld 1.7 的进食主入口，调用方 `RimWorld.Toils_Ingest.FinalizeIngest`；`__instance is Corpse` 时判定为直接食用尸体）。未纳入正面食人思绪或未列出的其他思绪。
+
+### 3.13 灶台熟手（`Miles_D_StoveHand` / stove hand）
+- **定位**：烹饪/屠宰向正面特性（纯数值增益）。
+- **效果**：
+  - 烹饪速度 +25%（`CookSpeed +0.25`）。
+  - 屠宰速度 +5%（`ButcheryFleshSpeed +0.05`）。
+- **机制备注**：纯 XML `statOffsets`，无额外机制；不包含制药速度（`DrugCookingSpeed`）与屠宰效率（`ButcheryFleshEfficiency`）。
 
 ## 4. 原版特性对照（与本模组直接相关）
 
@@ -120,15 +148,14 @@
 
 | 原版中文（常用译名） | 代码英文（defName / 英文 label） | 与本模组关系 | 已知关键信息（待以 1.7 Core Defs 最终确认） | 核对状态 |
 |---|---|---|---|---|
-| 夜猫子 | `NightOwl` / night owl | 被 `Miles_EarlyBird` 对位并互斥 | commonality 1.3；白天（11h-18h）清醒心情 -10；夜间（23h-6h）清醒心情 +16；原版 `Dark` 思想对其免疫（nullifyingTraits 含 NightOwl） | 设计文档已参照 1.7.5041；仍建议以 Core Defs 复核 |
-| 裸体主义 | `Nudist` / nudist | 被 `Miles_CoveringDoctrine` 对位并互斥 | 裸体时获得正面心情（原版思想），穿衣不适；本模组复用其裸体判定 worker（`ThoughtWorker_NudistNude`） | 关系已核对；具体数值待 1.7 Core Defs 复核 |
+| 夜猫子 | `NightOwl` / night owl | 被 `Miles_C_EarlyBird` 对位并互斥 | commonality 1.3；白天（11h-18h）清醒心情 -10；夜间（23h-6h）清醒心情 +16；原版 `Dark` 思想对其免疫（nullifyingTraits 含 NightOwl） | 设计文档已参照 1.7.5041；仍建议以 Core Defs 复核 |
+| 裸体主义 | `Nudist` / nudist | 被 `Miles_B_CoveringDoctrine` 对位并互斥 | 裸体时获得正面心情（原版思想），穿衣不适；本模组复用其裸体判定 worker（`ThoughtWorker_NudistNude`） | 关系已核对；具体数值待 1.7 Core Defs 复核 |
 
 ### 4.1 对位速查
-
 | 本模组特性 | 原版对位 | 时间窗/判定 | 本模组效果 | 原版参照效果（摘要） |
 |---|---|---|---|---|
-| `Miles_EarlyBird`（早起鸟） | `NightOwl`（夜猫子） | 白天 11h-18h / 夜间 23h-6h（复用原版 worker） | 白天 +12 / 夜间 -8 | 白天 -10 / 夜间 +16（参照 1.7.5041） |
-| `Miles_CoveringDoctrine`（裹身主义） | `Nudist`（裸体主义） | 裸体判定复用 `ThoughtWorker_NudistNude` | 穿衣 +5 / 裸露额外 -8（叠加原版裸露） | 裸体有正面心情、穿衣不适（具体数值待 Core Defs 复核） |
+| `Miles_C_EarlyBird`（早起鸟） | `NightOwl`（夜猫子） | 白天 11h-18h / 夜间 23h-6h（复用原版 worker） | 白天 +12 / 夜间 -8 | 白天 -10 / 夜间 +16（参照 1.7.5041） |
+| `Miles_B_CoveringDoctrine`（裹身主义） | `Nudist`（裸体主义） | 裸体判定复用 `ThoughtWorker_NudistNude` | 穿衣 +5 / 裸露额外 -8（叠加原版裸露） | 裸体有正面心情、穿衣不适（具体数值待 Core Defs 复核） |
 
 ## 5. 原版 Core 常见特性总表（覆盖查阅，待 1.7 核对）
 
@@ -180,8 +207,4 @@
 
 - 新增/修改本模组特性后，应同步更新第 2、3 节（以 Def 为准）。
 - 若要将第 5 节升级为“1.7 已核对”，需读取 RimWorld 1.7 Core `TraitDef`/相关 ThoughtDef 并逐条核对后再更新状态。  
-- 本文档不替代 `docs/TraitDesign_*.md` 设计文档；设计细节与实现取舍以对应设计文档与实际 Def/代码为准。
-
-
-
-
+- 本文档不替代各档位目录（`docs/D_普通/`、`docs/C_优良/`、`docs/B_卓越/`、`docs/EX_超凡/`、`docs/Anomaly_异象/`）下的 `TraitDesign_*.md` 设计文档（索引见 `docs/TraitTiers.md` 第 4 节）；设计细节与实现取舍以对应设计文档与实际 Def/代码为准。

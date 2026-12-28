@@ -1,0 +1,71 @@
+﻿# 特性档位与 defName 分类（Miles' Traits）
+
+> 目标版本：**RimWorld 1.7**  
+> 最后整理：2026-12-28
+
+## 1. 分类规则
+
+- 本模组 `TraitDef` 的 `defName` 统一格式为 `Miles_<档位代码>_<特性名>`。
+- 档位按 `commonality` 权重区间归档；**仅重命名 `defName`，不修改 `commonality`、数值、效果、标签或描述**。
+- 关联 `ThoughtDef` / `HediffDef` / `AbilityDef` 的 `defName` 与 `Languages/*/Keyed` 键名保持不变；仅同步更新 `requiredTraits`、`nullifyingTraits`、`conflictingTraits`、DefInjected 键与 C# 字符串常量中的`特性`引用。
+
+## 2. 档位表
+
+| 档位 | 代码 | 基准权重 commonality | 当前特性 |
+|---|---|---:|---|
+| 普通 | `D` | 2 | 包扎熟手、速建者、耐寒体质、耐热体质、播种熟手、灶台熟手 |
+| 优良 | `C` | 1 | 早起鸟（1.3） |
+| 卓越 | `B` | 0.5 | 裹身主义（0.7）、领袖气质（0.4） |
+| 史诗 | `A` | 0.2 | —（预留） |
+| 传奇 | `S` | 0.05 | —（预留） |
+| 超凡 | `EX` | 0.01 | 奇迹医师、编制血肉、死境阻截 |
+| 异象（独立分类） | `Anomaly` | 不限 | 厄兆胃口 |
+
+- 非标准权重按最接近的基准权重归档，原 `commonality` 数值保留。
+- `史诗 (A)`、`传奇 (S)` 目前无特性，留待后续新增。
+- `异象 (Anomaly)` 为独立分类，不属于六档序列；「厄兆胃口」仅采用异象风味，无 Anomaly DLC 硬依赖。
+
+## 3. defName 对照（旧 → 新）
+
+| 中文名 | 档位 | 旧 defName | 新 defName | commonality |
+|---|---|---|---|---:|
+| 包扎熟手 | 普通 (D) | `Miles_SkilledBandager` | `Miles_D_SkilledBandager` | 2.0 |
+| 速建者 | 普通 (D) | `Miles_QuickBuilder` | `Miles_D_QuickBuilder` | 2.0 |
+| 耐寒体质 | 普通 (D) | `Miles_ColdTolerant` | `Miles_D_ColdTolerant` | 2.0 |
+| 耐热体质 | 普通 (D) | `Miles_HeatTolerant` | `Miles_D_HeatTolerant` | 2.0 |
+| 播种熟手 | 普通 (D) | `Miles_SkilledSower` | `Miles_D_SkilledSower` | 2.0 |
+| 灶台熟手 | 普通 (D) | `Miles_StoveHand` | `Miles_D_StoveHand` | 2.0 |
+| 早起鸟 | 优良 (C) | `Miles_EarlyBird` | `Miles_C_EarlyBird` | 1.3 |
+| 裹身主义 | 卓越 (B) | `Miles_CoveringDoctrine` | `Miles_B_CoveringDoctrine` | 0.7 |
+| 领袖气质 | 卓越 (B) | `Miles_NaturalLeader` | `Miles_B_NaturalLeader` | 0.4 |
+| 奇迹医师 | 超凡 (EX) | `Miles_MiracleDoctor` | `Miles_EX_MiracleDoctor` | 0.01 |
+| 编制血肉 | 超凡 (EX) | `Miles_WovenFlesh` | `Miles_EX_WovenFlesh` | 0.01 |
+| 死境阻截 | 超凡 (EX) | `Miles_DeathrealmIntercept` | `Miles_EX_DeathrealmIntercept` | 0.01 |
+| 厄兆胃口 | 异象 (Anomaly) | `Miles_HarbingerAppetite` | `Miles_Anomaly_HarbingerAppetite` | 0.01 |
+
+## 4. 文件组织（按档位整合）
+
+### 4.1 Def 与翻译 XML
+
+- `1.7/Defs/TraitDefs/`：按档位合并为 `Miles_TraitDefs_D.xml`、`Miles_TraitDefs_C.xml`、`Miles_TraitDefs_B.xml`、`Miles_TraitDefs_EX.xml`、`Miles_TraitDefs_Anomaly.xml`；每个文件一个 `<Defs>` 根，内含该档位全部 `<TraitDef>`。
+- `Languages/English/DefInjected/TraitDefs/`：同名按档位合并为 5 个文件，键名不变；其他语言目录如有对应文件可按同样方式扩充。
+- 史诗 (A)、传奇 (S) 暂无特性，不创建占位 XML 文件。
+
+### 4.2 设计文档目录
+
+- `docs/` 根目录保留总索引类文档：`TraitStatistics.md`（特性统计总表）、`TraitTiers.md`（本文档）。
+- 各特性的设计文档 `TraitDesign_*.md` 按档位放入子目录（文件名保留原命名，正文中的 `defName` 与 XML 文件路径已同步为当前值）；史诗 (A)、传奇 (S) 暂无特性，不建空目录。
+
+| 档位目录 | 对应档位合并 XML | 包含的设计文档 |
+|---|---|---|
+| `docs/D_普通/` | `Miles_TraitDefs_D.xml` | `TraitDesign_Miles_TemperatureConstitution.md`（耐寒/耐热）、`TraitDesign_Miles_QuickBuilder.md`、`TraitDesign_Miles_SkilledBandager.md`、`TraitDesign_Miles_SkilledSower.md`、`TraitDesign_Miles_StoveHand.md` |
+| `docs/C_优良/` | `Miles_TraitDefs_C.xml` | `TraitDesign_Miles_EarlyBird.md` |
+| `docs/B_卓越/` | `Miles_TraitDefs_B.xml` | `TraitDesign_Miles_CoveringDoctrine.md`、`TraitDesign_Miles_NaturalLeader.md` |
+| `docs/EX_超凡/` | `Miles_TraitDefs_EX.xml` | `TraitDesign_Miles_MiracleDoctor.md`、`TraitDesign_Miles_WovenFlesh.md`、`TraitDesign_Miles_DeathrealmIntercept.md` |
+| `docs/Anomaly_异象/` | `Miles_TraitDefs_Anomaly.xml` | `TraitDesign_Miles_HarbingerAppetite.md` |
+
+## 5. 兼容性与维护说明
+
+- **存档兼容**：不做旧 defName 兼容；旧存档中带有旧特性 defName 的角色会丢失这些特性，需开新档或在角色编辑器中重新添加。
+- 新增特性时，按目标 `commonality` 选择档位代码，并按 `Miles_<档位代码>_<特性名>` 命名，追加到对应档位 XML 文件；设计文档放入对应 `docs/<档位目录>/`，同时更新本文档与 `docs/TraitStatistics.md`。
+- 设计文档 `TraitDesign_*.md` 正文中的特性 `defName` 与 TraitDef XML 路径已同步为当前值；关联 Thought/Hediff/Ability/Keyed 的名称保持原样。

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 优良（C）档位特性英文翻译 -->
+	<Miles_C_EarlyBird.degreeDatas.0.description>{PAWN_nameDef} likes to rise with the day and turn in early. {PAWN_pronoun} feels energized during daylight hours, but grows irritable when kept up late at night.\n\n&lt;color=#00FF00&gt; - +12 mood while awake during the day (11h-18h)\n - -8 mood while awake at night (23h-6h)&lt;/color&gt;</Miles_C_EarlyBird.degreeDatas.0.description>
+	<Miles_C_EarlyBird.degreeDatas.0.label>early bird</Miles_C_EarlyBird.degreeDatas.0.label>
+</LanguageData>
+

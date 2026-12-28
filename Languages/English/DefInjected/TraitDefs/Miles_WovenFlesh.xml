@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<LanguageData>
-	<Miles_WovenFlesh.degreeDatas.0.label>woven flesh</Miles_WovenFlesh.degreeDatas.0.label>
-	<Miles_WovenFlesh.degreeDatas.0.description>{PAWN_nameDef}'s body is living tissue woven with care, able to close other people's gaps piece by piece.\n\n&lt;color=#00FF00&gt; - +10% surgery success chance\n - +15% medical tend speed\n - Active ability: limb regeneration (randomly restore one missing limb or organ of the target; 15-day cooldown)\n - Caster gains overexertion for 5 days; the regenerated pawn gains newly grown tissue for 10 days&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - While newly grown tissue is present: -10% pain shock threshold, -25% move speed&lt;/color&gt;&lt;/color&gt;</Miles_WovenFlesh.degreeDatas.0.description>
-</LanguageData>

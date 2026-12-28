@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 超凡（EX）档位特性 -->
+
+	<!-- 奇迹医师：治疗速度与质量提升，并处理完的伤口有 25% 独立概率直接痊愈 -->
+	<TraitDef>
+		<defName>Miles_EX_MiracleDoctor</defName>
+		<commonality>0.01</commonality>
+		<degreeDatas>
+			<li>
+				<label>奇迹医师</label>
+				<description>{PAWN_nameDef}拥有近乎奇迹般的医术，治疗起来又快又稳，偶尔甚至能让重伤瞬间痊愈。\n\n&lt;color=#00FF00&gt; - 治疗速度 +30%\n - 治疗质量 +30%\n - 每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤）&lt;/color&gt;</description>
+				<statOffsets>
+					<MedicalTendSpeed>0.3</MedicalTendSpeed>
+					<MedicalTendQuality>0.3</MedicalTendQuality>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<!-- 编制血肉：医术加成 + 主动技能「肢体再生」 -->
+	<TraitDef>
+		<defName>Miles_EX_WovenFlesh</defName>
+		<commonality>0.01</commonality>
+		<degreeDatas>
+			<li>
+				<label>编制血肉</label>
+				<description>{PAWN_nameDef}的身体像被精心编织过的活体组织，能把别人的残缺一点点补回来。\n\n&lt;color=#00FF00&gt; - 手术成功率 +10%\n - 治疗速度 +15%\n - 主动技能：肢体再生（随机再生目标一个缺失的肢体或器官，冷却 15 天）\n - 施法者获得「超凡透支」5 天，被再生者获得「新生组织」10 天&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - 新生组织期间：休克阈值 -10%、移动速度 -25%&lt;/color&gt;&lt;/color&gt;</description>
+				<statOffsets>
+					<MedicalSurgerySuccessChance>0.10</MedicalSurgerySuccessChance>
+					<MedicalTendSpeed>0.15</MedicalTendSpeed>
+				</statOffsets>
+				<abilities>
+					<li>Miles_LimbRegeneration</li>
+				</abilities>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<!-- 死境阻截：手术成功率提升，精神崩溃阈值提高，并原生授予主动技能「生体复生」 -->
+	<TraitDef>
+		<defName>Miles_EX_DeathrealmIntercept</defName>
+		<commonality>0.01</commonality>
+		<degreeDatas>
+			<li>
+				<label>死境阻截</label>
+				<description>{PAWN_nameDef}游走于生死之间，能以惊人的成功率完成手术，甚至把刚逝去的人从死境拉回。\n\n&lt;color=#00FF00&gt; - 手术成功率 +25%\n - 主动技能：生体复生（复活 3 天内死亡的人类，冷却 40 天）\n - 施法者获得「超凡透支」5 天，被复活者获得「复生虚弱」10 天\n\n&lt;color=#FF7070&gt; - 精神崩溃阈值 +10%（更易精神崩溃）&lt;/color&gt;&lt;/color&gt;</description>
+				<statOffsets>
+					<MedicalSurgerySuccessChance>0.25</MedicalSurgerySuccessChance>
+					<MentalBreakThreshold>0.10</MentalBreakThreshold>
+				</statOffsets>
+				<abilities>
+					<li>Miles_BioResurrection</li>
+				</abilities>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+</Defs>

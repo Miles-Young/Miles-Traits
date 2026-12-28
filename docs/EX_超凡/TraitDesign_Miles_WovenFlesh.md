@@ -1,4 +1,4 @@
-# 特性设计文档：编制血肉（Woven Flesh）
+﻿# 特性设计文档：编制血肉（Woven Flesh）
 
 > 状态：**v1.0（已批准；已实现，Def 解析与编译已验证，待玩家功能实测）**  
 > 目标版本：RimWorld **1.7**  
@@ -10,7 +10,7 @@
 
 | 项目 | 内容 | 数值 / 规则 |
 |---|---|---|
-| 特性名 | `编制血肉` / `woven flesh` | `defName = Miles_WovenFlesh`，`commonality = 0.01` |
+| 特性名 | `编制血肉` / `woven flesh` | `defName = Miles_EX_WovenFlesh`，`commonality = 0.01` |
 | 被动① | 手术成功率 | `statOffsets MedicalSurgerySuccessChance 0.10`（+10 个百分点） |
 | 被动② | 治疗速度 | `statOffsets MedicalTendSpeed 0.15`（+15%） |
 | 主动技能 | `肢体再生` / `limb regeneration` | `defName = Miles_LimbRegeneration`；**随机**为目标复原**一个**缺失的肢体或器官；射程 9.9 格；冷却 **15 天**（900000 ticks）；不征召可用；AI 不自动施放；**目标不含自己** |
@@ -42,16 +42,16 @@
 ### 预期变更文件
 
 ```text
-1.7/Defs/TraitDefs/Miles_TraitDefs_WovenFlesh.xml                 (新)
+1.7/Defs/TraitDefs/Miles_TraitDefs_EX.xml                 (新)
 1.7/Defs/AbilityDefs/Miles_AbilityDefs_LimbRegeneration.xml      (新)
 1.7/Defs/HediffDefs/Miles_HediffDefs_NewlyGrownTissue.xml       (新)
 Source/CompAbilityEffect_MilesLimbRegeneration.cs                (新：自定义 AbilityComp)
 Source/MilesHediffUtility.cs                                    (新：共用小工具)
-Languages/English/DefInjected/TraitDefs/Miles_WovenFlesh.xml            (新)
+Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_EX.xml            (新)
 Languages/English/DefInjected/AbilityDefs/Miles_LimbRegeneration.xml     (新)
 Languages/English/DefInjected/HediffDefs/Miles_NewlyGrownTissue.xml    (新)
 1.7/Assemblies/MilesTraits.dll                                   (重编)
-docs/TraitDesign_Miles_WovenFlesh.md                             (本文档)
+docs/EX_超凡/TraitDesign_Miles_WovenFlesh.md                             (本文档)
 ```
 
 同时修改：`Source/CompAbilityEffect_MilesBioResurrection.cs`（改用共用工具，去掉重复的 ApplyOrRefresh）。
@@ -68,7 +68,7 @@ docs/TraitDesign_Miles_WovenFlesh.md                             (本文档)
 
 ## 4. 文案
 
-**特性 `Miles_WovenFlesh`**
+**特性 `Miles_EX_WovenFlesh`**
 - 中文：`编制血肉` / `{PAWN_nameDef}的身体像被精心编织过的活体组织，能把别人的残缺一点点补回来。\n\n<color=#00FF00> - 手术成功率 +10%\n - 治疗速度 +15%\n - 主动技能：肢体再生（随机再生目标一个缺失的肢体或器官，冷却 15 天）\n - 施法者获得「超凡透支」5 天，被再生者获得「新生组织」10 天</color>\n\n<color=#FF7070> - 新生组织期间：休克阈值 -10%、移动速度 -25%</color></color>`
 - 英文：`woven flesh` / `{PAWN_nameDef}'s body is living tissue woven with care, able to close other people's gaps piece by piece.\n\n<color=#00FF00> - +10% surgery success chance\n - +15% medical tend speed\n - Active ability: limb regeneration (randomly restore one missing limb or organ of the target; 15-day cooldown)\n - Caster gains overexertion for 5 days; the regenerated pawn gains newly grown tissue for 10 days</color>\n\n<color=#FF7070> - While newly grown tissue is present: -10% pain shock threshold, -25% move speed</color></color>`
 
@@ -84,7 +84,7 @@ docs/TraitDesign_Miles_WovenFlesh.md                             (本文档)
 
 1. ✅ 编译：`Source/*.cs` 针对 RimWorld 1.7 + 1.7 版 `0Harmony.dll`，**0 错误 0 警告**；`1.7/Assemblies/MilesTraits.dll` 已重编。
 2. ✅ DLL 类型名核对：`CompProperties_MilesLimbRegeneration` / `CompAbilityEffect_MilesLimbRegeneration` 在**全局命名空间**，与 XML 的 `Class=` 一致（上一版误放进 `MilesTraits` 命名空间会导致技能 Def 加载失败，已修正）。
-3. ✅ 用游戏自带 XML 解析器在真实 1.7 运行时里解析：`Miles_WovenFlesh`（commonality 0.01 / degree 0 / label 编制血肉 / 2 条 statOffsets / abilities → Miles_LimbRegeneration）、`Miles_NewlyGrownTissue`（label / initialSeverity 1 / SeverityPerDay -0.1）均正常；两个 AbilityDef 去掉 `<comps>` 后解析正常（目标参数、冷却、射程都对）。
+3. ✅ 用游戏自带 XML 解析器在真实 1.7 运行时里解析：`Miles_EX_WovenFlesh`（commonality 0.01 / degree 0 / label 编制血肉 / 2 条 statOffsets / abilities → Miles_LimbRegeneration）、`Miles_NewlyGrownTissue`（label / initialSeverity 1 / SeverityPerDay -0.1）均正常；两个 AbilityDef 去掉 `<comps>` 后解析正常（目标参数、冷却、射程都对）。
 4. ⚠️ **未能在此环境验证**：两个 AbilityDef 的 `<comps>` 完整解析——Verse 解析 XML `Class=` 时只搜「运行中模组」的程序集，而沙箱无法构造 `ModContentPack`（`ModLister` 静态初始化需要完整游戏环境）。游戏里同一机制对已有的「生体复生」是生效的（Player.log 无本模组报错），新 comp 沿用完全相同的约定。
 5. ❌ **游戏内实测未做**（需玩家）：按钮出现、施放后真的长出肢体、两个 debuff 的时长与数值、冷却、目标不能选自己。
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 异象（Anomaly）档位特性 -->
+
+	<!-- 厄兆胃口：异象风味特性，进食速度降低，食用尸体触发厄兆饱足 -->
+	<TraitDef>
+		<defName>Miles_Anomaly_HarbingerAppetite</defName>
+		<commonality>0.01</commonality>
+		<degreeDatas>
+			<li>
+				<label>厄兆胃口</label>
+				<description>{PAWN_nameDef}对尸骸与生肉怀有异象般的饥渴。{PAWN_pronoun}进食缓慢，却能从亵渎般的饱餐中获得可怖的愈合力。\n\n&lt;color=#00FF00&gt; - 不受食用尸体/人肉造成的进食负面心情影响\n - 不受观察尸体、屠宰人类、穿戴死者衣物/人皮衣物造成的相关负面心情影响\n - 直接食用尸体后获得“厄兆饱足”（1天，可刷新）：心情 +6，伤口愈合速度 x1100%&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - 进食速度 -50%&lt;/color&gt;</description>
+				<statOffsets>
+					<EatingSpeed>-0.50</EatingSpeed>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+</Defs>

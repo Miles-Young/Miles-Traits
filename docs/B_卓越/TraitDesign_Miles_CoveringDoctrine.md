@@ -1,4 +1,4 @@
-# 特性设计文档：裹身主义（Covering Doctrine）
+﻿# 特性设计文档：裹身主义（Covering Doctrine）
 
 > 状态：**设计稿 v2（未实现，待玩家批准）**  
 > 已核对：本机 RimWorld **1.7.5041 rev1065** Core Defs 与 `Assembly-CSharp.dll`；参考模组 `D:\SteamLibrary\steamapps\workshop\content\294100\3660313939`（青的更多特性2）  
@@ -46,7 +46,7 @@
 - 否则返回 active（即“按裸体主义口径判定为裸露”）。
 
 原版正是用同一个 worker 配合 `<invert>true</invert>` 实现 `HappyNude`（+20，裸体）与 `ClothedNudist`（-3，穿衣）。因此本特性**完全可以用 XML 复用该 worker**，无需任何自定义 C#：
-- `Miles_CoveringDoctrine_Naked`：`workerClass=ThoughtWorker_NudistNude`，`requiredTraits=Miles_CoveringDoctrine`，`baseMoodEffect=-8`（裸露时激活）。
+- `Miles_CoveringDoctrine_Naked`：`workerClass=ThoughtWorker_NudistNude`，`requiredTraits=Miles_B_CoveringDoctrine`，`baseMoodEffect=-8`（裸露时激活）。
 - `Miles_CoveringDoctrine_Clothed`：同上 + `<invert>true</invert>`，`baseMoodEffect=+5`（非裸露时激活）。
 
 这比 v1 提案的“自写 2 个 C# ThoughtWorker”更符合 AGENTS.md 最小侵入顺序（第 3.1/3.2 条：原生字段与已有 Def/worker 语义匹配时优先），且保证判定与原版 Nudist **逐字节一致**，无编译依赖、无 DLL 维护负担。
@@ -56,7 +56,7 @@
 
 因此建议：
 1. 本特性 XML 内写 `<conflictingTraits><li>Nudist</li></conflictingTraits>`；
-2. `1.7/Patches/` 中用 `PatchOperationConditional` + `PatchOperationAdd` 把 `Miles_CoveringDoctrine` 追加到原版 `Nudist` 的 `conflictingTraits`（若节点不存在则创建）——双向互斥，且不修改原版源文件。
+2. `1.7/Patches/` 中用 `PatchOperationConditional` + `PatchOperationAdd` 把 `Miles_B_CoveringDoctrine` 追加到原版 `Nudist` 的 `conflictingTraits`（若节点不存在则创建）——双向互斥，且不修改原版源文件。
 
 > 这是相对 v1 提案的**实质性方案变更**（取消 C# 程序集、新增 1 条针对原版 Def 的补丁），按 AGENTS.md 需你明确批准。
 
@@ -67,7 +67,7 @@
 
 ## 5. 文案终稿（供审定，中/英）
 
-**TraitDef `Miles_CoveringDoctrine`**
+**TraitDef `Miles_B_CoveringDoctrine`**
 - 中文 label：`裹身主义`
 - 中文 description：
   > `{PAWN_nameDef}认为衣物与遮蔽是体面和秩序的象征，赤身露体会让{PAWN_pronoun}坐立难安。{PAWN_pronoun}并不排斥穿衣，反而会在衣衫妥帖时感到踏实自在。`
@@ -93,10 +93,10 @@
 ```
 About/About.xml
 LoadFolders.xml
-1.7/Defs/TraitDefs/Miles_TraitDefs_CoveringDoctrine.xml
+1.7/Defs/TraitDefs/Miles_TraitDefs_B.xml
 1.7/Defs/ThoughtDefs/Miles_Thoughts_CoveringDoctrine.xml
 1.7/Patches/Miles_Patch_NudistConflict.xml
-Languages/English/DefInjected/TraitDefs/Miles_CoveringDoctrine.xml
+Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_B.xml
 Languages/English/DefInjected/ThoughtDefs/Miles_CoveringDoctrine.xml
 ```
 （中文文本按参考模组惯例直接写在 Def XML 中。）

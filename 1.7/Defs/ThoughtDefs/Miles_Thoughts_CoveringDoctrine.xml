@@ -7,7 +7,7 @@
 		<validWhileDespawned>true</validWhileDespawned>
 		<invert>true</invert>
 		<requiredTraits>
-			<li>Miles_CoveringDoctrine</li>
+			<li>Miles_B_CoveringDoctrine</li>
 		</requiredTraits>
 		<stages>
 			<li>
@@ -23,7 +23,7 @@
 		<workerClass>ThoughtWorker_NudistNude</workerClass>
 		<validWhileDespawned>true</validWhileDespawned>
 		<requiredTraits>
-			<li>Miles_CoveringDoctrine</li>
+			<li>Miles_B_CoveringDoctrine</li>
 		</requiredTraits>
 		<stages>
 			<li>

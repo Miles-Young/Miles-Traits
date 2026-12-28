@@ -1,4 +1,4 @@
-# 特性设计文档：死境阻截（Deathrealm Intercept）
+﻿# 特性设计文档：死境阻截（Deathrealm Intercept）
 
 > 状态：**v1.4（已批准；已实现，补丁在 1.7 真实运行时下验证通过，待玩家功能实测）**  
 > 目标版本：RimWorld **1.7**  
@@ -10,7 +10,7 @@
 
 | 项目 | 内容 | 数值 / 规则 |
 |---|---|---|
-| 特性名 | `死境阻截` / `deathrealm interceptor` | `defName = Miles_DeathrealmIntercept`，`commonality = 0.01` |
+| 特性名 | `死境阻截` / `deathrealm interceptor` | `defName = Miles_EX_DeathrealmIntercept`，`commonality = 0.01` |
 | 正面属性 | 手术成功率 | `statOffsets MedicalSurgerySuccessChance 0.25`（加算 +25 个百分点） |
 | 混合属性 | 精神崩溃阈值 | `statOffsets MentalBreakThreshold 0.10`（字面 +10 个百分点；原版语义为**更容易**精神崩溃，0.35 → 0.45，属玩家明确要求的正负混合设计） |
 | 主动技能 | `生体复生` / `bio-resurrection` | 指定 3 天内死亡的人类尸体并复活；射程 9.9 格；冷却 **40 天**（2400000 ticks）；不征召也可使用；AI 不自动施放 |
@@ -59,16 +59,16 @@
 ### 预期变更文件
 
 ```text
-1.7/Defs/TraitDefs/Miles_TraitDefs_DeathrealmIntercept.xml          (新)
+1.7/Defs/TraitDefs/Miles_TraitDefs_EX.xml          (新)
 1.7/Defs/AbilityDefs/Miles_AbilityDefs_BioResurrection.xml          (新)
 1.7/Defs/HediffDefs/Miles_HediffDefs_DeathrealmIntercept.xml        (新)
-Languages/English/DefInjected/TraitDefs/Miles_DeathrealmIntercept.xml   (新)
+Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_EX.xml   (新)
 Languages/English/DefInjected/AbilityDefs/Miles_BioResurrection.xml     (新)
 Languages/English/DefInjected/HediffDefs/Miles_DeathrealmIntercept.xml  (新)
 Source/CompAbilityEffect_MilesBioResurrection.cs                    (新：自定义 AbilityComp)
 Source/Harmony_TraitAbilities.cs                                    (新：技能授予补授补丁)
 1.7/Assemblies/MilesTraits.dll                                      (重编)
-docs/TraitDesign_Miles_DeathrealmIntercept.md                       (本文档)
+docs/EX_超凡/TraitDesign_Miles_DeathrealmIntercept.md                       (本文档)
 ```
 
 不修改：`About/About.xml`、已有 Def/Patch/翻译、`packageId`、`supportedVersions`（保持仅 `1.7`）。
@@ -85,7 +85,7 @@ docs/TraitDesign_Miles_DeathrealmIntercept.md                       (本文档)
 
 ## 4. 文案草案（待批准）
 
-**特性 `Miles_DeathrealmIntercept`**
+**特性 `Miles_EX_DeathrealmIntercept`**
 - 中文：`死境阻截` / `{PAWN_nameDef}游走于生死之间，能以惊人的成功率完成手术，甚至把刚逝去的人从死境拉回。\\n\\n<color=#00FF00> - 手术成功率 +25%\\n - 主动技能：生体复生（复活 3 天内死亡的人类，冷却 40 天）\\n - 施法者获得「超凡透支」5 天，被复活者获得「复生虚弱」10 天\\n\\n<color=#FF7070> - 精神崩溃阈值 +10%（更易精神崩溃）</color></color>`
 - 英文：`deathrealm interceptor` / `{PAWN_nameDef} walks the border between life and death, performing surgery with uncanny success and sometimes pulling the recently departed back from the brink.\\n\\n<color=#00FF00> - +25% surgery success chance\\n - Active ability: bio-resurrection (revive a human who died within 3 days; 3-day cooldown)\\n - Caster gains overexertion for 5 days; the revived pawn gains resurrection weakness for 10 days\\n\\n<color=#FF7070> - +10% mental break threshold (more prone to mental breaks)</color></color>`
 
@@ -100,8 +100,8 @@ docs/TraitDesign_Miles_DeathrealmIntercept.md                       (本文档)
 ## 5. 验证计划（批准后执行，如实汇报）
 
 1. 用本机 Roslyn 针对 RimWorld 1.7 与 1.7 版 `0Harmony.dll` 编译 `Source/*.cs`，0 错误；核对补丁参数/getter 名称与 1.7 元数据一致。**✅ 已执行（net10.0 / 0 错误 0 警告；`1.7/Assemblies/MilesTraits.dll` 已重编，引用 `Assembly-CSharp 1.7.9846.31964` 与游戏一致）**
-2. 校验全部 XML 语法、新增 defName 唯一性、StatDef/AbilityDef/HediffDef 引用、DefInjected 键与结构一致。**✅ 已执行（用游戏自带的 `Verse.DirectXmlToObjectNew` 在真实 1.7 运行时里解析本模组 XML：`Miles_DeathrealmIntercept.degreeDatas[0].abilities` 解析出 1 条并成功交叉引用到 `Miles_BioResurrection`）**
-3. 在 RimWorld 1.7 中启用模组启动，检查 `Player.log` 无本模组红错。**✅ 已执行（最近一次会话的 Player.log 中没有 `Miles_BioResurrection` / `Miles_DeathrealmIntercept` 相关的任何报错或未解析交叉引用）**
+2. 校验全部 XML 语法、新增 defName 唯一性、StatDef/AbilityDef/HediffDef 引用、DefInjected 键与结构一致。**✅ 已执行（用游戏自带的 `Verse.DirectXmlToObjectNew` 在真实 1.7 运行时里解析本模组 XML：`Miles_EX_DeathrealmIntercept.degreeDatas[0].abilities` 解析出 1 条并成功交叉引用到 `Miles_BioResurrection`）**
+3. 在 RimWorld 1.7 中启用模组启动，检查 `Player.log` 无本模组红错。**✅ 已执行（最近一次会话的 Player.log 中没有 `Miles_BioResurrection` / `Miles_EX_DeathrealmIntercept` 相关的任何报错或未解析交叉引用）**
 4. Harmony 补丁在真实 1.7 运行时里的行为验证（用游戏自带运行时跑探针，非游戏内实测）：**✅ 已执行**
    - 触发模组的 `[StaticConstructorOnStartup]` 后，Harmony 实际打上的方法为：`TraitSet.GainTrait(Trait, Boolean)`、`TraitSet.RecacheTraits()`、`Verse.Pawn.ExposeData()`、`CharacterEditor.TraitTool.AddTrait(...)`、`CharacterEditor.TraitTool.RemoveTrait(Pawn, Trait)`（角色编辑器 DLL 已一并载入验证）。
    - 模拟「正常获得特性」→ 授予成功；

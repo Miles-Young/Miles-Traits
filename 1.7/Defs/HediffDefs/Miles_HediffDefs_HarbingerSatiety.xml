@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 厄兆饱足：直接食用尸体后获得，持续 1 天（可刷新） -->
+	<HediffDef>
+		<defName>Miles_HarbingerSatiety</defName>
+		<label>厄兆饱足</label>
+		<description>吞食尸骸后涌起的异象饱足感：伤口以可怖的速度愈合，持续 1 天。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>1</maxSeverity>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<statFactors>
+					<InjuryHealingFactor>11.0</InjuryHealingFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

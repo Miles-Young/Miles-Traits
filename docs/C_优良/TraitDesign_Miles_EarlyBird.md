@@ -1,4 +1,4 @@
-# 特性设计文档：早起鸟（Early Bird）
+﻿# 特性设计文档：早起鸟（Early Bird）
 
 > 状态：**v1（已获玩家批准，已按纯 XML 方案落地）**  
 > 目标版本：RimWorld **1.7**（以本机 1.7.5041 Core Defs 为核对基准）  
@@ -36,21 +36,21 @@
 ### 4.1 Thought/时间窗复用（首选，最小侵入）
 按 AGENTS.md 决策顺序优先使用原生 XML + 既有 worker 语义：
 
-- 新增 `TraitDef`：`Miles_EarlyBird`。
+- 新增 `TraitDef`：`Miles_C_EarlyBird`。
 - 新增 `ThoughtDef` `Miles_EarlyBird_Day`：
   - `workerClass` = `ThoughtWorker_IsDayForNightOwl`（复用原版“日间/夜猫子判定”时间窗）
-  - `requiredTraits` 包含 `Miles_EarlyBird`
+  - `requiredTraits` 包含 `Miles_C_EarlyBird`
   - `baseMoodEffect` = `+12`
 - 新增 `ThoughtDef` `Miles_EarlyBird_Night`：
   - `workerClass` = `ThoughtWorker_IsNightForNightOwl`
-  - `requiredTraits` 包含 `Miles_EarlyBird`
+  - `requiredTraits` 包含 `Miles_C_EarlyBird`
   - `baseMoodEffect` = `-8`
 
 这样可保证时间窗与原版 NightOwl 完全一致，且无需新增程序集。
 
 ### 4.2 互斥（双向）
-- 在 `Miles_EarlyBird` 上声明 `<conflictingTraits><li>NightOwl</li></conflictingTraits>`。
-- 新增 `1.7/Patches/Miles_Patch_NightOwlConflict.xml`：使用 `PatchOperationConditional`/`PatchOperationAdd` 将 `Miles_EarlyBird` 追加到原版 `NightOwl.conflictingTraits`（若节点不存在则先创建），避免“NightOwl 后抽中”时绕过单向冲突。参考本模组现有 `Miles_Patch_NudistConflict.xml` 的做法。
+- 在 `Miles_C_EarlyBird` 上声明 `<conflictingTraits><li>NightOwl</li></conflictingTraits>`。
+- 新增 `1.7/Patches/Miles_Patch_NightOwlConflict.xml`：使用 `PatchOperationConditional`/`PatchOperationAdd` 将 `Miles_C_EarlyBird` 追加到原版 `NightOwl.conflictingTraits`（若节点不存在则先创建），避免“NightOwl 后抽中”时绕过单向冲突。参考本模组现有 `Miles_Patch_NudistConflict.xml` 的做法。
 
 ### 4.3 关键核实点（已核实通过）
 已反汇编核对 1.7 `Assembly-CSharp.dll` 中 `ThoughtWorker_IsDayForNightOwl.CurrentStateInternal` 与 `ThoughtWorker_IsNightForNightOwl.CurrentStateInternal` 的 IL：均只检查 `pawn.Awake()` 与 `GenDate.HourInteger(pawn)`（11≤h≤17 / h≥23 或 h≤5），**不引用 NightOwl trait**。因此可按 4.1 的纯 XML 方案复用原版 worker，无需 C# 兜底。
@@ -62,7 +62,7 @@
 
 ## 5. 文案草案（待批准，可调整）
 
-**TraitDef `Miles_EarlyBird`**
+**TraitDef `Miles_C_EarlyBird`**
 - 中文 label：`早起鸟`
 - 中文 description（草案）：
   > `{PAWN_nameDef}习惯早睡早起，白天精力充沛，夜深后则容易烦躁困倦。`
@@ -85,12 +85,12 @@
 ## 6. 计划文件清单（批准后才创建）
 
 ```
-1.7/Defs/TraitDefs/Miles_TraitDefs_EarlyBird.xml        (新)
+1.7/Defs/TraitDefs/Miles_TraitDefs_C.xml        (新)
 1.7/Defs/ThoughtDefs/Miles_Thoughts_EarlyBird.xml       (新)
 1.7/Patches/Miles_Patch_NightOwlConflict.xml            (新)
-Languages/English/DefInjected/TraitDefs/Miles_EarlyBird.xml   (新)
+Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_C.xml   (新)
 Languages/English/DefInjected/ThoughtDefs/Miles_EarlyBird.xml (新)
-docs/TraitDesign_Miles_EarlyBird.md                     (本文档)
+docs/C_优良/TraitDesign_Miles_EarlyBird.md                     (本文档)
 ```
 
 不修改：`About/About.xml`、`LoadFolders.xml`、现有 Def/Patch/翻译、`packageId`、已有 `defName`。

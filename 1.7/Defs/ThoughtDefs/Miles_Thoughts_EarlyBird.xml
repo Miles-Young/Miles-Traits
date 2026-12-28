@@ -5,7 +5,7 @@
 		<defName>Miles_EarlyBird_Day</defName>
 		<workerClass>ThoughtWorker_IsDayForNightOwl</workerClass>
 		<requiredTraits>
-			<li>Miles_EarlyBird</li>
+			<li>Miles_C_EarlyBird</li>
 		</requiredTraits>
 		<stages>
 			<li>
@@ -20,7 +20,7 @@
 		<defName>Miles_EarlyBird_Night</defName>
 		<workerClass>ThoughtWorker_IsNightForNightOwl</workerClass>
 		<requiredTraits>
-			<li>Miles_EarlyBird</li>
+			<li>Miles_C_EarlyBird</li>
 		</requiredTraits>
 		<stages>
 			<li>
