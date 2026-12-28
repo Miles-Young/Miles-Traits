@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 唤起迷雾：在自身周围释放半径 5 格的死灵尘 -->
+	<AbilityDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>Miles_SummonMist</defName>
+		<label>唤起迷雾</label>
+		<description>在自身周围释放半径5格的死灵尘。被死灵尘笼罩的尸体可能被唤醒为游荡者。</description>
+		<iconPath>UI/Abilities/ReleaseDeadlifeDust</iconPath>
+		<cooldownTicksRange>300000</cooldownTicksRange>
+		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<showPsycastEffects>false</showPsycastEffects>
+		<aiCanUse>false</aiCanUse>
+		<hostile>false</hostile>
+		<targetRequired>false</targetRequired>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<canUseAoeToGetTargets>false</canUseAoeToGetTargets>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<drawAimPie>false</drawAimPie>
+			<warmupTime>1</warmupTime>
+			<violent>false</violent>
+			<targetable>false</targetable>
+			<targetParams>
+				<canTargetSelf>true</canTargetSelf>
+			</targetParams>
+			<soundCast>DeadlifeRelease</soundCast>
+		</verbProperties>
+		<comps>
+			<li Class="CompProperties_MilesSummonMist">
+				<radius>5</radius>
+				<corpseGasAmount>2</corpseGasAmount>
+			</li>
+		</comps>
+	</AbilityDef>
+</Defs>

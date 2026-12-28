@@ -16,4 +16,25 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
+
+	<!-- 迷雾之主：异象风味特性，行动敏捷但社交影响力更低；对灰帷与死灵尘免疫，可主动唤起死灵迷雾 -->
+	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>Miles_Anomaly_MistLord</defName>
+		<commonality>0.01</commonality>
+		<degreeDatas>
+			<li>
+				<label>迷雾之主</label>
+				<description>{PAWN_nameDef}行走于迷雾之间，如渊薮之主。{PAWN_pronoun}的步伐比常人更快，却也更难与他人建立联结；灰雾与死灵尘对{PAWN_objective}而言不过是寻常天气。\n\n&lt;color=#00FF00&gt; - 不受灰帷（gray pall）造成的负面心情影响\n - 不受死灵尘（deadlife dust）造成的负面心情影响\n - 主动技能“唤起迷雾”：在自身周围释放半径5格的死灵尘&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - 社交影响力 -25%&lt;/color&gt;</description>
+				<statOffsets>
+					<MoveSpeed>0.5</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<SocialImpact>0.75</SocialImpact>
+				</statFactors>
+				<abilities>
+					<li>Miles_SummonMist</li>
+				</abilities>
+			</li>
+		</degreeDatas>
+	</TraitDef>
 </Defs>

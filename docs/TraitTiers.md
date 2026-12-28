@@ -19,11 +19,11 @@
 | 史诗 | `A` | 0.2 | —（预留） |
 | 传奇 | `S` | 0.05 | —（预留） |
 | 超凡 | `EX` | 0.01 | 奇迹医师、编制血肉、死境阻截 |
-| 异象（独立分类） | `Anomaly` | 不限 | 厄兆胃口 |
+| 异象（独立分类） | `Anomaly` | 不限 | 厄兆胃口、迷雾之主 |
 
 - 非标准权重按最接近的基准权重归档，原 `commonality` 数值保留。
 - `史诗 (A)`、`传奇 (S)` 目前无特性，留待后续新增。
-- `异象 (Anomaly)` 为独立分类，不属于六档序列；「厄兆胃口」仅采用异象风味，无 Anomaly DLC 硬依赖。
+- `异象 (Anomaly)` 为独立分类，不属于六档序列；「厄兆胃口」仅采用异象风味，无 Anomaly DLC 硬依赖；「迷雾之主」使用异象的灰帷与死灵尘，特性与能力均以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
 
 ## 3. defName 对照（旧 → 新）
 
@@ -42,6 +42,7 @@
 | 编制血肉 | 超凡 (EX) | `Miles_WovenFlesh` | `Miles_EX_WovenFlesh` | 0.01 |
 | 死境阻截 | 超凡 (EX) | `Miles_DeathrealmIntercept` | `Miles_EX_DeathrealmIntercept` | 0.01 |
 | 厄兆胃口 | 异象 (Anomaly) | `Miles_HarbingerAppetite` | `Miles_Anomaly_HarbingerAppetite` | 0.01 |
+| 迷雾之主 | 异象 (Anomaly) | — | `Miles_Anomaly_MistLord` | 0.01 |
 
 ## 4. 文件组织（按档位整合）
 
@@ -62,7 +63,7 @@
 | `docs/C_优良/` | `Miles_TraitDefs_C.xml` | `TraitDesign_Miles_EarlyBird.md` |
 | `docs/B_卓越/` | `Miles_TraitDefs_B.xml` | `TraitDesign_Miles_CoveringDoctrine.md`、`TraitDesign_Miles_NaturalLeader.md` |
 | `docs/EX_超凡/` | `Miles_TraitDefs_EX.xml` | `TraitDesign_Miles_MiracleDoctor.md`、`TraitDesign_Miles_WovenFlesh.md`、`TraitDesign_Miles_DeathrealmIntercept.md` |
-| `docs/Anomaly_异象/` | `Miles_TraitDefs_Anomaly.xml` | `TraitDesign_Miles_HarbingerAppetite.md` |
+| `docs/Anomaly_异象/` | `Miles_TraitDefs_Anomaly.xml` | `TraitDesign_Miles_HarbingerAppetite.md`（厄兆胃口）、`TraitDesign_Miles_MistLord.md`（迷雾之主） |
 
 ## 5. 兼容性与维护说明
 

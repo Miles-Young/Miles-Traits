@@ -31,6 +31,7 @@
 | 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
 | 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +25%；精神崩溃阈值 +10%（更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
 | 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0.01 | 进食速度 -50%（`EatingSpeed -0.50`）；免疫食用尸体/人肉/腐烂尸体与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（XML Patch nullifyingTraits，尸体含人畜）；直接食用尸体（人畜皆可）后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`） | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
+| 异象 (Anomaly) | 迷雾之主 | `Miles_Anomaly_MistLord` / mist lord | 0.01 | 移动速度 +0.5（`MoveSpeed 0.5`）；社交影响力 -25%（`SocialImpact 0.75`）；免疫灰帷（`GrayPall`）与死灵尘（`DeadlifeDust`）造成的负面心情（XML Patch nullifyingTraits）；主动技能“唤起迷雾”（`Miles_SummonMist`，冷却 5 天）：自身周围释放半径 5 格死灵尘，可唤醒尸体 | 需异象 DLC（`MayRequire="Ludeon.RimWorld.Anomaly"`，无异象时该特性不出现） |
 
 ## 3. 本模组特性明细
 
@@ -142,6 +143,15 @@
   - 烹饪速度 +25%（`CookSpeed +0.25`）。
   - 屠宰速度 +5%（`ButcheryFleshSpeed +0.05`）。
 - **机制备注**：纯 XML `statOffsets`，无额外机制；不包含制药速度（`DrugCookingSpeed`）与屠宰效率（`ButcheryFleshEfficiency`）。
+
+### 3.14 迷雾之主（`Miles_Anomaly_MistLord` / mist lord）
+- **定位**：异象风味稀有特性（行动敏捷但社交影响力更低；对异象迷雾免疫；可主动唤起死灵迷雾）。
+- **效果**：
+  - 常驻：移动速度 +0.5（`MoveSpeed 0.5`；原版 `SpeedOffset` 特性最高 0.4）。
+  - 常驻：社交影响力 -25%（`SocialImpact 0.75`）。
+  - 免疫负面心情：灰帷 `GrayPall`（-3 / 暴露 -6）与死灵尘 `DeadlifeDust`（-4/-8/-12），通过 XML Patch 向两个原版 ThoughtDef 追加 `nullifyingTraits`。
+  - 主动技能「唤起迷雾」`Miles_SummonMist`（冷却 5 天 = 300000 ticks）：自身周围释放半径 5 格死灵尘，被笼罩的尸体可能被唤醒为游荡者。
+- **机制备注**：常驻数值与免疫用 XML 实现；技能用自定义 C# 组件（`Source/CompAbilityEffect_MilesSummonMist.cs`）：`GasUtility.AddGas(center, map, GasType.DeadlifeDust, radius)` 精确铺满半径 5 格（每格 2 点），`GasUtility.AddDeadifeGas` 保留原版「标记尸体以便唤醒为游荡者」的行为。特性与能力均以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
 
 ## 4. 原版特性对照（与本模组直接相关）
 
