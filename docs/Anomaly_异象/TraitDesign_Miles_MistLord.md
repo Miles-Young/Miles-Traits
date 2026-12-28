@@ -17,7 +17,7 @@
    - 无异象 DLC 时原版这两个 ThoughtDef 根本不存在，补丁的 xpath 匹配不到任何东西，自然成为空操作。
 4. C#（`Source/CompAbilityEffect_MilesSummonMist.cs`）：自定义 `CompAbilityEffect`，遵循本模组既有约定（类放在全局命名空间，XML 用 `Class="CompProperties_MilesSummonMist"` 引用）。
    - `GasUtility.AddGas(center, map, GasType.DeadlifeDust, radius)` —— 该重载按 `GenRadial.NumCellsInRadius(radius)` 给半径内**每一格**加 2 点气体，因此「半径 5 格」是精确的；原版 `CompProperties_AbilityReleaseGas` 只有 `cellsToFill`（气体量），没有半径参数，无法做到精确半径。
-   - `GasUtility.AddDeadifeGas(center, map, caster.Faction, corpseGasAmount)` —— 保留原版「死灵尘标记尸体、可被唤醒为游荡者」的行为；该函数内部用 `GasGrid.EstimateGasDiffusion` 估算扩散范围，因此尸体被唤醒的范围由 `corpseGasAmount` 决定（默认 2，可在 AbilityDef 中调整）。
+   - `GasUtility.AddDeadifeGas(center, map, caster.Faction, corpseGasAmount)` —— 保留原版「死灵尘标记尸体、可被唤醒为游荡者」的行为；该函数内部用 `GasGrid.EstimateGasDiffusion` 估算扩散范围，因此尸体被唤醒的范围由 `corpseGasAmount` 决定（默认 2，**经玩家确认保持不变**，需调整时改 AbilityDef 即可，无需重编 DLL）。
 
 ## 兼容性与风险
 - **硬依赖异象 DLC**：特性与能力都用 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象时不会出现；`GasUtility.AddDeadifeGas` 自身也带 `ModsConfig.AnomalyActive` 判断。About.xml 未把异象声明为强制依赖，仅在文档中说明。

@@ -6,6 +6,7 @@
 - 常驻免疫：免疫食用尸体/人肉相关负面进食心情（`AteCorpse`、`AteHumanlikeMeatDirect`、`AteHumanlikeMeatAsIngredient`、`AteRawHumanlikeMeat`、`AteRottenFood`），并免疫观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（`ObservedLayingCorpse`、`ObservedLayingRottingCorpse`、`ButcheredHumanlikeCorpse`、`KnowButcheredHumanlikeCorpse`、`ButcheredHumanlikeCorpseOpinion`、`DeadMansApparel`、`HumanLeatherApparelSad`）。
   - 尸体范围：1.7 的 `Verse.Corpse` 是人和动物共用的唯一尸体类（原版 `AteCorpse` 文案为 "a dead creature"），因此上述免疫对**人畜尸体一律生效**；吃动物尸体同样会触发「厄兆饱足」。
   - 生吃屠宰后的动物肉/生鱼仍按原版给 `AteRawFood`（-7），本次未纳入免疫范围。
+  - **扭曲肉**（异象 DLC 的 `Meat_Twisted`，进食时给 `AteTwistedMeat` -10）**经玩家确认不纳入免疫范围**，保持原版扣心情。
 - 触发：仅当 pawn **直接食用尸体（Corpse）** 后触发（Harmony Postfix on `Thing.Ingested(Pawn ingester, float nutritionWanted)`；该方法为 RimWorld 1.7 的进食主入口，已在 `1.7.5041` 的 `Assembly-CSharp` 元数据中确认存在，调用方为 `RimWorld.Toils_Ingest.FinalizeIngest`，殖民者进食尸体必经此路径）。
 - 触发效果：获得/刷新 `Miles_HarbingerSatiety`（厄兆饱足）1 天（60000 ticks，可刷新）。Buff 提供心情 `+6`（ThoughtWorker_Hediff）与伤口愈合速度 `x11.0`（`InjuryHealingFactor` factor `11.0`）。
 
