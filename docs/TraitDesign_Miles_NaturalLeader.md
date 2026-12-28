@@ -1,6 +1,6 @@
 ﻿# 特性设计文档：领袖气质（Natural Leader）
 
-> 状态：**v3（已获玩家批准，已实现；玩家实测通过）**  
+> 状态：**v4（已获玩家批准，已实现；常驻增益增强；玩家实测未更新）**  
 > 目标版本：RimWorld **1.7**  
 > Def 前缀：`Miles_`
 
@@ -10,12 +10,15 @@
 - **特性名称（英文）**：natural leader
 - **定位**：社交/氛围型特性。拥有该特性的殖民者能稳定鼓舞身边的同伴，并赢得他人的敬佩。
 - **核心体验**：领袖在场时，其他殖民者心情更好，且对领袖本人好感度更高。
-- **范围**：仅影响其他殖民者的心情（Thought/Mood）、对领袖的看法（Opinion），以及领袖身故后的短期哀悼心情减益。不改变领袖本人的战斗/工作/属性数值，不添加其他隐藏效果。
+- **范围**：影响其他殖民者的心情（Thought/Mood）、对领袖的看法（Opinion）、领袖身故后的短期哀悼心情减益；并为领袖本人提供少量常驻社交/抗压增益（见第 2 节）。不添加其他隐藏效果。
 
 ## 2. 玩家可见行为
 
 | 效果 | 作用对象 | 数值 | 条件 |
 |---|---|---:|---|
+| 常驻社交效果 | 领袖本人 | **+10%（已确认）** | 始终生效（`SocialImpact` +0.10） |
+| 常驻谈判能力 | 领袖本人 | **+10%（已确认）** | 始终生效（`NegotiationAbility` +0.10） |
+| 常驻抗压 | 领袖本人 | **-10% 精神崩溃阈值（已确认，更不易崩溃）** | 始终生效（`MentalBreakThreshold` -0.10） |
 | 心情加成 | 同地图其他殖民者 | **+6（已确认）** | 领袖存活、未倒地、未精神崩溃、同地图、同阵营；领袖本人不获得此心情 |
 | 对领袖好感 | 同地图其他殖民者对领袖的 opinion | **+25（已确认）** | 同上 |
 | 领袖身故哀悼 | 同地图其他殖民者（同阵营） | **-12（已确认），持续 6 天（已确认）** | 拥有 `Miles_NaturalLeader` 的小人**死亡**时给予一次性记忆思绪；人数/叠加规则见下 |
@@ -49,7 +52,7 @@
 “影响**其他**殖民者”的光环效果无法用纯 XML 表达：`ThoughtDef.requiredTraits` 只会把 thought 应用到拥有该特性的 pawn 自己。需要自定义 `ThoughtWorker` 在运行时扫描同地图合格领袖。
 
 ### 4.2 基础光环方案（最小侵入 C#，无 Harmony）
-- **TraitDef**（XML）：`Miles_NaturalLeader`，commonality 0.4，无 stat 加成。
+- **TraitDef**（XML）：`Miles_NaturalLeader`，commonality 0.4，含少量常驻 `statOffsets`（SocialImpact/NegotiationAbility/MentalBreakThreshold）。
 - **ThoughtDef（心情）**（XML）：`Miles_NaturalLeader_Mood`，`workerClass` 指向自定义 C# `ThoughtWorker_MilesNaturalLeaderMood`，`stages` 含 +6 心情；worker 只要找到任一合格领袖即 Active，天然不叠加。
 - **ThoughtDef（好感）**（XML）：`Miles_NaturalLeader_Opinion`，`thoughtClass=Thought_SituationalSocial`，`workerClass` 指向自定义 C# `ThoughtWorker_MilesNaturalLeaderOpinion`，`stages` 含 +25 opinion。
 - **C#**（新，小型）：
@@ -75,11 +78,11 @@
 - 中文 label：`领袖气质`
 - 中文 description（草案）：
   > `{PAWN_nameDef}天生具有号召力，能让身边的人感到安心与振奋。众人也更愿意追随和敬佩{PAWN_objective}。`
-  > `\n\n<color=#00FF00> - 同地图其他殖民者心情 +6\n - 同地图其他殖民者对{PAWN_objective}好感 +25\n - 若{PAWN_pronoun}身故，同地图其他殖民者心情 -12 持续 6 天\n - 倒地或精神崩溃时光环失效；多名领袖不叠加</color>`
+  > `\n\n<color=#00FF00> - 社交效果 +10%\n - 谈判能力 +10%\n - 精神崩溃阈值 -10%（更不易精神崩溃）\n - 同地图其他殖民者心情 +6\n - 同地图其他殖民者对{PAWN_objective}好感 +25\n - 若{PAWN_pronoun}身故，同地图其他殖民者心情 -12 持续 6 天\n - 倒地或精神崩溃时光环失效；多名领袖不叠加</color>`
 - 英文 label：`natural leader`
 - 英文 description：
   > `{PAWN_nameDef} has a natural presence that steadies and inspires those nearby. Others are more inclined to trust and admire {PAWN_objective}.`
-  > `\n\n<color=#00FF00> - +6 mood to other colonists on the same map\n - +25 opinion of {PAWN_objective} from other colonists on the same map\n - -12 mood to other colonists on the same map for 6 days if {PAWN_pronoun} dies\n - Aura inactive while downed or in mental break; multiple leaders do not stack</color>`
+  > `\n\n<color=#00FF00> - +10% social impact\n - +10% negotiation ability\n - -10% mental break threshold (less prone to mental breaks)\n - +6 mood to other colonists on the same map\n - +25 opinion of {PAWN_objective} from other colonists on the same map\n - -12 mood to other colonists on the same map for 6 days if {PAWN_pronoun} dies\n - Aura inactive while downed or in mental break; multiple leaders do not stack</color>`
 
 **ThoughtDef `Miles_NaturalLeader_Mood`**（+6）
 - 中文：`领袖鼓舞` / `有领袖在身边，我感到更安心。`
@@ -147,3 +150,9 @@ docs/TraitDesign_Miles_NaturalLeader.md                     (本文档)
 3. 仓库全部 XML 语法解析通过；日志中无本模组 Def/翻译配置错误。
 4. 修复后 RimWorld 1.7 游戏内复测：玩家确认领袖身故哀悼减益正常；第 8 节其余逐项场景未逐一实测。
 
+
+
+### v4 增强记录（2026-12-28）
+- 玩家批准：在方案 A 基础上再增加 `MentalBreakThreshold -0.10`（-10% 崩溃临界值，更不易精神崩溃），保持 `defName` 不变并同步文档。
+- 实现：为 `Miles_NaturalLeader` 增加常驻 `statOffsets`（`SocialImpact +0.10`、`NegotiationAbility +0.10`、`MentalBreakThreshold -0.10`），同步中英文文案与统计文档。
+- 验证：已做 XML 静态解析检查；未在 RimWorld 1.7 内实测，未检查 `Player.log`。
