@@ -30,7 +30,7 @@
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +30%；治疗质量 +30%；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
 | 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +25%；精神崩溃阈值 +10%（更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
-| 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0.01 | 进食速度 -50%（`EatingSpeed -0.50`）；免疫食用尸体/人肉与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（XML Patch nullifyingTraits）；直接食用尸体后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`） | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
+| 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0.01 | 进食速度 -50%（`EatingSpeed -0.50`）；免疫食用尸体/人肉/腐烂尸体与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（XML Patch nullifyingTraits，尸体含人畜）；直接食用尸体（人畜皆可）后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`） | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
 
 ## 3. 本模组特性明细
 
@@ -130,8 +130,9 @@
 - **定位**：异象风味稀有特性（参考原版 Harbinger Tree 命名风格；无 Anomaly DLC 硬依赖）。
 - **效果**：
   - 常驻：进食速度 -50%（`EatingSpeed -0.50`）。
-  - 常驻免疫（负面心情）：食用尸体/人肉（`AteCorpse`、`AteHumanlikeMeatDirect`、`AteHumanlikeMeatAsIngredient`、`AteRawHumanlikeMeat`）以及观察尸体、屠宰人类、穿戴死者衣物/人皮衣物（`ObservedLayingCorpse`、`ObservedLayingRottingCorpse`、`ButcheredHumanlikeCorpse`、`KnowButcheredHumanlikeCorpse`、`ButcheredHumanlikeCorpseOpinion`、`DeadMansApparel`、`HumanLeatherApparelSad`）。
-  - 触发：仅直接食用尸体（Corpse）后，获得/刷新“厄兆饱足”（1天，60000 ticks，可刷新）。
+  - 常驻免疫（负面心情）：食用尸体/人肉/腐烂尸体（`AteCorpse`、`AteHumanlikeMeatDirect`、`AteHumanlikeMeatAsIngredient`、`AteRawHumanlikeMeat`、`AteRottenFood`）以及观察尸体、屠宰人类、穿戴死者衣物/人皮衣物（`ObservedLayingCorpse`、`ObservedLayingRottingCorpse`、`ButcheredHumanlikeCorpse`、`KnowButcheredHumanlikeCorpse`、`ButcheredHumanlikeCorpseOpinion`、`DeadMansApparel`、`HumanLeatherApparelSad`）。
+  - 尸体范围：人畜共用 `Verse.Corpse`，上述免疫对人与动物尸体一律生效；生吃屠宰后的动物肉/生鱼仍按原版给 `AteRawFood`（-7），不在免疫范围内。
+  - 触发：仅直接食用尸体（Corpse）后，获得/刷新“厄兆饱足”（1天，60000 ticks，可刷新）；人畜尸体均触发。
   - 厄兆饱足：心情 +6（Thought `Miles_HarbingerSatietyMood`，`ThoughtWorker_Hediff`）；伤口愈合速度 x11.0（Hediff `Miles_HarbingerSatiety`，`InjuryHealingFactor` factor 11.0）。
 - **机制备注**：常驻数值与免疫通过 XML/Patch 实现；尸体摄入触发通过 C# Harmony Postfix（`Thing.Ingested(Pawn ingester, float nutritionWanted)`，RimWorld 1.7 的进食主入口，调用方 `RimWorld.Toils_Ingest.FinalizeIngest`；`__instance is Corpse` 时判定为直接食用尸体）。未纳入正面食人思绪或未列出的其他思绪。
 

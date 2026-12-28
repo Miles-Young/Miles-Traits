@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- ???????????/?????????????????/????/?????????????????????Def?????? -->
+	<!-- 厄兆胃口：免疫进食尸体/人肉与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物造成的负面心情。只向原版 ThoughtDef 追加 nullifyingTraits，不修改原版 Def 源文件 -->
 	<!-- AteCorpse -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThoughtDef[defName="AteCorpse"]</xpath>
+		<xpath>/Defs/ThoughtDef[defName="AteCorpse"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThoughtDef[defName="AteCorpse"]/nullifyingTraits</xpath>
+			<xpath>/Defs/ThoughtDef[defName="AteCorpse"]/nullifyingTraits</xpath>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="AteCorpse"]</xpath>
+				<xpath>/Defs/ThoughtDef[defName="AteCorpse"]</xpath>
 				<value>
 					<nullifyingTraits>
 						<li>Miles_Anomaly_HarbingerAppetite</li>
@@ -15,21 +15,20 @@
 				</value>
 			</nomatch>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="AteCorpse"]/nullifyingTraits</xpath>
+				<xpath>/Defs/ThoughtDef[defName="AteCorpse"]/nullifyingTraits</xpath>
 				<value>
 					<li>Miles_Anomaly_HarbingerAppetite</li>
 				</value>
 			</match>
 		</match>
 	</Operation>
-
 	<!-- AteHumanlikeMeatDirect -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThoughtDef[defName="AteHumanlikeMeatDirect"]</xpath>
+		<xpath>/Defs/ThoughtDef[defName="AteHumanlikeMeatDirect"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThoughtDef[defName="AteHumanlikeMeatDirect"]/nullifyingTraits</xpath>
+			<xpath>/Defs/ThoughtDef[defName="AteHumanlikeMeatDirect"]/nullifyingTraits</xpath>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="AteHumanlikeMeatDirect"]</xpath>
+				<xpath>/Defs/ThoughtDef[defName="AteHumanlikeMeatDirect"]</xpath>
 				<value>
 					<nullifyingTraits>
 						<li>Miles_Anomaly_HarbingerAppetite</li>
@@ -37,21 +36,20 @@
 				</value>
 			</nomatch>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="AteHumanlikeMeatDirect"]/nullifyingTraits</xpath>
+				<xpath>/Defs/ThoughtDef[defName="AteHumanlikeMeatDirect"]/nullifyingTraits</xpath>
 				<value>
 					<li>Miles_Anomaly_HarbingerAppetite</li>
 				</value>
 			</match>
 		</match>
 	</Operation>
-
 	<!-- AteHumanlikeMeatAsIngredient -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThoughtDef[defName="AteHumanlikeMeatAsIngredient"]</xpath>
+		<xpath>/Defs/ThoughtDef[defName="AteHumanlikeMeatAsIngredient"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThoughtDef[defName="AteHumanlikeMeatAsIngredient"]/nullifyingTraits</xpath>
+			<xpath>/Defs/ThoughtDef[defName="AteHumanlikeMeatAsIngredient"]/nullifyingTraits</xpath>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="AteHumanlikeMeatAsIngredient"]</xpath>
+				<xpath>/Defs/ThoughtDef[defName="AteHumanlikeMeatAsIngredient"]</xpath>
 				<value>
 					<nullifyingTraits>
 						<li>Miles_Anomaly_HarbingerAppetite</li>
@@ -59,21 +57,20 @@
 				</value>
 			</nomatch>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="AteHumanlikeMeatAsIngredient"]/nullifyingTraits</xpath>
+				<xpath>/Defs/ThoughtDef[defName="AteHumanlikeMeatAsIngredient"]/nullifyingTraits</xpath>
 				<value>
 					<li>Miles_Anomaly_HarbingerAppetite</li>
 				</value>
 			</match>
 		</match>
 	</Operation>
-
 	<!-- ObservedLayingCorpse -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThoughtDef[defName="ObservedLayingCorpse"]</xpath>
+		<xpath>/Defs/ThoughtDef[defName="ObservedLayingCorpse"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThoughtDef[defName="ObservedLayingCorpse"]/nullifyingTraits</xpath>
+			<xpath>/Defs/ThoughtDef[defName="ObservedLayingCorpse"]/nullifyingTraits</xpath>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="ObservedLayingCorpse"]</xpath>
+				<xpath>/Defs/ThoughtDef[defName="ObservedLayingCorpse"]</xpath>
 				<value>
 					<nullifyingTraits>
 						<li>Miles_Anomaly_HarbingerAppetite</li>
@@ -81,21 +78,20 @@
 				</value>
 			</nomatch>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="ObservedLayingCorpse"]/nullifyingTraits</xpath>
+				<xpath>/Defs/ThoughtDef[defName="ObservedLayingCorpse"]/nullifyingTraits</xpath>
 				<value>
 					<li>Miles_Anomaly_HarbingerAppetite</li>
 				</value>
 			</match>
 		</match>
 	</Operation>
-
 	<!-- ObservedLayingRottingCorpse -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]</xpath>
+		<xpath>/Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]/nullifyingTraits</xpath>
+			<xpath>/Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]/nullifyingTraits</xpath>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]</xpath>
+				<xpath>/Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]</xpath>
 				<value>
 					<nullifyingTraits>
 						<li>Miles_Anomaly_HarbingerAppetite</li>
@@ -103,21 +99,20 @@
 				</value>
 			</nomatch>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]/nullifyingTraits</xpath>
+				<xpath>/Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]/nullifyingTraits</xpath>
 				<value>
 					<li>Miles_Anomaly_HarbingerAppetite</li>
 				</value>
 			</match>
 		</match>
 	</Operation>
-
 	<!-- ButcheredHumanlikeCorpse -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThoughtDef[defName="ButcheredHumanlikeCorpse"]</xpath>
+		<xpath>/Defs/ThoughtDef[defName="ButcheredHumanlikeCorpse"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThoughtDef[defName="ButcheredHumanlikeCorpse"]/nullifyingTraits</xpath>
+			<xpath>/Defs/ThoughtDef[defName="ButcheredHumanlikeCorpse"]/nullifyingTraits</xpath>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="ButcheredHumanlikeCorpse"]</xpath>
+				<xpath>/Defs/ThoughtDef[defName="ButcheredHumanlikeCorpse"]</xpath>
 				<value>
 					<nullifyingTraits>
 						<li>Miles_Anomaly_HarbingerAppetite</li>
@@ -125,21 +120,20 @@
 				</value>
 			</nomatch>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="ButcheredHumanlikeCorpse"]/nullifyingTraits</xpath>
+				<xpath>/Defs/ThoughtDef[defName="ButcheredHumanlikeCorpse"]/nullifyingTraits</xpath>
 				<value>
 					<li>Miles_Anomaly_HarbingerAppetite</li>
 				</value>
 			</match>
 		</match>
 	</Operation>
-
 	<!-- KnowButcheredHumanlikeCorpse -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThoughtDef[defName="KnowButcheredHumanlikeCorpse"]</xpath>
+		<xpath>/Defs/ThoughtDef[defName="KnowButcheredHumanlikeCorpse"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThoughtDef[defName="KnowButcheredHumanlikeCorpse"]/nullifyingTraits</xpath>
+			<xpath>/Defs/ThoughtDef[defName="KnowButcheredHumanlikeCorpse"]/nullifyingTraits</xpath>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="KnowButcheredHumanlikeCorpse"]</xpath>
+				<xpath>/Defs/ThoughtDef[defName="KnowButcheredHumanlikeCorpse"]</xpath>
 				<value>
 					<nullifyingTraits>
 						<li>Miles_Anomaly_HarbingerAppetite</li>
@@ -147,21 +141,20 @@
 				</value>
 			</nomatch>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="KnowButcheredHumanlikeCorpse"]/nullifyingTraits</xpath>
+				<xpath>/Defs/ThoughtDef[defName="KnowButcheredHumanlikeCorpse"]/nullifyingTraits</xpath>
 				<value>
 					<li>Miles_Anomaly_HarbingerAppetite</li>
 				</value>
 			</match>
 		</match>
 	</Operation>
-
 	<!-- ButcheredHumanlikeCorpseOpinion -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThoughtDef[defName="ButcheredHumanlikeCorpseOpinion"]</xpath>
+		<xpath>/Defs/ThoughtDef[defName="ButcheredHumanlikeCorpseOpinion"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThoughtDef[defName="ButcheredHumanlikeCorpseOpinion"]/nullifyingTraits</xpath>
+			<xpath>/Defs/ThoughtDef[defName="ButcheredHumanlikeCorpseOpinion"]/nullifyingTraits</xpath>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="ButcheredHumanlikeCorpseOpinion"]</xpath>
+				<xpath>/Defs/ThoughtDef[defName="ButcheredHumanlikeCorpseOpinion"]</xpath>
 				<value>
 					<nullifyingTraits>
 						<li>Miles_Anomaly_HarbingerAppetite</li>
@@ -169,21 +162,20 @@
 				</value>
 			</nomatch>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="ButcheredHumanlikeCorpseOpinion"]/nullifyingTraits</xpath>
+				<xpath>/Defs/ThoughtDef[defName="ButcheredHumanlikeCorpseOpinion"]/nullifyingTraits</xpath>
 				<value>
 					<li>Miles_Anomaly_HarbingerAppetite</li>
 				</value>
 			</match>
 		</match>
 	</Operation>
-
 	<!-- DeadMansApparel -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThoughtDef[defName="DeadMansApparel"]</xpath>
+		<xpath>/Defs/ThoughtDef[defName="DeadMansApparel"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThoughtDef[defName="DeadMansApparel"]/nullifyingTraits</xpath>
+			<xpath>/Defs/ThoughtDef[defName="DeadMansApparel"]/nullifyingTraits</xpath>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="DeadMansApparel"]</xpath>
+				<xpath>/Defs/ThoughtDef[defName="DeadMansApparel"]</xpath>
 				<value>
 					<nullifyingTraits>
 						<li>Miles_Anomaly_HarbingerAppetite</li>
@@ -191,21 +183,20 @@
 				</value>
 			</nomatch>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="DeadMansApparel"]/nullifyingTraits</xpath>
+				<xpath>/Defs/ThoughtDef[defName="DeadMansApparel"]/nullifyingTraits</xpath>
 				<value>
 					<li>Miles_Anomaly_HarbingerAppetite</li>
 				</value>
 			</match>
 		</match>
 	</Operation>
-
 	<!-- HumanLeatherApparelSad -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThoughtDef[defName="HumanLeatherApparelSad"]</xpath>
+		<xpath>/Defs/ThoughtDef[defName="HumanLeatherApparelSad"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThoughtDef[defName="HumanLeatherApparelSad"]/nullifyingTraits</xpath>
+			<xpath>/Defs/ThoughtDef[defName="HumanLeatherApparelSad"]/nullifyingTraits</xpath>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="HumanLeatherApparelSad"]</xpath>
+				<xpath>/Defs/ThoughtDef[defName="HumanLeatherApparelSad"]</xpath>
 				<value>
 					<nullifyingTraits>
 						<li>Miles_Anomaly_HarbingerAppetite</li>
@@ -213,21 +204,20 @@
 				</value>
 			</nomatch>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="HumanLeatherApparelSad"]/nullifyingTraits</xpath>
+				<xpath>/Defs/ThoughtDef[defName="HumanLeatherApparelSad"]/nullifyingTraits</xpath>
 				<value>
 					<li>Miles_Anomaly_HarbingerAppetite</li>
 				</value>
 			</match>
 		</match>
 	</Operation>
-
 	<!-- AteRawHumanlikeMeat -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThoughtDef[defName="AteRawHumanlikeMeat"]</xpath>
+		<xpath>/Defs/ThoughtDef[defName="AteRawHumanlikeMeat"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThoughtDef[defName="AteRawHumanlikeMeat"]/nullifyingTraits</xpath>
+			<xpath>/Defs/ThoughtDef[defName="AteRawHumanlikeMeat"]/nullifyingTraits</xpath>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="AteRawHumanlikeMeat"]</xpath>
+				<xpath>/Defs/ThoughtDef[defName="AteRawHumanlikeMeat"]</xpath>
 				<value>
 					<nullifyingTraits>
 						<li>Miles_Anomaly_HarbingerAppetite</li>
@@ -235,7 +225,28 @@
 				</value>
 			</nomatch>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThoughtDef[defName="AteRawHumanlikeMeat"]/nullifyingTraits</xpath>
+				<xpath>/Defs/ThoughtDef[defName="AteRawHumanlikeMeat"]/nullifyingTraits</xpath>
+				<value>
+					<li>Miles_Anomaly_HarbingerAppetite</li>
+				</value>
+			</match>
+		</match>
+	</Operation>
+	<!-- AteRottenFood -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName="AteRottenFood"]</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>/Defs/ThoughtDef[defName="AteRottenFood"]/nullifyingTraits</xpath>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>/Defs/ThoughtDef[defName="AteRottenFood"]</xpath>
+				<value>
+					<nullifyingTraits>
+						<li>Miles_Anomaly_HarbingerAppetite</li>
+					</nullifyingTraits>
+				</value>
+			</nomatch>
+			<match Class="PatchOperationAdd">
+				<xpath>/Defs/ThoughtDef[defName="AteRottenFood"]/nullifyingTraits</xpath>
 				<value>
 					<li>Miles_Anomaly_HarbingerAppetite</li>
 				</value>

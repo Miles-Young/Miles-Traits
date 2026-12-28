@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 	<!-- 异象（Anomaly）档位特性英文翻译 -->
-	<Miles_Anomaly_HarbingerAppetite.degreeDatas.0.description>{PAWN_nameDef} carries a harbinger-like hunger for corpses and raw flesh. {PAWN_pronoun} eats slowly, but a profane feast mends {PAWN_possessive} body at an unnatural pace.\n\n&lt;color=#00FF00&gt; - Immune to negative moods from eating corpses or humanlike meat\n - Immune to negative moods from observing corpses, butchering humans, and wearing dead man's or human leather apparel\n - Eating a corpse directly grants/refreshes "harbinger satiety" (1 day): +6 mood, injury healing speed x11.0&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - -50% eating speed&lt;/color&gt;</Miles_Anomaly_HarbingerAppetite.degreeDatas.0.description>
+	<Miles_Anomaly_HarbingerAppetite.degreeDatas.0.description>{PAWN_nameDef} carries a harbinger-like hunger for corpses and raw flesh. {PAWN_pronoun} eats slowly, but a profane feast mends {PAWN_possessive} body at an unnatural pace.\n\n&lt;color=#00FF00&gt; - Immune to negative moods from eating corpses (human or animal), humanlike meat, or rotting corpses\n - Immune to negative moods from observing corpses, butchering humans, and wearing dead man's or human leather apparel\n - Eating a corpse directly (human or animal) grants/refreshes "harbinger satiety" (1 day): +6 mood, injury healing speed x11.0&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - -50% eating speed&lt;/color&gt;</Miles_Anomaly_HarbingerAppetite.degreeDatas.0.description>
 	<Miles_Anomaly_HarbingerAppetite.degreeDatas.0.label>harbinger appetite</Miles_Anomaly_HarbingerAppetite.degreeDatas.0.label>
 </LanguageData>
 
