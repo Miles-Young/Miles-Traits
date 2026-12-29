@@ -9,7 +9,7 @@
 ## 1. Def 信息
 
 - `defName`：`Miles_Path_Physician`
-- `label`：医师（EN: `physician`）
+- `label`：医师（EN: `physician`），外包 `<color=#8FE8FF>…</color>`（玩家指定道途档专属色，写在 `<label>` 与英文 `label` 中，纯 XML 实现）
 - `commonality`：`0`（**不参与随机特性抽取**；参考原版 Anomaly 的 `Occultist` / `BodyMastery` 写法）
 - 文件：`1.7/Defs/TraitDefs/Miles_TraitDefs_Path.xml`
 - 英文翻译：`Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Path.xml`

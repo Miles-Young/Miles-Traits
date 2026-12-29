@@ -7,7 +7,7 @@
 		<commonality>0</commonality>
 		<degreeDatas>
 			<li>
-				<label>医师</label>
+				<label>&lt;color=#8FE8FF&gt;医师&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}受过正规训练，处理伤患时手不抖、眼不花。\n\n&lt;color=#00FF00&gt; - 治疗速度 +10%\n - 治疗质量 +5%&lt;/color&gt;</description>
 				<statOffsets>
 					<MedicalTendSpeed>0.1</MedicalTendSpeed>

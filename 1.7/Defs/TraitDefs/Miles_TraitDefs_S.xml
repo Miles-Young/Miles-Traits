@@ -7,7 +7,7 @@
 		<commonality>0.05</commonality>
 		<degreeDatas>
 			<li>
-				<label>&lt;color=#8FE8FF&gt;无影灯下&lt;/color&gt;</label>
+				<label>&lt;color=#FFA030&gt;无影灯下&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}在无影灯下度过了无数个与生死擦肩的时刻，双手精准而专注，刀起刀落间不容一丝误差。\n\n&lt;color=#00FF00&gt; - 治疗速度 +50%\n - 手术速度 +25%&lt;/color&gt;</description>
 				<statOffsets>
 					<MedicalTendSpeed>0.5</MedicalTendSpeed>

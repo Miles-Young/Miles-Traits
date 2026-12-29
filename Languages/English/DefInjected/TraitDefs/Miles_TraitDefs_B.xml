@@ -2,8 +2,8 @@
 <LanguageData>
 	<!-- 卓越（B）档位特性英文翻译 -->
 	<Miles_B_CoveringDoctrine.degreeDatas.0.description>{PAWN_nameDef} regards cloth and covering as marks of decency and order; going uncovered leaves {PAWN_pronoun} deeply ill at ease. {PAWN_pronoun} takes comfort in a proper outfit rather than freedom from it.\n\n&lt;color=#00FF00&gt; - +5 mood when clothed\n - -8 additional mood when naked (stacks with the vanilla naked thought)&lt;/color&gt;</Miles_B_CoveringDoctrine.degreeDatas.0.description>
-	<Miles_B_CoveringDoctrine.degreeDatas.0.label>covering doctrine</Miles_B_CoveringDoctrine.degreeDatas.0.label>
+	<Miles_B_CoveringDoctrine.degreeDatas.0.label>&lt;color=#4D96FF&gt;covering doctrine&lt;/color&gt;</Miles_B_CoveringDoctrine.degreeDatas.0.label>
 	<Miles_B_NaturalLeader.degreeDatas.0.description>{PAWN_nameDef} has a natural presence that steadies and inspires those nearby. Others are more inclined to trust and admire {PAWN_objective}.\n\n&lt;color=#00FF00&gt; - +10% social impact\n - +10% negotiation ability\n - -10% mental break threshold (less prone to mental breaks)\n - +6 mood to other colonists on the same map\n - +25 opinion of {PAWN_objective} from other colonists on the same map\n - -12 mood to other colonists on the same map for 6 days if {PAWN_pronoun} dies\n - Aura inactive while downed or in mental break; multiple leaders do not stack&lt;/color&gt;</Miles_B_NaturalLeader.degreeDatas.0.description>
-	<Miles_B_NaturalLeader.degreeDatas.0.label>natural leader</Miles_B_NaturalLeader.degreeDatas.0.label>
+	<Miles_B_NaturalLeader.degreeDatas.0.label>&lt;color=#4D96FF&gt;natural leader&lt;/color&gt;</Miles_B_NaturalLeader.degreeDatas.0.label>
 </LanguageData>
 

@@ -8,7 +8,7 @@
 		<commonality>0.01</commonality>
 		<degreeDatas>
 			<li>
-				<label>奇迹医师</label>
+				<label>&lt;color=#FFD700&gt;奇迹医师&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}拥有近乎奇迹般的医术，治疗起来又快又稳，偶尔甚至能让重伤瞬间痊愈。\n\n&lt;color=#00FF00&gt; - 治疗速度 +30%\n - 治疗质量 +30%\n - 每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤）&lt;/color&gt;</description>
 				<statOffsets>
 					<MedicalTendSpeed>0.3</MedicalTendSpeed>
@@ -24,7 +24,7 @@
 		<commonality>0.01</commonality>
 		<degreeDatas>
 			<li>
-				<label>编制血肉</label>
+				<label>&lt;color=#FFD700&gt;编制血肉&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}的身体像被精心编织过的活体组织，能把别人的残缺一点点补回来。\n\n&lt;color=#00FF00&gt; - 手术成功率 +10%\n - 治疗速度 +15%\n - 主动技能：肢体再生（随机再生目标一个缺失的肢体或器官，冷却 15 天）\n - 施法者获得「超凡透支」5 天，被再生者获得「新生组织」10 天&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - 新生组织期间：休克阈值 -10%、移动速度 -25%&lt;/color&gt;</description>
 				<statOffsets>
 					<MedicalSurgerySuccessChance>0.10</MedicalSurgerySuccessChance>
@@ -43,7 +43,7 @@
 		<commonality>0.01</commonality>
 		<degreeDatas>
 			<li>
-				<label>死境阻截</label>
+				<label>&lt;color=#FFD700&gt;死境阻截&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}游走于生死之间，能以惊人的成功率完成手术，甚至把刚逝去的人从死境拉回。\n\n&lt;color=#00FF00&gt; - 手术成功率 +25%\n - 主动技能：生体复生（复活 3 天内死亡的人类，冷却 40 天）\n - 施法者获得「超凡透支」5 天，被复活者获得「复生虚弱」10 天&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - 精神崩溃阈值 +10%（更易精神崩溃）&lt;/color&gt;</description>
 				<statOffsets>
 					<MedicalSurgerySuccessChance>0.25</MedicalSurgerySuccessChance>

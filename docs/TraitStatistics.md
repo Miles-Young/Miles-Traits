@@ -27,7 +27,7 @@
 | 优良 (C) | 早起鸟 | `Miles_C_EarlyBird` / early bird | 1.3 | 白天（11h-18h）清醒心情 +12；夜间（23h-6h）清醒心情 -8；复用原版 NightOwl 时间窗判定 | 与原版 `NightOwl` 互斥（对位） |
 | 卓越 (B) | 裹身主义 | `Miles_B_CoveringDoctrine` / covering doctrine | 0.7 | 穿戴遮蔽衣物时心情 +5；裸露时额外心情 -8（与原版裸露心情叠加） | 与原版 `Nudist` 互斥（对位） |
 | 卓越 (B) | 领袖气质 | `Miles_B_NaturalLeader` / natural leader | 0.4 | 社交效果 +10%；谈判能力 +10%；精神崩溃阈值 -10%（更不易精神崩溃）；同地图其他殖民者心情 +6；同地图其他殖民者对其好感 +25；领袖死亡后同地图其他殖民者心情 -12（6天）；倒地/精神崩溃时光环失效；多名领袖不叠加 | 无（实现含 Thought/Harmony） |
-| 传奇 (S) | 无影灯下 | `Miles_S_ShadowlessLamp` / under the shadowless lamp | 0.05 | 治疗速度 +50%（`MedicalTendSpeed +0.5`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；传奇档专属标签色 `#8FE8FF` | 无（允许与奇迹医师、医师叠加） |
+| 传奇 (S) | 无影灯下 | `Miles_S_ShadowlessLamp` / under the shadowless lamp | 0.05 | 治疗速度 +50%（`MedicalTendSpeed +0.5`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；传奇档橙色标签 `#FFA030` | 无（允许与奇迹医师、医师叠加） |
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +30%；治疗质量 +30%；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
 | 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +25%；精神崩溃阈值 +10%（更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
@@ -169,7 +169,7 @@
 - **效果**：
   - 治疗速度 +50%（`MedicalTendSpeed +0.5`）。
   - 手术速度 +25%（`MedicalOperationSpeed +0.25`；原版手术配方 `<workSpeedStat>MedicalOperationSpeed</workSpeedStat>`，与治疗速度相互独立）。
-  - 传奇档专属标签颜色：`#8FE8FF`（无影灯冷光 · 冰青白），写在 `<label>` 的 `<color>` 标签中；描述里的绿/红正负数值色不变。
+  - 传奇档专属标签颜色：橙色 `#FFA030`（玩家指定，全档位配色见 `docs/TraitTiers.md` 档位表），写在 `<label>` 的 `<color>` 标签中；描述里的绿/红正负数值色不变。
 - **冲突/叠加**：无 `conflictingTraits`，允许与奇迹医师（+30% 治疗速度）和医师（+10% 治疗速度）叠加（玩家确认）。
 - **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_S.xml`），英文翻译 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_S.xml`，无 C#、无需重编 DLL。标签 `<color>` 上色依赖 1.7 的 `GenText.CapitalizeFirst`（内部 `FirstLetterBetweenTags` 跳过标签）与 `Widgets.Label` 富文本绘制（已核对 IL，无 `StripRichTextTags`）。详见 `docs/S_传奇/TraitDesign_Miles_ShadowlessLamp.md`。
 

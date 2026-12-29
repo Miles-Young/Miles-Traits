@@ -8,7 +8,7 @@
 		<commonality>0.7</commonality>
 		<degreeDatas>
 			<li>
-				<label>裹身主义</label>
+				<label>&lt;color=#4D96FF&gt;裹身主义&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}认为衣物与遮蔽是体面和秩序的象征，赤身露体会让{PAWN_pronoun}坐立难安。{PAWN_pronoun}并不排斥穿衣，反而会在衣衫妥帖时感到踏实自在。\n\n&lt;color=#00FF00&gt; - 穿戴遮蔽衣物时心情 +5\n - 裸露时额外心情 -8（与原版裸露心情叠加）&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
@@ -23,7 +23,7 @@
 		<commonality>0.4</commonality>
 		<degreeDatas>
 			<li>
-				<label>领袖气质</label>
+				<label>&lt;color=#4D96FF&gt;领袖气质&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}天生具有号召力，能让身边的人感到安心与振奋。众人也更愿意追随和敬佩{PAWN_objective}。\n\n&lt;color=#00FF00&gt; - 社交效果 +10%\n - 谈判能力 +10%\n - 精神崩溃阈值 -10%（更不易精神崩溃）\n - 同地图其他殖民者心情 +6\n - 同地图其他殖民者对{PAWN_objective}好感 +25\n - 若{PAWN_pronoun}身故，同地图其他殖民者心情 -12 持续 6 天\n - 倒地或精神崩溃时光环失效；多名领袖不叠加&lt;/color&gt;</description>
 				<statOffsets>
 					<SocialImpact>0.10</SocialImpact>

@@ -8,7 +8,7 @@
 		<commonality>1.3</commonality>
 		<degreeDatas>
 			<li>
-				<label>早起鸟</label>
+				<label>&lt;color=#6BCB77&gt;早起鸟&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}习惯早睡早起，白天精力充沛，夜深后则容易烦躁困倦。\n\n&lt;color=#00FF00&gt; - 白天（11时-18时）清醒时心情 +12\n - 夜间（23时-6时）清醒时心情 -8&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
