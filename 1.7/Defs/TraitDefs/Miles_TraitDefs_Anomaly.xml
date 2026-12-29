@@ -5,7 +5,7 @@
 	<!-- 厄兆胃口：异象风味特性，进食速度降低，食用尸体触发厄兆饱足 -->
 	<TraitDef>
 		<defName>Miles_Anomaly_HarbingerAppetite</defName>
-		<commonality>0.01</commonality>
+		<commonality>0</commonality>
 		<degreeDatas>
 			<li>
 				<label>厄兆胃口</label>
@@ -20,7 +20,7 @@
 	<!-- 迷雾之主：异象风味特性，行动敏捷但社交影响力更低；对灰帷与死灵尘免疫，可主动唤起死灵迷雾 -->
 	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>Miles_Anomaly_MistLord</defName>
-		<commonality>0.01</commonality>
+		<commonality>0</commonality>
 		<degreeDatas>
 			<li>
 				<label>迷雾之主</label>

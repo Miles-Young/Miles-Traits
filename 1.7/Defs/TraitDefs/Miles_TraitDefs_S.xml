@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 传奇（S）档位特性 -->
+	<!-- 无影灯下：顶级医疗专精特性；传奇档专属色 #8FE8FF（无影灯冷光冰青白）写在 label 中 -->
+	<TraitDef>
+		<defName>Miles_S_ShadowlessLamp</defName>
+		<commonality>0.05</commonality>
+		<degreeDatas>
+			<li>
+				<label>&lt;color=#8FE8FF&gt;无影灯下&lt;/color&gt;</label>
+				<description>{PAWN_nameDef}在无影灯下度过了无数个与生死擦肩的时刻，双手精准而专注，刀起刀落间不容一丝误差。\n\n&lt;color=#00FF00&gt; - 治疗速度 +50%\n - 手术速度 +25%&lt;/color&gt;</description>
+				<statOffsets>
+					<MedicalTendSpeed>0.5</MedicalTendSpeed>
+					<MedicalOperationSpeed>0.25</MedicalOperationSpeed>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+</Defs>

@@ -1,4 +1,4 @@
-﻿# 特性档位与 defName 分类（Miles' Traits）
+# 特性档位与 defName 分类（Miles' Traits）
 
 > 目标版本：**RimWorld 1.7**  
 > 最后整理：2026-12-28
@@ -17,13 +17,15 @@
 | 优良 | `C` | 1 | 早起鸟（1.3） |
 | 卓越 | `B` | 0.5 | 裹身主义（0.7）、领袖气质（0.4） |
 | 史诗 | `A` | 0.2 | —（预留） |
-| 传奇 | `S` | 0.05 | —（预留） |
+| 传奇 | `S` | 0.05 | 无影灯下 |
 | 超凡 | `EX` | 0.01 | 奇迹医师、编制血肉、死境阻截 |
-| 异象（独立分类） | `Anomaly` | 不限 | 厄兆胃口、迷雾之主 |
+| 道途（独立分类） | `Path` | 0（不随机抽取） | 医师 |
+| 异象（独立分类） | `Anomaly` | 0（不随机抽取） | 厄兆胃口、迷雾之主 |
 
 - 非标准权重按最接近的基准权重归档，原 `commonality` 数值保留。
-- `史诗 (A)`、`传奇 (S)` 目前无特性，留待后续新增。
-- `异象 (Anomaly)` 为独立分类，不属于六档序列；「厄兆胃口」仅采用异象风味，无 Anomaly DLC 硬依赖；「迷雾之主」使用异象的灰帷与死灵尘，特性与能力均以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
+- `史诗 (A)` 目前无特性，留待后续新增；`传奇 (S)` 专属标签颜色为 `#8FE8FF`（无影灯冷光 · 冰青白，写在 label 的 `<color>` 标签中，纯 XML 实现）。
+- `道途 (Path)` 为独立分类，不属于六档序列；用于职业/专精向特性（当前仅「医师」），`commonality=0`，不参与随机特性抽取，由事件/任务或角色编辑器明确给予。
+- `异象 (Anomaly)` 为独立分类，不属于六档序列；`commonality=0`，不参与随机特性抽取。现有特性可通过怪奇盟友变体/事件授予。「厄兆胃口」无 Anomaly DLC 硬依赖；「迷雾之主」与其能力以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
 - 异象档特性还可通过**怪奇盟友（Creepjoiner）加入事件**出现在加入的小人身上：本模组新增两个形态 ——「异象学者」`Miles_MistTouchedScholar`（携带迷雾之主，约 1/10）与「饥渴的陌生人」`Miles_HarbingTouchedStranger`（携带厄兆胃口，约 1/10），两者互斥不叠加。详见 `docs/Anomaly_异象/TraitDesign_Miles_AnomalyTouched.md`。
 
 ## 3. defName 对照（旧 → 新）
@@ -42,28 +44,32 @@
 | 奇迹医师 | 超凡 (EX) | `Miles_MiracleDoctor` | `Miles_EX_MiracleDoctor` | 0.01 |
 | 编制血肉 | 超凡 (EX) | `Miles_WovenFlesh` | `Miles_EX_WovenFlesh` | 0.01 |
 | 死境阻截 | 超凡 (EX) | `Miles_DeathrealmIntercept` | `Miles_EX_DeathrealmIntercept` | 0.01 |
-| 厄兆胃口 | 异象 (Anomaly) | `Miles_HarbingerAppetite` | `Miles_Anomaly_HarbingerAppetite` | 0.01 |
-| 迷雾之主 | 异象 (Anomaly) | — | `Miles_Anomaly_MistLord` | 0.01 |
+| 无影灯下 | 传奇 (S) | — | `Miles_S_ShadowlessLamp` | 0.05 |
+| 医师 | 道途 (Path) | — | `Miles_Path_Physician` | 0 |
+| 厄兆胃口 | 异象 (Anomaly) | `Miles_HarbingerAppetite` | `Miles_Anomaly_HarbingerAppetite` | 0 |
+| 迷雾之主 | 异象 (Anomaly) | — | `Miles_Anomaly_MistLord` | 0 |
 
 ## 4. 文件组织（按档位整合）
 
 ### 4.1 Def 与翻译 XML
 
-- `1.7/Defs/TraitDefs/`：按档位合并为 `Miles_TraitDefs_D.xml`、`Miles_TraitDefs_C.xml`、`Miles_TraitDefs_B.xml`、`Miles_TraitDefs_EX.xml`、`Miles_TraitDefs_Anomaly.xml`；每个文件一个 `<Defs>` 根，内含该档位全部 `<TraitDef>`。
-- `Languages/English/DefInjected/TraitDefs/`：同名按档位合并为 5 个文件，键名不变；其他语言目录如有对应文件可按同样方式扩充。
-- 史诗 (A)、传奇 (S) 暂无特性，不创建占位 XML 文件。
+- `1.7/Defs/TraitDefs/`：按档位合并为 `Miles_TraitDefs_D.xml`、`Miles_TraitDefs_C.xml`、`Miles_TraitDefs_B.xml`、`Miles_TraitDefs_S.xml`、`Miles_TraitDefs_EX.xml`、`Miles_TraitDefs_Path.xml`、`Miles_TraitDefs_Anomaly.xml`；每个文件一个 `<Defs>` 根，内含该档位全部 `<TraitDef>`。
+- `Languages/English/DefInjected/TraitDefs/`：同名按档位合并为 7 个文件，键名不变；其他语言目录如有对应文件可按同样方式扩充。
+- 史诗 (A) 暂无特性，不创建占位 XML 文件。
 
 ### 4.2 设计文档目录
 
 - `docs/` 根目录保留总索引类文档：`TraitStatistics.md`（特性统计总表）、`TraitTiers.md`（本文档）。
-- 各特性的设计文档 `TraitDesign_*.md` 按档位放入子目录（文件名保留原命名，正文中的 `defName` 与 XML 文件路径已同步为当前值）；史诗 (A)、传奇 (S) 暂无特性，不建空目录。
+- 各特性的设计文档 `TraitDesign_*.md` 按档位放入子目录（文件名保留原命名，正文中的 `defName` 与 XML 文件路径已同步为当前值）；史诗 (A) 暂无特性，不建空目录。
 
 | 档位目录 | 对应档位合并 XML | 包含的设计文档 |
 |---|---|---|
 | `docs/D_普通/` | `Miles_TraitDefs_D.xml` | `TraitDesign_Miles_TemperatureConstitution.md`（耐寒/耐热）、`TraitDesign_Miles_QuickBuilder.md`、`TraitDesign_Miles_SkilledBandager.md`、`TraitDesign_Miles_SkilledSower.md`、`TraitDesign_Miles_StoveHand.md` |
 | `docs/C_优良/` | `Miles_TraitDefs_C.xml` | `TraitDesign_Miles_EarlyBird.md` |
 | `docs/B_卓越/` | `Miles_TraitDefs_B.xml` | `TraitDesign_Miles_CoveringDoctrine.md`、`TraitDesign_Miles_NaturalLeader.md` |
+| `docs/S_传奇/` | `Miles_TraitDefs_S.xml` | `TraitDesign_Miles_ShadowlessLamp.md`（无影灯下） |
 | `docs/EX_超凡/` | `Miles_TraitDefs_EX.xml` | `TraitDesign_Miles_MiracleDoctor.md`、`TraitDesign_Miles_WovenFlesh.md`、`TraitDesign_Miles_DeathrealmIntercept.md` |
+| `docs/Path_道途/` | `Miles_TraitDefs_Path.xml` | `TraitDesign_Miles_Physician.md`（医师） |
 | `docs/Anomaly_异象/` | `Miles_TraitDefs_Anomaly.xml` | `TraitDesign_Miles_HarbingerAppetite.md`（厄兆胃口）、`TraitDesign_Miles_MistLord.md`（迷雾之主）、`TraitDesign_Miles_AnomalyTouched.md`（被异象触碰的怪奇盟友） |
 
 ## 5. 兼容性与维护说明

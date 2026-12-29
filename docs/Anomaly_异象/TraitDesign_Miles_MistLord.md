@@ -1,7 +1,7 @@
 # 迷雾之主（Miles_Anomaly_MistLord）设计说明
 
 ## 目标与玩家可见行为
-- 新增稀有异象风味特性 `Miles_Anomaly_MistLord`（迷雾之主 / mist lord），commonality `0.01`，归入异象（Anomaly）档。
+- 新增异象风味特性 `Miles_Anomaly_MistLord`（迷雾之主 / mist lord），commonality `0`（不参与随机抽取，由事件/任务/角色编辑器给予），归入异象（Anomaly）档。
 - 常驻：移动速度 `+0.5`（`MoveSpeed` statOffset `0.5`；原版 `SpeedOffset` 特性最高只到 `0.4`）。
 - 常驻：社交影响力 `-25%`（`SocialImpact` statFactor `0.75`）。
 - 特殊增益：不受**灰帷**（`GrayPall`，Anomaly 游戏条件/天气，思绪 -3 / 暴露 -6）与**死灵尘**（`DeadlifeDust`，气体，思绪 -4/-8/-12）造成的负面心情影响。
@@ -29,7 +29,7 @@
 - 编译：`Microsoft.Net.Compilers.Toolset 4.14.0` + `Microsoft.NETCore.App.Ref 10.0.16`，net10.0 引用程序集，0 错误。
 - RimWorld 1.7（启用异象 DLC）启动后检查 `Logs\Player.log` 无红错，且无 `Could not load reference to ... Miles_Anomaly_MistLord`。
 - 游戏内：
-  - 特性出现在生成列表（异象档位，权重 0.01），中文名「迷雾之主」。
+  - 特性出现在生成列表（异象档位，commonality 0，不参与随机抽取），中文名「迷雾之主」。
   - 移动速度面板显示 +0.5；社交影响面板显示 -25%。
   - 处于灰帷天气中无「灰帷」负面心情；站在死灵尘中无「死灵尘」负面心情。
   - 释放「唤起迷雾」后，自身周围半径 5 格出现死灵尘（可见雾状覆盖），5 天冷却；重复释放会刷新冷却。

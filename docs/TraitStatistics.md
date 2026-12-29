@@ -1,4 +1,4 @@
-﻿# 特性统计文档（Miles' Traits + 原版参照）
+# 特性统计文档（Miles' Traits + 原版参照）
 
 > 目标版本：**RimWorld 1.7**（本模组 `About.xml` 当前仅声明 `1.7`）  
 > 文档用途：特性查阅/对照统计（非玩法设计变更）  
@@ -7,7 +7,7 @@
 ## 1. 统计口径与说明
 
 - **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 12 个）。
-- **档位命名**：TraitDef `defName` 已按 `Miles_<档位代码>_<特性名>` 分类（D/C/B/A/S/EX/Anomaly），规则与对照见 `docs/TraitTiers.md`；关联的 Thought/Hediff/Ability Def 与 Keyed 键名不变。
+- **档位命名**：TraitDef `defName` 已按 `Miles_<档位代码>_<特性名>` 分类（D/C/B/A/S/EX/Path/Anomaly），规则与对照见 `docs/TraitTiers.md`；关联的 Thought/Hediff/Ability Def 与 Keyed 键名不变。
 - **原版特性（C 方案）**：
   - 提供“与本模组直接相关的原版特性”准确对照（含本模组设计文档中已参照 1.7.5041 的信息）。
   - 提供“原版 Core 常见特性”总表用于查阅覆盖；**该总表未在本工作区按 RimWorld 1.7 Core Defs 逐条核对**，条目/数值/文本可能随版本或 DLC/模组环境存在差异，使用前请以 1.7 Core Defs 为准。
@@ -27,11 +27,13 @@
 | 优良 (C) | 早起鸟 | `Miles_C_EarlyBird` / early bird | 1.3 | 白天（11h-18h）清醒心情 +12；夜间（23h-6h）清醒心情 -8；复用原版 NightOwl 时间窗判定 | 与原版 `NightOwl` 互斥（对位） |
 | 卓越 (B) | 裹身主义 | `Miles_B_CoveringDoctrine` / covering doctrine | 0.7 | 穿戴遮蔽衣物时心情 +5；裸露时额外心情 -8（与原版裸露心情叠加） | 与原版 `Nudist` 互斥（对位） |
 | 卓越 (B) | 领袖气质 | `Miles_B_NaturalLeader` / natural leader | 0.4 | 社交效果 +10%；谈判能力 +10%；精神崩溃阈值 -10%（更不易精神崩溃）；同地图其他殖民者心情 +6；同地图其他殖民者对其好感 +25；领袖死亡后同地图其他殖民者心情 -12（6天）；倒地/精神崩溃时光环失效；多名领袖不叠加 | 无（实现含 Thought/Harmony） |
+| 传奇 (S) | 无影灯下 | `Miles_S_ShadowlessLamp` / under the shadowless lamp | 0.05 | 治疗速度 +50%（`MedicalTendSpeed +0.5`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；传奇档专属标签色 `#8FE8FF` | 无（允许与奇迹医师、医师叠加） |
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +30%；治疗质量 +30%；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
 | 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +25%；精神崩溃阈值 +10%（更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
-| 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0.01 | 进食速度 -50%（`EatingSpeed -0.50`）；免疫食用尸体/人肉/腐烂尸体与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（XML Patch nullifyingTraits，尸体含人畜）；直接食用尸体（人畜皆可）后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`） | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
-| 异象 (Anomaly) | 迷雾之主 | `Miles_Anomaly_MistLord` / mist lord | 0.01 | 移动速度 +0.5（`MoveSpeed 0.5`）；社交影响力 -25%（`SocialImpact 0.75`）；免疫灰帷（`GrayPall`）与死灵尘（`DeadlifeDust`）造成的负面心情（XML Patch nullifyingTraits）；主动技能“唤起迷雾”（`Miles_SummonMist`，冷却 5 天）：自身周围释放半径 5 格死灵尘，可唤醒尸体 | 需异象 DLC（`MayRequire="Ludeon.RimWorld.Anomaly"`，无异象时该特性不出现） |
+| 道途 (Path) | 医师 | `Miles_Path_Physician` / physician | 0 | 治疗速度 +10%；治疗质量 +5%；不参与随机抽取（由事件/任务/角色编辑器给予） | 无 |
+| 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0 | 进食速度 -50%（`EatingSpeed -0.50`）；免疫食用尸体/人肉/腐烂尸体与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（XML Patch nullifyingTraits，尸体含人畜）；直接食用尸体（人畜皆可）后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`）；不参与随机抽取 | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
+| 异象 (Anomaly) | 迷雾之主 | `Miles_Anomaly_MistLord` / mist lord | 0 | 移动速度 +0.5（`MoveSpeed 0.5`）；社交影响力 -25%（`SocialImpact 0.75`）；免疫灰帷（`GrayPall`）与死灵尘（`DeadlifeDust`）造成的负面心情（XML Patch nullifyingTraits）；主动技能“唤起迷雾”（`Miles_SummonMist`，冷却 5 天）：自身周围释放半径 5 格死灵尘，可唤醒尸体；不参与随机抽取 | 需异象 DLC（`MayRequire="Ludeon.RimWorld.Anomaly"`，无异象时该特性不出现） |
 
 ## 3. 本模组特性明细
 
@@ -128,7 +130,7 @@
 - **机制备注**：纯 XML `statOffsets`，无额外机制；PlantWorkSpeed 的 1.7 实际作用范围（是否含收获等）需游戏内实测确认。
 
 ### 3.12 厄兆胃口（`Miles_Anomaly_HarbingerAppetite` / harbinger appetite）
-- **定位**：异象风味稀有特性（参考原版 Harbinger Tree 命名风格；无 Anomaly DLC 硬依赖）。
+- **定位**：异象风味特性（参考原版 Harbinger Tree 命名风格；无 Anomaly DLC 硬依赖；`commonality=0`，不参与随机抽取）。
 - **效果**：
   - 常驻：进食速度 -50%（`EatingSpeed -0.50`）。
   - 常驻免疫（负面心情）：食用尸体/人肉/腐烂尸体（`AteCorpse`、`AteHumanlikeMeatDirect`、`AteHumanlikeMeatAsIngredient`、`AteRawHumanlikeMeat`、`AteRottenFood`）以及观察尸体、屠宰人类、穿戴死者衣物/人皮衣物（`ObservedLayingCorpse`、`ObservedLayingRottingCorpse`、`ButcheredHumanlikeCorpse`、`KnowButcheredHumanlikeCorpse`、`ButcheredHumanlikeCorpseOpinion`、`DeadMansApparel`、`HumanLeatherApparelSad`）。
@@ -145,7 +147,7 @@
 - **机制备注**：纯 XML `statOffsets`，无额外机制；不包含制药速度（`DrugCookingSpeed`）与屠宰效率（`ButcheryFleshEfficiency`）。
 
 ### 3.14 迷雾之主（`Miles_Anomaly_MistLord` / mist lord）
-- **定位**：异象风味稀有特性（行动敏捷但社交影响力更低；对异象迷雾免疫；可主动唤起死灵迷雾）。
+- **定位**：异象风味特性（行动敏捷但社交影响力更低；对异象迷雾免疫；可主动唤起死灵迷雾；`commonality=0`，不参与随机抽取）。
 - **效果**：
   - 常驻：移动速度 +0.5（`MoveSpeed 0.5`；原版 `SpeedOffset` 特性最高 0.4）。
   - 常驻：社交影响力 -25%（`SocialImpact 0.75`）。
@@ -162,6 +164,20 @@
   - 两者均以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不存在。
 - **机制备注**：纯 XML（`1.7/Defs/CreepJoinerDefs/Miles_CreepJoinerDefs.xml`），无 C#、无需重编 DLL。两个形态继承原版抽象根 `BaseCreepJoinerKind`（Verse 的 XML 继承只接受抽象父节点，继承具体 def 会导致整个 def 加载失败），并用 `PawnKindDef.forcedTraits` 直接授予特性（原版「黑暗学者」即用此法给 `Psychopath`），不依赖怪奇盟友生成时的收益/代价抽取逻辑。详见 `docs/Anomaly_异象/TraitDesign_Miles_AnomalyTouched.md`。
 
+### 3.16 无影灯下（`Miles_S_ShadowlessLamp` / under the shadowless lamp）
+- **定位**：传奇（S）档医疗专精特性（代表医疗中最精密、最专注、最关乎生死的时刻与空间）；`commonality=0.05`（传奇档基准权重，可随机出现）。
+- **效果**：
+  - 治疗速度 +50%（`MedicalTendSpeed +0.5`）。
+  - 手术速度 +25%（`MedicalOperationSpeed +0.25`；原版手术配方 `<workSpeedStat>MedicalOperationSpeed</workSpeedStat>`，与治疗速度相互独立）。
+  - 传奇档专属标签颜色：`#8FE8FF`（无影灯冷光 · 冰青白），写在 `<label>` 的 `<color>` 标签中；描述里的绿/红正负数值色不变。
+- **冲突/叠加**：无 `conflictingTraits`，允许与奇迹医师（+30% 治疗速度）和医师（+10% 治疗速度）叠加（玩家确认）。
+- **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_S.xml`），英文翻译 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_S.xml`，无 C#、无需重编 DLL。标签 `<color>` 上色依赖 1.7 的 `GenText.CapitalizeFirst`（内部 `FirstLetterBetweenTags` 跳过标签）与 `Widgets.Label` 富文本绘制（已核对 IL，无 `StripRichTextTags`）。详见 `docs/S_传奇/TraitDesign_Miles_ShadowlessLamp.md`。
+
+### 3.17 医师（`Miles_Path_Physician` / physician）
+- **定位**：道途（Path）档治疗向专精特性；`commonality=0`（不参与随机抽取，由事件/任务/角色编辑器明确给予）。
+- **效果**：治疗速度 +10%（`MedicalTendSpeed +0.1`）、治疗质量 +5%（`MedicalTendQuality +0.05`）。
+- **冲突/叠加**：无 `conflictingTraits`，允许与奇迹医师叠加（玩家确认）。
+- **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_Path.xml`），英文翻译 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Path.xml`，无 C#、无需重编 DLL。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
 ## 4. 原版特性对照（与本模组直接相关）
 
 > 本节用于解释本模组的对位/冲突关系。数值以 RimWorld 1.7 Core Defs 为最终准；其中“早起鸟”相关的 NightOwl 时间窗/原版效果曾在本模组设计文档中按本机 1.7.5041 参照核对。
@@ -227,4 +243,4 @@
 
 - 新增/修改本模组特性后，应同步更新第 2、3 节（以 Def 为准）。
 - 若要将第 5 节升级为“1.7 已核对”，需读取 RimWorld 1.7 Core `TraitDef`/相关 ThoughtDef 并逐条核对后再更新状态。  
-- 本文档不替代各档位目录（`docs/D_普通/`、`docs/C_优良/`、`docs/B_卓越/`、`docs/EX_超凡/`、`docs/Anomaly_异象/`）下的 `TraitDesign_*.md` 设计文档（索引见 `docs/TraitTiers.md` 第 4 节）；设计细节与实现取舍以对应设计文档与实际 Def/代码为准。
+- 本文档不替代各档位目录（`docs/D_普通/`、`docs/C_优良/`、`docs/B_卓越/`、`docs/S_传奇/`、`docs/EX_超凡/`、`docs/Path_道途/`、`docs/Anomaly_异象/`）下的 `TraitDesign_*.md` 设计文档（索引见 `docs/TraitTiers.md` 第 4 节）；设计细节与实现取舍以对应设计文档与实际 Def/代码为准。
