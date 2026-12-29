@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 传奇（S）档位特性 -->
-	<!-- 无影灯下：顶级医疗专精特性；传奇档专属色 #8FE8FF（无影灯冷光冰青白）写在 label 中 -->
+	<!-- 传奇（S）档位特性（传奇档专属标签色：橙色 #FFA030） -->
+
+	<!-- 无影灯下：顶级医疗专精特性 -->
 	<TraitDef>
 		<defName>Miles_S_ShadowlessLamp</defName>
 		<commonality>0.05</commonality>
@@ -12,6 +13,23 @@
 				<statOffsets>
 					<MedicalTendSpeed>0.5</MedicalTendSpeed>
 					<MedicalOperationSpeed>0.25</MedicalOperationSpeed>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<!-- 兰心蕙性：兰心纯洁高雅、蕙性温柔灵秀；烹饪速度、全局工作速度与社交效果 -->
+	<TraitDef>
+		<defName>Miles_S_OrchidHeart</defName>
+		<commonality>0.05</commonality>
+		<degreeDatas>
+			<li>
+				<label>&lt;color=#FFA030&gt;兰心蕙性&lt;/color&gt;</label>
+				<description>{PAWN_nameDef}有兰花般纯洁高雅的心、蕙草般温柔灵秀的品性，待人处事温润得体，做起活来亦是心思灵巧、从容利落。\n\n&lt;color=#00FF00&gt; - 烹饪速度 +68%\n - 全局工作速度 +35%\n - 社交效果 +35%&lt;/color&gt;</description>
+				<statOffsets>
+					<CookSpeed>0.68</CookSpeed>
+					<WorkSpeedGlobal>0.35</WorkSpeedGlobal>
+					<SocialImpact>0.35</SocialImpact>
 				</statOffsets>
 			</li>
 		</degreeDatas>

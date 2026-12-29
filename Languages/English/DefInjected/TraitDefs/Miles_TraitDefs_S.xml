@@ -3,4 +3,6 @@
 	<!-- 传奇（S）档位特性英文翻译 -->
 	<Miles_S_ShadowlessLamp.degreeDatas.0.description>{PAWN_nameDef} has spent countless life-or-death moments beneath the shadowless lamp. {PAWN_possessive} hands are precise and focused, allowing no margin for error.\n\n&lt;color=#00FF00&gt; - +50% medical tend speed\n - +25% medical operation speed&lt;/color&gt;</Miles_S_ShadowlessLamp.degreeDatas.0.description>
 	<Miles_S_ShadowlessLamp.degreeDatas.0.label>&lt;color=#FFA030&gt;under the shadowless lamp&lt;/color&gt;</Miles_S_ShadowlessLamp.degreeDatas.0.label>
+	<Miles_S_OrchidHeart.degreeDatas.0.description>{PAWN_nameDef} has a heart as pure and noble as an orchid and a gentle, perceptive nature. {PAWN_pronoun} treats others with warmth and grace, and works with quick wit and effortless poise.\n\n&lt;color=#00FF00&gt; - +68% cooking speed\n - +35% global work speed\n - +35% social impact&lt;/color&gt;</Miles_S_OrchidHeart.degreeDatas.0.description>
+	<Miles_S_OrchidHeart.degreeDatas.0.label>&lt;color=#FFA030&gt;orchid heart&lt;/color&gt;</Miles_S_OrchidHeart.degreeDatas.0.label>
 </LanguageData>

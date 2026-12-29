@@ -6,7 +6,7 @@
 
 ## 1. 统计口径与说明
 
-- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 19 个）。
+- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 20 个）。
 - **档位命名**：TraitDef `defName` 已按 `Miles_<档位代码>_<特性名>` 分类（D/C/B/A/S/EX/Path/Anomaly），规则与对照见 `docs/TraitTiers.md`；关联的 Thought/Hediff/Ability Def 与 Keyed 键名不变。
 - **原版特性（C 方案）**：
   - 提供“与本模组直接相关的原版特性”准确对照（含本模组设计文档中已参照 1.7.5041 的信息）。
@@ -30,6 +30,7 @@
 | 卓越 (B) | 裹身主义 | `Miles_B_CoveringDoctrine` / covering doctrine | 0.7 | 穿戴遮蔽衣物时心情 +5；裸露时额外心情 -8（与原版裸露心情叠加） | 与原版 `Nudist` 互斥（对位） |
 | 卓越 (B) | 领袖气质 | `Miles_B_NaturalLeader` / natural leader | 0.4 | 社交效果 +10%；谈判能力 +10%；精神崩溃阈值 -10%（更不易精神崩溃）；同地图其他殖民者心情 +6；同地图其他殖民者对其好感 +25；领袖死亡后同地图其他殖民者心情 -12（6天）；倒地/精神崩溃时光环失效；多名领袖不叠加 | 无（实现含 Thought/Harmony） |
 | 史诗 (A) | 游刃知节 | `Miles_A_BetweenTheJoints` / between the joints | 0.2 | 屠宰速度 +50%（`ButcheryFleshSpeed +0.5`）；屠宰效率 +15%（`ButcheryFleshEfficiency +0.15`，仅生物屠宰）；史诗档紫色标签 `#B388FF` | 无（与屠宰熟手、灶台熟手叠加） |
+| 传奇 (S) | 兰心蕙性 | `Miles_S_OrchidHeart` / orchid heart | 0.05 | 烹饪速度 +68%（`CookSpeed +0.68`）；全局工作速度 +35%（`WorkSpeedGlobal +0.35`）；社交效果 +35%（`SocialImpact +0.35`）；传奇档橙色标签 `#FFA030` | 无（允许与其他特性叠加） |
 | 传奇 (S) | 无影灯下 | `Miles_S_ShadowlessLamp` / under the shadowless lamp | 0.05 | 治疗速度 +50%（`MedicalTendSpeed +0.5`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；传奇档橙色标签 `#FFA030` | 无（允许与奇迹医师、医师叠加） |
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +30%；治疗质量 +30%；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
@@ -204,6 +205,16 @@
 - **范围与上限**：只作用于生物屠宰（不含机械族拆解速度/效率 `ButcheryMechanoidSpeed`/`ButcheryMechanoidEfficiency`，玩家确认）。`ButcheryFleshEfficiency` 原版基础值 1.0，受烹饪技能系数 `0.75 + 0.025/级` 影响，并有原版硬上限 `<maxValue>1.5</maxValue>`（150%），超出部分被截断。
 - **冲突/叠加**：无 `conflictingTraits`，与屠宰熟手、灶台熟手均允许叠加（玩家确认并存可叠加）。
 - **机制备注**：纯 XML（新建 `1.7/Defs/TraitDefs/Miles_TraitDefs_A.xml`，英文 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_A.xml`），无 C#、无需重编 DLL。详见 `docs/A_史诗/TraitDesign_Miles_BetweenTheJoints.md`。
+### 3.21 兰心蕙性（`Miles_S_OrchidHeart` / orchid heart）
+- **定位**：传奇（S）档复合增益特性（兰心纯洁高雅、蕙性温柔灵秀）；`commonality=0.05`（S 档基准权重，可随机抽取）。
+- **效果**：
+  - 烹饪速度 +68%（`CookSpeed` `statOffsets` +0.68）。
+  - 全局工作速度 +35%（`WorkSpeedGlobal` `statOffsets` +0.35，与原版 Industriousness 第 2 档同写法）。
+  - 社交效果 +35%（`SocialImpact` `statOffsets` +0.35，基础值 1 变为 1.35）。
+  - 传奇档专属标签颜色：橙色 `#FFA030`，写在 `<label>` 与英文 `label` 的 `<color>` 标签中。
+- **联动说明**：原版 `CookSpeed` 的 `postProcessStatFactors` 含 `WorkSpeedGlobal`，实际做饭速度同时受益于烹饪速度加值和全局工作速度（乘算协同）。
+- **冲突/叠加**：无 `conflictingTraits`，与烹饪熟手、灶台熟手、领袖气质等均可叠加。
+- **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_S.xml`，英文 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_S.xml`），无 C#、无需重编 DLL。详见 `docs/S_传奇/TraitDesign_Miles_OrchidHeart.md`。
 ## 4. 原版特性对照（与本模组直接相关）
 
 > 本节用于解释本模组的对位/冲突关系。数值以 RimWorld 1.7 Core Defs 为最终准；其中“早起鸟”相关的 NightOwl 时间窗/原版效果曾在本模组设计文档中按本机 1.7.5041 参照核对。
