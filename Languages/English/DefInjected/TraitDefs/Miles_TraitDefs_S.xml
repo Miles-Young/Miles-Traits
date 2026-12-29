@@ -5,4 +5,6 @@
 	<Miles_S_ShadowlessLamp.degreeDatas.0.label>&lt;color=#FFA030&gt;under the shadowless lamp&lt;/color&gt;</Miles_S_ShadowlessLamp.degreeDatas.0.label>
 	<Miles_S_OrchidHeart.degreeDatas.0.description>{PAWN_nameDef} has a heart as pure and noble as an orchid and a gentle, perceptive nature. {PAWN_pronoun} treats others with warmth and grace, and works with quick wit and effortless poise.</Miles_S_OrchidHeart.degreeDatas.0.description>
 	<Miles_S_OrchidHeart.degreeDatas.0.label>&lt;color=#FFA030&gt;orchid heart&lt;/color&gt;</Miles_S_OrchidHeart.degreeDatas.0.label>
+	<Miles_S_HeroicMettle.degreeDatas.0.description>{PAWN_nameDef} has the blood of a hero running through {PAWN_possessive} veins; the more desperate the straits, the fiercer {PAWN_possessive} indomitable spirit burns. Even when racked by wounds and pushed to the brink, {PAWN_pronoun} stays remarkably lucid and steadfast, refusing to yield to pain or despair. Consciousness is increased by 30%.</Miles_S_HeroicMettle.degreeDatas.0.description>
+	<Miles_S_HeroicMettle.degreeDatas.0.label>&lt;color=#FFA030&gt;heroic mettle&lt;/color&gt;</Miles_S_HeroicMettle.degreeDatas.0.label>
 </LanguageData>

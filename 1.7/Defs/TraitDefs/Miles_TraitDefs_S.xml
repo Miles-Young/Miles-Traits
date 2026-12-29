@@ -34,4 +34,25 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
+
+	<!-- 英雄气概：意识 +30%（由隐藏被动 Hediff 提供）、疼痛休克阈值 +15%、崩溃临界值 -15% -->
+	<TraitDef>
+		<defName>Miles_S_HeroicMettle</defName>
+		<commonality>0.05</commonality>
+		<degreeDatas>
+			<li>
+				<label>&lt;color=#FFA030&gt;英雄气概&lt;/color&gt;</label>
+				<description>{PAWN_nameDef}骨子里流淌着英雄的血脉，越是身陷绝境，越能激起胸中不屈的豪情。纵使伤痛缠身、精神濒临极限，依然能保持超乎常人的清醒与坚忍，绝不轻易向疼痛与绝望低头。意识 +30%。</description>
+				<statOffsets>
+					<PainShockThreshold>0.15</PainShockThreshold>
+					<MentalBreakThreshold>-0.15</MentalBreakThreshold>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="MilesTraits.PassiveTraitHediffExtension">
+				<hediff>Miles_HeroicMettleConsciousness</hediff>
+			</li>
+		</modExtensions>
+	</TraitDef>
 </Defs>

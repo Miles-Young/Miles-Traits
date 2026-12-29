@@ -1,7 +1,7 @@
 # 特性档位与 defName 分类（Miles' Traits）
 
 > 目标版本：**RimWorld 1.7**  
-> 最后整理：2026-12-29
+> 最后整理：2026-12-30
 
 ## 1. 分类规则
 
@@ -17,7 +17,7 @@
 | 优良 | `C` | 1 | 绿色 `#6BCB77` | 早起鸟（1.3） |
 | 卓越 | `B` | 0.5 | 蓝色 `#4D96FF` | 裹身主义（0.7）、领袖气质（0.4） |
 | 史诗 | `A` | 0.2 | 紫色 `#B388FF` | 游刃知节 |
-| 传奇 | `S` | 0.05 | 橙色 `#FFA030` | 无影灯下、兰心蕙性 |
+| 传奇 | `S` | 0.05 | 橙色 `#FFA030` | 无影灯下、兰心蕙性、英雄气概 |
 | 超凡 | `EX` | 0.01 | 金色 `#FFD700` | 奇迹医师、编制血肉、死境阻截 |
 | 道途（独立分类） | `Path` | 0（不随机抽取） | `#8FE8FF` | 医师（阶级9 / 阶级8 / 阶级7，label 统一为「医师」） |
 | 异象（独立分类） | `Anomaly` | 0（不随机抽取） | 红色 `#FF4D4D` | 厄兆胃口、迷雾之主 |
@@ -50,6 +50,7 @@
 | 死境阻截 | 超凡 (EX) | `Miles_DeathrealmIntercept` | `Miles_EX_DeathrealmIntercept` | 0.01 |
 | 无影灯下 | 传奇 (S) | — | `Miles_S_ShadowlessLamp` | 0.05 |
 | 兰心蕙性 | 传奇 (S) | — | `Miles_S_OrchidHeart` | 0.05 |
+| 英雄气概 | 传奇 (S) | — | `Miles_S_HeroicMettle` | 0.05 |
 | 医师（阶级9） | 道途 (Path) | — | `Miles_Path_Physician` | 0 |
 | 医师（阶级8，label 同为「医师」） | 道途 (Path) | — | `Miles_Path_Physician8` | 0 |
 | 医师（阶级7，label 同为「医师」） | 道途 (Path) | — | `Miles_Path_Physician7` | 0 |
@@ -74,7 +75,7 @@
 | `docs/C_优良/` | `Miles_TraitDefs_C.xml` | `TraitDesign_Miles_EarlyBird.md` |
 | `docs/B_卓越/` | `Miles_TraitDefs_B.xml` | `TraitDesign_Miles_CoveringDoctrine.md`、`TraitDesign_Miles_NaturalLeader.md` |
 | `docs/A_史诗/` | `Miles_TraitDefs_A.xml` | `TraitDesign_Miles_BetweenTheJoints.md`（游刃知节） |
-| `docs/S_传奇/` | `Miles_TraitDefs_S.xml` | `TraitDesign_Miles_ShadowlessLamp.md`（无影灯下）、`TraitDesign_Miles_OrchidHeart.md`（兰心蕙性） |
+| `docs/S_传奇/` | `Miles_TraitDefs_S.xml` | `TraitDesign_Miles_ShadowlessLamp.md`（无影灯下）、`TraitDesign_Miles_OrchidHeart.md`（兰心蕙性）、`TraitDesign_Miles_HeroicMettle.md`（英雄气概） |
 | `docs/EX_超凡/` | `Miles_TraitDefs_EX.xml` | `TraitDesign_Miles_MiracleDoctor.md`、`TraitDesign_Miles_WovenFlesh.md`、`TraitDesign_Miles_DeathrealmIntercept.md` |
 | `docs/Path_道途/` | `Miles_TraitDefs_Path.xml` | `TraitDesign_Miles_Physician.md`（医师阶级9/8/7 系列合并文档） |
 | `docs/Anomaly_异象/` | `Miles_TraitDefs_Anomaly.xml` | `TraitDesign_Miles_HarbingerAppetite.md`（厄兆胃口）、`TraitDesign_Miles_MistLord.md`（迷雾之主）、`TraitDesign_Miles_AnomalyTouched.md`（被异象触碰的怪奇盟友） |

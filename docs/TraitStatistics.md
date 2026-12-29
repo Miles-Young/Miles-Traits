@@ -2,11 +2,11 @@
 
 > 目标版本：**RimWorld 1.7**（本模组 `About.xml` 当前仅声明 `1.7`）  
 > 文档用途：特性查阅/对照统计（非玩法设计变更）  
-> 最后整理：2026-12-29（基于当前仓库内容；医师道途新增「道途晋阶」机制，档位 defName 分类见 `docs/TraitTiers.md`）
+> 最后整理：2026-12-30（基于当前仓库内容；S 档新增「英雄气概」，医师道途含「道途晋阶」机制，档位 defName 分类见 `docs/TraitTiers.md`）
 
 ## 1. 统计口径与说明
 
-- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 22 个）。
+- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 23 个）。
 - **档位命名**：TraitDef `defName` 已按 `Miles_<档位代码>_<特性名>` 分类（D/C/B/A/S/EX/Path/Anomaly），规则与对照见 `docs/TraitTiers.md`；关联的 Thought/Hediff/Ability Def 与 Keyed 键名不变。
 - **原版特性（C 方案）**：
   - 提供“与本模组直接相关的原版特性”准确对照（含本模组设计文档中已参照 1.7.5041 的信息）。
@@ -32,6 +32,7 @@
 | 史诗 (A) | 游刃知节 | `Miles_A_BetweenTheJoints` / between the joints | 0.2 | 屠宰速度 +50%（`ButcheryFleshSpeed +0.5`）；屠宰效率 +15%（`ButcheryFleshEfficiency +0.15`，仅生物屠宰）；史诗档紫色标签 `#B388FF` | 无（与屠宰熟手、灶台熟手叠加） |
 | 传奇 (S) | 兰心蕙性 | `Miles_S_OrchidHeart` / orchid heart | 0.05 | 烹饪速度 +68%（`CookSpeed +0.68`）；全局工作速度 +35%（`WorkSpeedGlobal +0.35`）；社交效果 +35%（`SocialImpact +0.35`）；传奇档橙色标签 `#FFA030` | 无（允许与其他特性叠加） |
 | 传奇 (S) | 无影灯下 | `Miles_S_ShadowlessLamp` / under the shadowless lamp | 0.05 | 治疗速度 +50%（`MedicalTendSpeed +0.5`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；传奇档橙色标签 `#FFA030` | 无（允许与奇迹医师、医师叠加） |
+| 传奇 (S) | 英雄气概 | `Miles_S_HeroicMettle` / heroic mettle | 0.05 | 意识 +30%（隐藏被动 Hediff `capMods` offset +0.3）；疼痛休克阈值 +15%（`PainShockThreshold +0.15`）；崩溃临界值 -15%（`MentalBreakThreshold -0.15`）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（允许与原版软弱等叠加） |
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +30%；治疗质量 +30%；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
 | 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +25%；精神崩溃阈值 +10%（更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
@@ -235,6 +236,16 @@
 - **道途晋阶（当前链顶）**：同样持有 `Miles_PathUpgrade` 按钮但禁用，悬停原因显示「已臻至当前道途巅峰（阶级7）」，悬停提示列出当前阶位属性。
 - **冲突/叠加**：无 `conflictingTraits`（玩家确认保留）；正常晋阶流程只会留下本阶，外部工具手动授予多个阶位仍可并存叠加；与其他医疗特性亦不互斥（与奇迹医师同持治疗速度 +90%、治疗质量 +60%、手术速度 +42%、手术成功率 +21%）。
 - **机制备注**：属性为 XML `statOffsets`（`Miles_TraitDefs_Path.xml` 及同名 EN DefInjected）；晋阶机制与文件同 3.17（`Miles_AbilityDefs_PathUpgrade.xml` + `MilesPathUpgrade.cs` + Keyed 文本）。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
+
+### 3.24 英雄气概（`Miles_S_HeroicMettle` / heroic mettle）
+- **定位**：传奇（S）档意志/抗压向特性；`commonality=0.05`（S 档基准权重，可随机抽取）；橙色标签 `#FFA030`。
+- **效果**：
+  - 意识 +30%（`Consciousness` 为 `PawnCapacityDef` 而非 `StatDef`，通过隐藏被动 Hediff `Miles_HeroicMettleConsciousness` 的 `capMods` `offset +0.3` 加算；健康基础 100% → 130%，基础 60% → 90%）。
+  - 疼痛休克阈值 +15%（`PainShockThreshold` `statOffsets` +0.15：基础 80% → 95%，原生上限 99%）。
+  - 崩溃临界值 -15%（`MentalBreakThreshold` `statOffsets` -0.15：基础 35% → 20%，原生下限 1%，数值越低越不易精神崩溃）。
+- **标签与描述**：纯背景叙事 + 末尾一句「意识 +30%。」说明（意识不在原生 `statOffsets` 列表中显示，其余两项由原生属性列表自动列出，不手写绿字）。
+- **冲突/叠加**：无 `conflictingTraits`（玩家确认），可与原版「软弱」（`Wimp`）等特性自由叠加（与软弱叠加时基础疼痛休克阈值为 `0.8 + 0.15 - 0.5 = 0.45`，即 45%）。
+- **机制备注**：XML `statOffsets` + 隐藏 `HediffDef`（`becomeVisible=false`，不在健康面板状态列表显示，不可治疗/治愈，不计价格），配合 `PassiveTraitHediffExtension`（`DefModExtension`）与 `PassiveTraitHediff.cs` 做有/无特性时的挂载/移除同步；复用 `Harmony_TraitAbilities.cs` 已有的 `RecacheTraits`、`Pawn.ExposeData` 和 Character Editor 钩子，无新增 Harmony Patch 类、无玩家可见硬编码 C# 文本。详见 `docs/S_传奇/TraitDesign_Miles_HeroicMettle.md`。
 
 ## 4. 原版特性对照（与本模组直接相关）
 

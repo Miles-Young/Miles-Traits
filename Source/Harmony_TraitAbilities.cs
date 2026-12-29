@@ -138,25 +138,41 @@ namespace MilesTraits
 	[HarmonyPatch(typeof(TraitSet), "RecacheTraits")]
 	internal static class Patch_TraitSetRecacheTraits
 	{
+		private static readonly FieldInfo TraitSetPawnField = AccessTools.Field(typeof(TraitSet), "pawn");
+
 		private static void Postfix(TraitSet __instance)
 		{
 			if (__instance == null)
 				return;
 
+			// TraitSet.pawn is protected, but every trait knows its pawn. Only when allTraits
+			// is empty (e.g. the last trait was just removed) fall back to the field so passive
+			// hediffs can still be cleaned up.
+			Pawn pawn = null;
 			List<Trait> traits = __instance.allTraits;
-			if (traits == null)
-				return;
-
-			// TraitSet.pawn is protected, but every trait knows its pawn.
-			for (int i = 0; i < traits.Count; i++)
+			if (traits != null)
 			{
-				Trait trait = traits[i];
-				if (trait == null || trait.pawn == null)
-					continue;
+				for (int i = 0; i < traits.Count; i++)
+				{
+					Trait trait = traits[i];
+					if (trait == null || trait.pawn == null)
+						continue;
 
-				MilesTraitAbilityUtility.GrantAbilitiesForAllTraits(trait.pawn);
-				return;
+					pawn = trait.pawn;
+					break;
+				}
 			}
+
+			if (pawn == null && TraitSetPawnField != null)
+				pawn = TraitSetPawnField.GetValue(__instance) as Pawn;
+			if (pawn == null)
+				return;
+
+			MilesTraitAbilityUtility.GrantAbilitiesForAllTraits(pawn);
+			// While story.ExposeData is loading traits, health.ExposeData has not restored hediffs
+			// yet. Defer passive hediff sync to Patch_PawnExposeData, which runs after both.
+			if (Scribe.mode != LoadSaveMode.LoadingVars)
+				MilesPassiveTraitHediffUtility.SyncAllTraits(pawn);
 		}
 	}
 
@@ -173,6 +189,10 @@ namespace MilesTraits
 				return;
 
 			MilesTraitAbilityUtility.GrantAbilitiesForAllTraits(__instance);
+			// Runs after health.ExposeData has finished loading hediffs, so adding/removing
+			// passive trait hediffs here cannot be overwritten by save deserialization.
+			if (Scribe.mode != LoadSaveMode.Saving)
+				MilesPassiveTraitHediffUtility.SyncAllTraits(__instance);
 		}
 	}
 
@@ -208,7 +228,9 @@ namespace MilesTraits
 			if (__args == null || __args.Length == 0)
 				return;
 
-			MilesTraitAbilityUtility.GrantAbilitiesForAllTraits(__args[0] as Pawn);
+			Pawn pawn = __args[0] as Pawn;
+			MilesTraitAbilityUtility.GrantAbilitiesForAllTraits(pawn);
+			MilesPassiveTraitHediffUtility.SyncAllTraits(pawn);
 		}
 
 		// CharacterEditor.TraitTool.RemoveTrait(Pawn pawn, Trait t)
@@ -217,7 +239,9 @@ namespace MilesTraits
 			if (__args == null || __args.Length < 2)
 				return;
 
-			MilesTraitAbilityUtility.RevokeAbilitiesForTrait(__args[0] as Pawn, __args[1] as Trait);
+			Pawn pawn = __args[0] as Pawn;
+			MilesTraitAbilityUtility.RevokeAbilitiesForTrait(pawn, __args[1] as Trait);
+			MilesPassiveTraitHediffUtility.SyncAllTraits(pawn);
 		}
 	}
 }

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 英雄气概：被动意识加成（由 Miles_S_HeroicMettle 特性自动挂载/移除，不在健康面板状态列表中显示） -->
+	<HediffDef>
+		<defName>Miles_HeroicMettleConsciousness</defName>
+		<label>英雄气概</label>
+		<description>英雄气概带来的顽强意志：意识 +30%。</description>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>1</maxSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<makesAlert>false</makesAlert>
+		<priceImpact>false</priceImpact>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<forceRemoveOnResurrection>false</forceRemoveOnResurrection>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>false</becomeVisible>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.3</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>
