@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Miles_PathUpgrade_Label>Path Advance</Miles_PathUpgrade_Label>
+	<Miles_PathUpgrade_RankFormat>Rank {0}</Miles_PathUpgrade_RankFormat>
+	<Miles_PathUpgrade_TopRightFormat>{0}-&gt;{1}</Miles_PathUpgrade_TopRightFormat>
+	<Miles_PathUpgrade_TooltipCurrent>Current rank: {0}</Miles_PathUpgrade_TooltipCurrent>
+	<Miles_PathUpgrade_TooltipNext>Advance to: {0}</Miles_PathUpgrade_TooltipNext>
+	<Miles_PathUpgrade_CurrentStatsHeader>Current rank bonuses:</Miles_PathUpgrade_CurrentStatsHeader>
+	<Miles_PathUpgrade_NextStatsHeader>Bonuses after advancing:</Miles_PathUpgrade_NextStatsHeader>
+	<Miles_PathUpgrade_None>No stat modifiers</Miles_PathUpgrade_None>
+	<Miles_PathUpgrade_ReplaceNote>Advancing automatically removes other ranks of this Path chain held by the character, leaving only the new rank.</Miles_PathUpgrade_ReplaceNote>
+	<Miles_PathUpgrade_MaxRank>Already at the pinnacle of this Path ({0}).</Miles_PathUpgrade_MaxRank>
+	<Miles_PathUpgrade_NoChainTrait>Does not hold a trait of this Path and cannot advance.</Miles_PathUpgrade_NoChainTrait>
+	<Miles_PathUpgrade_InvalidChain>No usable next rank is configured for this Path.</Miles_PathUpgrade_InvalidChain>
+	<Miles_PathUpgrade_ConfirmTitle>Confirm Path Advancement</Miles_PathUpgrade_ConfirmTitle>
+	<Miles_PathUpgrade_ConfirmPrompt>Advance {0} to the next rank of this Path?</Miles_PathUpgrade_ConfirmPrompt>
+	<Miles_PathUpgrade_SuccessMessage>{0} has advanced along their Path: {1} -&gt; {2}.</Miles_PathUpgrade_SuccessMessage>
+	<Miles_PathUpgrade_RankMote>Ascension · {0}</Miles_PathUpgrade_RankMote>
+</LanguageData>

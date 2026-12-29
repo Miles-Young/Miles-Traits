@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Miles_PathUpgrade_Label>道途晋阶</Miles_PathUpgrade_Label>
+	<Miles_PathUpgrade_RankFormat>阶级{0}</Miles_PathUpgrade_RankFormat>
+	<Miles_PathUpgrade_TopRightFormat>{0}→{1}</Miles_PathUpgrade_TopRightFormat>
+	<Miles_PathUpgrade_TooltipCurrent>当前阶位：{0}</Miles_PathUpgrade_TooltipCurrent>
+	<Miles_PathUpgrade_TooltipNext>晋阶目标：{0}</Miles_PathUpgrade_TooltipNext>
+	<Miles_PathUpgrade_CurrentStatsHeader>当前阶位属性加成：</Miles_PathUpgrade_CurrentStatsHeader>
+	<Miles_PathUpgrade_NextStatsHeader>晋阶后属性加成：</Miles_PathUpgrade_NextStatsHeader>
+	<Miles_PathUpgrade_None>无属性修正</Miles_PathUpgrade_None>
+	<Miles_PathUpgrade_ReplaceNote>晋阶将自动移除该角色已持有的同系列旧阶位特性，仅保留新阶位特性。</Miles_PathUpgrade_ReplaceNote>
+	<Miles_PathUpgrade_MaxRank>已臻至当前道途巅峰（{0}）</Miles_PathUpgrade_MaxRank>
+	<Miles_PathUpgrade_NoChainTrait>未持有该道途的特性，无法晋阶。</Miles_PathUpgrade_NoChainTrait>
+	<Miles_PathUpgrade_InvalidChain>该道途未配置可用的下一阶位。</Miles_PathUpgrade_InvalidChain>
+	<Miles_PathUpgrade_ConfirmTitle>道途晋阶确认</Miles_PathUpgrade_ConfirmTitle>
+	<Miles_PathUpgrade_ConfirmPrompt>确定要让 {0} 沿此道途晋阶至下一阶位吗？</Miles_PathUpgrade_ConfirmPrompt>
+	<Miles_PathUpgrade_SuccessMessage>{0} 的道途晋阶成功：{1} → {2}。</Miles_PathUpgrade_SuccessMessage>
+	<Miles_PathUpgrade_RankMote>晋阶 · {0}</Miles_PathUpgrade_RankMote>
+</LanguageData>

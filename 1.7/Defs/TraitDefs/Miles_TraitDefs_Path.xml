@@ -14,6 +14,9 @@
 					<MedicalTendSpeed>0.42</MedicalTendSpeed>
 					<MedicalTendQuality>0.21</MedicalTendQuality>
 				</statOffsets>
+				<abilities>
+					<li>Miles_PathUpgrade</li>
+				</abilities>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -31,6 +34,9 @@
 					<MedicalOperationSpeed>0.25</MedicalOperationSpeed>
 					<MedicalSurgerySuccessChance>0.13</MedicalSurgerySuccessChance>
 				</statOffsets>
+				<abilities>
+					<li>Miles_PathUpgrade</li>
+				</abilities>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -48,6 +54,9 @@
 					<MedicalOperationSpeed>0.42</MedicalOperationSpeed>
 					<MedicalSurgerySuccessChance>0.21</MedicalSurgerySuccessChance>
 				</statOffsets>
+				<abilities>
+					<li>Miles_PathUpgrade</li>
+				</abilities>
 			</li>
 		</degreeDatas>
 	</TraitDef>

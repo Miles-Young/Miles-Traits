@@ -2,7 +2,7 @@
 
 > 目标版本：**RimWorld 1.7**（本模组 `About.xml` 当前仅声明 `1.7`）  
 > 文档用途：特性查阅/对照统计（非玩法设计变更）  
-> 最后整理：2026-12-28（基于当前仓库内容；新增档位 defName 分类，见 `docs/TraitTiers.md`）
+> 最后整理：2026-12-29（基于当前仓库内容；医师道途新增「道途晋阶」机制，档位 defName 分类见 `docs/TraitTiers.md`）
 
 ## 1. 统计口径与说明
 
@@ -35,9 +35,9 @@
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +30%；治疗质量 +30%；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
 | 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +25%；精神崩溃阈值 +10%（更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
-| 道途 (Path) | 医师（阶级9，label 为「医师」） | `Miles_Path_Physician` / physician | 0 | 治疗速度 +42%（`MedicalTendSpeed +0.42`）；治疗质量 +21%（`MedicalTendQuality +0.21`）；不参与随机抽取（由事件/任务/角色编辑器给予） | 无（三阶暂不互斥可叠加；与奇迹医师、无影灯下叠加） |
-| 道途 (Path) | 医师（阶级8，label 为「医师」） | `Miles_Path_Physician8` / physician | 0 | 治疗速度 +53%（`MedicalTendSpeed +0.53`）；治疗质量 +26%（`MedicalTendQuality +0.26`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；手术质量/成功率 +13%（`MedicalSurgerySuccessChance +0.13`）；不参与随机抽取 | 无（三阶暂不互斥可叠加；与其他医疗特性叠加） |
-| 道途 (Path) | 医师（阶级7，label 为「医师」） | `Miles_Path_Physician7` / physician | 0 | 治疗速度 +60%（`MedicalTendSpeed +0.6`）；治疗质量 +30%（`MedicalTendQuality +0.3`）；手术速度 +42%（`MedicalOperationSpeed +0.42`）；手术质量/成功率 +21%（`MedicalSurgerySuccessChance +0.21`）；不参与随机抽取 | 无（三阶暂不互斥可叠加；与其他医疗特性叠加） |
+| 道途 (Path) | 医师（阶级9，label 为「医师」） | `Miles_Path_Physician` / physician | 0 | 治疗速度 +42%（`MedicalTendSpeed +0.42`）；治疗质量 +21%（`MedicalTendQuality +0.21`）；授予「道途晋阶」按钮（`Miles_PathUpgrade`，无消耗/冷却，确认后晋阶至 8）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与奇迹医师、无影灯下叠加） |
+| 道途 (Path) | 医师（阶级8，label 为「医师」） | `Miles_Path_Physician8` / physician | 0 | 治疗速度 +53%（`MedicalTendSpeed +0.53`）；治疗质量 +26%（`MedicalTendQuality +0.26`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；手术质量/成功率 +13%（`MedicalSurgerySuccessChance +0.13`）；授予「道途晋阶」按钮（确认后晋阶至 7）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与其他医疗特性叠加） |
+| 道途 (Path) | 医师（阶级7，label 为「医师」） | `Miles_Path_Physician7` / physician | 0 | 治疗速度 +60%（`MedicalTendSpeed +0.6`）；治疗质量 +30%（`MedicalTendQuality +0.3`）；手术速度 +42%（`MedicalOperationSpeed +0.42`）；手术质量/成功率 +21%（`MedicalSurgerySuccessChance +0.21`）；授予「道途晋阶」按钮（链顶禁用并提示已臻至巅峰）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与其他医疗特性叠加） |
 | 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0 | 进食速度 -50%（`EatingSpeed -0.50`）；免疫食用尸体/人肉/腐烂尸体与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（XML Patch nullifyingTraits，尸体含人畜）；直接食用尸体（人畜皆可）后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`）；不参与随机抽取 | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
 | 异象 (Anomaly) | 迷雾之主 | `Miles_Anomaly_MistLord` / mist lord | 0 | 移动速度 +0.5（`MoveSpeed 0.5`）；社交影响力 -25%（`SocialImpact 0.75`）；免疫灰帷（`GrayPall`）与死灵尘（`DeadlifeDust`）造成的负面心情（XML Patch nullifyingTraits）；主动技能“唤起迷雾”（`Miles_SummonMist`，冷却 5 天）：自身周围释放半径 5 格死灵尘，可唤醒尸体；不参与随机抽取 | 需异象 DLC（`MayRequire="Ludeon.RimWorld.Anomaly"`，无异象时该特性不出现） |
 
@@ -183,8 +183,9 @@
 - **定位**：道途（Path）档「医师道途」系列初阶（觉醒道途，阶级9；系列另有阶级8、阶级7，阶数越小阶位越高）；`commonality=0`（不参与随机抽取，由事件/任务/角色编辑器明确给予）。
 - **效果**：治疗速度 +42%（`MedicalTendSpeed +0.42`）、治疗质量 +21%（`MedicalTendQuality +0.21`；玩家指定由 +25%/+8% 调整）。
 - **标签与描述**：label 统一为「医师」（道途色 `#8FE8FF`，玩家指定三个阶位同名、靠 `defName` 区分）；描述为纯道途背景叙事（首句写明 `阶级9`），不带手写属性绿字。
-- **冲突/叠加**：无 `conflictingTraits`，与阶级8/阶级7 暂不互斥、允许叠加（玩家确认），也允许与奇迹医师、无影灯下叠加（与奇迹医师同持治疗速度 offset 合计 +72%、治疗质量 +51%）。
-- **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_Path.xml`），英文翻译 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Path.xml`，无 C#、无需重编 DLL。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
+- **道途晋阶**：通过 `<abilities>` 授予 `Miles_PathUpgrade`（「道途晋阶」）：按钮右上角 `9→8`，悬停预览当前与下一阶完整属性；无消耗/冷却，点击弹确认框，确认后先移除同链全部已持有阶位再授予阶级8，并发出左上角消息与光效/浮动字/音效。
+- **冲突/叠加**：无 `conflictingTraits`（玩家确认保留）；正常晋阶流程保证只保留单一新阶，外部工具手动同时授予多阶时仍可叠加并存；允许与奇迹医师、无影灯下叠加（阶级9 与奇迹医师同持治疗速度 offset 合计 +72%、治疗质量 +51%）。
+- **机制备注**：属性为 XML `statOffsets`（`1.7/Defs/TraitDefs/Miles_TraitDefs_Path.xml`，英文 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Path.xml`）；晋阶由 `1.7/Defs/AbilityDefs/Miles_AbilityDefs_PathUpgrade.xml` 与 `Source/MilesPathUpgrade.cs`（编译入 `1.7/Assemblies/MilesTraits.dll`）实现，未新增 Harmony Patch，玩家可见动态文本走中英文 Keyed（`Miles_PathUpgrade.xml`）。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
 ### 3.18 烹饪熟手（`Miles_D_SkilledCook` / skilled cook）
 - **定位**：D 档「熟手」系列的烹饪向正面特性；`commonality=2.0`，标签不设颜色（默认色）。
 - **效果**：烹饪速度 +25%（`CookSpeed` `statOffsets` +0.25）。
@@ -223,15 +224,17 @@
 - **定位**：道途（Path）档「医师道途」系列进阶（登临阶级8，高于阶级9、低于阶级7）；`commonality=0`（不参与随机抽取，由事件/任务/角色编辑器明确给予）。
 - **效果**：治疗速度 +53%（`MedicalTendSpeed +0.53`）、治疗质量 +26%（`MedicalTendQuality +0.26`）、手术速度 +25%（`MedicalOperationSpeed +0.25`）、手术质量/成功率 +13%（`MedicalSurgerySuccessChance +0.13`）。
 - **标签与描述**：label 与阶级9/7 统一为「医师」（`#8FE8FF`）；描述为纯道途背景叙事（首句写明 `阶级8`），不带手写属性绿字。
-- **冲突/叠加**：无 `conflictingTraits`，与阶级9/7 暂不互斥、允许叠加（玩家确认），与其他医疗特性亦不互斥（与奇迹医师同持治疗速度 +83%、治疗质量 +56%、手术速度 +25%、手术成功率 +13%）。
-- **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_Path.xml`），英文翻译 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Path.xml`，无 C#、无需重编 DLL。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
+- **道途晋阶**：同样授予 `Miles_PathUpgrade`（右上角 `8→7`）：点击确认后先移除同链全部已持有阶位再授予阶级7，并发出左上角消息与光效/浮动字/音效。
+- **冲突/叠加**：无 `conflictingTraits`（玩家确认保留）；正常晋阶只保留单一新阶，外部工具手动叠加不受 `conflictingTraits` 阻止；与其他医疗特性亦不互斥（与奇迹医师同持治疗速度 +83%、治疗质量 +56%、手术速度 +25%、手术成功率 +13%）。
+- **机制备注**：属性为 XML `statOffsets`（`Miles_TraitDefs_Path.xml` 及同名 EN DefInjected）；晋阶机制与文件同 3.17（`Miles_AbilityDefs_PathUpgrade.xml` + `MilesPathUpgrade.cs` + Keyed 文本）。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
 
 ### 3.23 医师·阶级7（`Miles_Path_Physician7` / physician）
 - **定位**：道途（Path）档「医师道途」系列高阶（当前已实装的最高阶位，登临阶级7）；`commonality=0`（不参与随机抽取，由事件/任务/角色编辑器明确给予）。
 - **效果**：治疗速度 +60%（`MedicalTendSpeed +0.6`）、治疗质量 +30%（`MedicalTendQuality +0.3`）、手术速度 +42%（`MedicalOperationSpeed +0.42`）、手术质量/成功率 +21%（`MedicalSurgerySuccessChance +0.21`）。
 - **标签与描述**：label 与阶级9/8 统一为「医师」（`#8FE8FF`）；描述为纯道途背景叙事（首句写明 `阶级7`），不带手写属性绿字。
-- **冲突/叠加**：无 `conflictingTraits`，与阶级9/8 暂不互斥、允许叠加（玩家确认），与其他医疗特性亦不互斥（与奇迹医师同持治疗速度 +90%、治疗质量 +60%、手术速度 +42%、手术成功率 +21%）。
-- **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_Path.xml`），英文翻译 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Path.xml`，无 C#、无需重编 DLL。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
+- **道途晋阶（当前链顶）**：同样持有 `Miles_PathUpgrade` 按钮但禁用，悬停原因显示「已臻至当前道途巅峰（阶级7）」，悬停提示列出当前阶位属性。
+- **冲突/叠加**：无 `conflictingTraits`（玩家确认保留）；正常晋阶流程只会留下本阶，外部工具手动授予多个阶位仍可并存叠加；与其他医疗特性亦不互斥（与奇迹医师同持治疗速度 +90%、治疗质量 +60%、手术速度 +42%、手术成功率 +21%）。
+- **机制备注**：属性为 XML `statOffsets`（`Miles_TraitDefs_Path.xml` 及同名 EN DefInjected）；晋阶机制与文件同 3.17（`Miles_AbilityDefs_PathUpgrade.xml` + `MilesPathUpgrade.cs` + Keyed 文本）。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
 
 ## 4. 原版特性对照（与本模组直接相关）
 
