@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 	<!-- 道途（Path）档位特性英文翻译 -->
-	<Miles_Path_Physician.degreeDatas.0.description>{PAWN_nameDef} has proper medical training. When tending the wounded, {PAWN_possessive} hands are steady and {PAWN_possessive} eyes are sharp.\n\n&lt;color=#00FF00&gt; - +10% medical tend speed\n - +5% medical tend quality&lt;/color&gt;</Miles_Path_Physician.degreeDatas.0.description>
+	<Miles_Path_Physician.degreeDatas.0.description>{PAWN_nameDef} has proper medical training. When tending the wounded, {PAWN_possessive} hands are steady and {PAWN_possessive} eyes are sharp.\n\n&lt;color=#00FF00&gt; - +25% medical tend speed\n - +8% medical tend quality&lt;/color&gt;</Miles_Path_Physician.degreeDatas.0.description>
 	<Miles_Path_Physician.degreeDatas.0.label>&lt;color=#8FE8FF&gt;physician&lt;/color&gt;</Miles_Path_Physician.degreeDatas.0.label>
 </LanguageData>

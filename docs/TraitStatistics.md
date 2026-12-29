@@ -35,7 +35,7 @@
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +30%；治疗质量 +30%；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
 | 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +25%；精神崩溃阈值 +10%（更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
-| 道途 (Path) | 医师 | `Miles_Path_Physician` / physician | 0 | 治疗速度 +10%；治疗质量 +5%；不参与随机抽取（由事件/任务/角色编辑器给予） | 无 |
+| 道途 (Path) | 医师 | `Miles_Path_Physician` / physician | 0 | 治疗速度 +25%（`MedicalTendSpeed +0.25`）；治疗质量 +8%（`MedicalTendQuality +0.08`）；不参与随机抽取（由事件/任务/角色编辑器给予） | 无（与奇迹医师、无影灯下叠加） |
 | 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0 | 进食速度 -50%（`EatingSpeed -0.50`）；免疫食用尸体/人肉/腐烂尸体与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（XML Patch nullifyingTraits，尸体含人畜）；直接食用尸体（人畜皆可）后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`）；不参与随机抽取 | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
 | 异象 (Anomaly) | 迷雾之主 | `Miles_Anomaly_MistLord` / mist lord | 0 | 移动速度 +0.5（`MoveSpeed 0.5`）；社交影响力 -25%（`SocialImpact 0.75`）；免疫灰帷（`GrayPall`）与死灵尘（`DeadlifeDust`）造成的负面心情（XML Patch nullifyingTraits）；主动技能“唤起迷雾”（`Miles_SummonMist`，冷却 5 天）：自身周围释放半径 5 格死灵尘，可唤醒尸体；不参与随机抽取 | 需异象 DLC（`MayRequire="Ludeon.RimWorld.Anomaly"`，无异象时该特性不出现） |
 
@@ -174,12 +174,12 @@
   - 治疗速度 +50%（`MedicalTendSpeed +0.5`）。
   - 手术速度 +25%（`MedicalOperationSpeed +0.25`；原版手术配方 `<workSpeedStat>MedicalOperationSpeed</workSpeedStat>`，与治疗速度相互独立）。
   - 传奇档专属标签颜色：橙色 `#FFA030`（玩家指定，全档位配色见 `docs/TraitTiers.md` 档位表），写在 `<label>` 的 `<color>` 标签中；描述里的绿/红正负数值色不变。
-- **冲突/叠加**：无 `conflictingTraits`，允许与奇迹医师（+30% 治疗速度）和医师（+10% 治疗速度）叠加（玩家确认）。
+- **冲突/叠加**：无 `conflictingTraits`，允许与奇迹医师（+30% 治疗速度）和医师（+25% 治疗速度）叠加（玩家确认，三者同持治疗速度 offset 合计 +105%）。
 - **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_S.xml`），英文翻译 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_S.xml`，无 C#、无需重编 DLL。标签 `<color>` 上色依赖 1.7 的 `GenText.CapitalizeFirst`（内部 `FirstLetterBetweenTags` 跳过标签）与 `Widgets.Label` 富文本绘制（已核对 IL，无 `StripRichTextTags`）。详见 `docs/S_传奇/TraitDesign_Miles_ShadowlessLamp.md`。
 
 ### 3.17 医师（`Miles_Path_Physician` / physician）
 - **定位**：道途（Path）档治疗向专精特性；`commonality=0`（不参与随机抽取，由事件/任务/角色编辑器明确给予）。
-- **效果**：治疗速度 +10%（`MedicalTendSpeed +0.1`）、治疗质量 +5%（`MedicalTendQuality +0.05`）。
+- **效果**：治疗速度 +25%（`MedicalTendSpeed +0.25`）、治疗质量 +8%（`MedicalTendQuality +0.08`；玩家指定由 +10%/+5% 上调）。
 - **冲突/叠加**：无 `conflictingTraits`，允许与奇迹医师叠加（玩家确认）。
 - **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_Path.xml`），英文翻译 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Path.xml`，无 C#、无需重编 DLL。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
 ### 3.18 烹饪熟手（`Miles_D_SkilledCook` / skilled cook）
