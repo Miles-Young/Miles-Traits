@@ -19,13 +19,13 @@
 | 史诗 | `A` | 0.2 | 紫色 `#B388FF` | 游刃知节 |
 | 传奇 | `S` | 0.05 | 橙色 `#FFA030` | 无影灯下、兰心蕙性 |
 | 超凡 | `EX` | 0.01 | 金色 `#FFD700` | 奇迹医师、编制血肉、死境阻截 |
-| 道途（独立分类） | `Path` | 0（不随机抽取） | `#8FE8FF` | 医师 |
+| 道途（独立分类） | `Path` | 0（不随机抽取） | `#8FE8FF` | 医师（阶级9 / 阶级8 / 阶级7，label 统一为「医师」） |
 | 异象（独立分类） | `Anomaly` | 0（不随机抽取） | 红色 `#FF4D4D` | 厄兆胃口、迷雾之主 |
 
 - 非标准权重按最接近的基准权重归档，原 `commonality` 数值保留。
 - 标签颜色写在各特性 `<label>`（及英文 DefInjected `label`）的 `<color=#RRGGBB>…</color>` 标签中，纯 XML 实现；`label` 内层颜色与描述文本互不影响。
-- 描述写法：S 档 `<description>`（中英统一）采用纯背景文案，不手写 `statOffsets` 对应的属性绿字（由 `statOffsets` 原生生效并在特性提示中自动列出属性修正）；主动技能、特殊效果等非属性说明文案一律保留。其他档位维持各自现有描述不变。
-- `道途 (Path)` 为独立分类，不属于六档序列；用于职业/专精向特性（当前仅「医师」），`commonality=0`，不参与随机特性抽取，由事件/任务或角色编辑器明确给予。
+- 描述写法：S 档与道途（Path）「医师」系列 `<description>`（中英统一）采用纯背景文案，不手写 `statOffsets` 对应的属性绿字（由 `statOffsets` 原生生效并在特性提示中自动列出属性修正）；主动技能、特殊效果等非属性说明文案一律保留。其他档位维持各自现有描述不变。
+- `道途 (Path)` 为独立分类，不属于六档序列；用于职业/专精向特性（当前为「医师」道途系列：阶级9、阶级8、阶级7，阶数数字越小阶位越高），`commonality=0`，不参与随机特性抽取，由事件/任务或角色编辑器明确给予。「医师」三个阶位的 label 统一为「医师」（玩家指定，靠 `defName` 与描述首句阶位区分），彼此暂不互斥（无 `conflictingTraits`），允许叠加。
 - `异象 (Anomaly)` 为独立分类，不属于六档序列；`commonality=0`，不参与随机特性抽取。现有特性可通过怪奇盟友变体/事件授予。「厄兆胃口」无 Anomaly DLC 硬依赖；「迷雾之主」与其能力以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
 - 异象档特性还可通过**怪奇盟友（Creepjoiner）加入事件**出现在加入的小人身上：本模组新增两个形态 ——「异象学者」`Miles_MistTouchedScholar`（携带迷雾之主，约 1/10）与「饥渴的陌生人」`Miles_HarbingTouchedStranger`（携带厄兆胃口，约 1/10），两者互斥不叠加。详见 `docs/Anomaly_异象/TraitDesign_Miles_AnomalyTouched.md`。
 
@@ -50,7 +50,9 @@
 | 死境阻截 | 超凡 (EX) | `Miles_DeathrealmIntercept` | `Miles_EX_DeathrealmIntercept` | 0.01 |
 | 无影灯下 | 传奇 (S) | — | `Miles_S_ShadowlessLamp` | 0.05 |
 | 兰心蕙性 | 传奇 (S) | — | `Miles_S_OrchidHeart` | 0.05 |
-| 医师 | 道途 (Path) | — | `Miles_Path_Physician` | 0 |
+| 医师（阶级9） | 道途 (Path) | — | `Miles_Path_Physician` | 0 |
+| 医师（阶级8，label 同为「医师」） | 道途 (Path) | — | `Miles_Path_Physician8` | 0 |
+| 医师（阶级7，label 同为「医师」） | 道途 (Path) | — | `Miles_Path_Physician7` | 0 |
 | 厄兆胃口 | 异象 (Anomaly) | `Miles_HarbingerAppetite` | `Miles_Anomaly_HarbingerAppetite` | 0 |
 | 迷雾之主 | 异象 (Anomaly) | — | `Miles_Anomaly_MistLord` | 0 |
 
@@ -74,7 +76,7 @@
 | `docs/A_史诗/` | `Miles_TraitDefs_A.xml` | `TraitDesign_Miles_BetweenTheJoints.md`（游刃知节） |
 | `docs/S_传奇/` | `Miles_TraitDefs_S.xml` | `TraitDesign_Miles_ShadowlessLamp.md`（无影灯下）、`TraitDesign_Miles_OrchidHeart.md`（兰心蕙性） |
 | `docs/EX_超凡/` | `Miles_TraitDefs_EX.xml` | `TraitDesign_Miles_MiracleDoctor.md`、`TraitDesign_Miles_WovenFlesh.md`、`TraitDesign_Miles_DeathrealmIntercept.md` |
-| `docs/Path_道途/` | `Miles_TraitDefs_Path.xml` | `TraitDesign_Miles_Physician.md`（医师） |
+| `docs/Path_道途/` | `Miles_TraitDefs_Path.xml` | `TraitDesign_Miles_Physician.md`（医师阶级9/8/7 系列合并文档） |
 | `docs/Anomaly_异象/` | `Miles_TraitDefs_Anomaly.xml` | `TraitDesign_Miles_HarbingerAppetite.md`（厄兆胃口）、`TraitDesign_Miles_MistLord.md`（迷雾之主）、`TraitDesign_Miles_AnomalyTouched.md`（被异象触碰的怪奇盟友） |
 
 ## 5. 兼容性与维护说明

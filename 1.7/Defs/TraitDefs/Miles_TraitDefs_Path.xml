@@ -1,17 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- 道途（Path）档位特性 -->
-	<!-- 医师：治疗向专精特性。commonality 为 0，不参与随机抽取，只由事件/任务/角色编辑器明确给予 -->
+	<!-- 医师道途系列（阶级9 / 阶级8 / 阶级7）：commonality 均为 0，不参与随机抽取，只由事件/任务/角色编辑器明确给予 -->
+	<!-- 玩家指定：三个特性 label 统一为「医师」（道途色 #8FE8FF），靠 defName 区分；不互斥、允许叠加；描述为纯道途背景叙事（写明阶位），不带手写绿字 -->
 	<TraitDef>
 		<defName>Miles_Path_Physician</defName>
 		<commonality>0</commonality>
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#8FE8FF&gt;医师&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}觉醒了医师道途。这是一条以救死扶伤为信念的医道：精研医理，洞悉皮肉筋骨之理，在生死边缘与时间角力。行走此道之人，越是命悬一线，双手越是沉稳精准。\n\n&lt;color=#00FF00&gt; - 治疗速度 +25%\n - 治疗质量 +8%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}觉醒了医师道途，踏上行医之道的阶级9。这是一条以救死扶伤为信念的医道：精研医理，洞悉皮肉筋骨之理，在生死边缘与时间角力。行走此道之人，越是命悬一线，双手越是沉稳精准。</description>
 				<statOffsets>
-					<MedicalTendSpeed>0.25</MedicalTendSpeed>
-					<MedicalTendQuality>0.08</MedicalTendQuality>
+					<MedicalTendSpeed>0.42</MedicalTendSpeed>
+					<MedicalTendQuality>0.21</MedicalTendQuality>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>Miles_Path_Physician8</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>&lt;color=#8FE8FF&gt;医师&lt;/color&gt;</label>
+				<description>{PAWN_nameDef}在医师道途上精进修行，登临阶级8。医者之道于身心间愈发圆融：辨伤识症愈加敏锐，敷药包扎行云流水，执刀行术亦初窥堂奥，能在生死一线间稳稳护住伤者的生机。</description>
+				<statOffsets>
+					<MedicalTendSpeed>0.53</MedicalTendSpeed>
+					<MedicalTendQuality>0.26</MedicalTendQuality>
+					<MedicalOperationSpeed>0.25</MedicalOperationSpeed>
+					<MedicalSurgerySuccessChance>0.13</MedicalSurgerySuccessChance>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>Miles_Path_Physician7</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>&lt;color=#8FE8FF&gt;医师&lt;/color&gt;</label>
+				<description>{PAWN_nameDef}在医师道途上更进一重，登临阶级7。救死扶伤已非技艺而成本能，望闻问切皆随心而动。无论是争分夺秒的急救还是凶险复杂的手术，其双手始终稳如磐石，屡屡将濒死之人从鬼门关前唤回。</description>
+				<statOffsets>
+					<MedicalTendSpeed>0.6</MedicalTendSpeed>
+					<MedicalTendQuality>0.3</MedicalTendQuality>
+					<MedicalOperationSpeed>0.42</MedicalOperationSpeed>
+					<MedicalSurgerySuccessChance>0.21</MedicalSurgerySuccessChance>
 				</statOffsets>
 			</li>
 		</degreeDatas>
