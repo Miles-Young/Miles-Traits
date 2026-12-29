@@ -21,6 +21,14 @@
 
 无负面效果，无主动能力，无 C# 行为。
 
+### 描述文案（道途觉醒式，玩家指定格式）
+
+- 格式：`{PAWN_nameDef}觉醒了医师道途` + 阐释医师道途的内涵（原「受过正规训练……」培训口吻背景句已替换），下接原绿色数值块。
+- 中文完整描述：
+  `{PAWN_nameDef}觉醒了医师道途。这是一条以救死扶伤为信念的医道：精研医理，洞悉皮肉筋骨之理，在生死边缘与时间角力。行走此道之人，越是命悬一线，双手越是沉稳精准。\n\n<color=#00FF00> - 治疗速度 +25%\n - 治疗质量 +8%</color>`
+- 英文完整描述（DefInjected 中 `&lt;`/`&gt;` 转义）：
+  `{PAWN_nameDef} has awakened to the Physician's Path. It is the way of healing and saving lives: mastering medical lore, knowing flesh and bone, and contending with death itself at the very brink. Those who walk this path find their hands steadiest and their touch surest when a life hangs in the balance.\n\n<color=#00FF00> - +25% medical tend speed\n - +8% medical tend quality</color>`
+
 ## 3. 实现方式
 
 **纯 XML**，使用原生 `statOffsets` 字段：

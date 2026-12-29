@@ -8,7 +8,7 @@
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#8FE8FF&gt;医师&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}受过正规训练，处理伤患时手不抖、眼不花。\n\n&lt;color=#00FF00&gt; - 治疗速度 +25%\n - 治疗质量 +8%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}觉醒了医师道途。这是一条以救死扶伤为信念的医道：精研医理，洞悉皮肉筋骨之理，在生死边缘与时间角力。行走此道之人，越是命悬一线，双手越是沉稳精准。\n\n&lt;color=#00FF00&gt; - 治疗速度 +25%\n - 治疗质量 +8%&lt;/color&gt;</description>
 				<statOffsets>
 					<MedicalTendSpeed>0.25</MedicalTendSpeed>
 					<MedicalTendQuality>0.08</MedicalTendQuality>
