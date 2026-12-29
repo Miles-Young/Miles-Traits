@@ -24,6 +24,13 @@
 
 无负面效果，无主动能力，无 C# 行为。
 
+### 描述文案约定
+
+- `<description>`（中）与英文 `description`（英）统一为**纯背景文案**，不写 `statOffsets` 对应的属性绿字数值行（属性加成由 `statOffsets` 原生生效，特性提示中原生属性修正列表照常显示）：
+  - 中文：`{PAWN_nameDef}有兰花般纯洁高雅的心、蕙草般温柔灵秀的品性，待人处事温润得体，做起活来亦是心思灵巧、从容利落。`
+  - 英文：`{PAWN_nameDef} has a heart as pure and noble as an orchid and a gentle, perceptive nature. {PAWN_pronoun} treats others with warmth and grace, and works with quick wit and effortless poise.`
+- 此约定仅限 S 档（玩家确认）；S 档特性若以后新增主动技能或特殊效果，技能/特效描述文案保留不删。
+
 ## 3. 属性口径与联动说明（已核对 1.7 Core StatDef / 原版 TraitDef）
 
 - `CookSpeed`：`statOffsets` 加 `0.68`（与本模组灶台熟手 +0.25、烹饪熟手 +0.25 同一口径；`CookSpeed` 的 `postProcessStatFactors` 包含 `WorkSpeedGlobal`）。

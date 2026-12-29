@@ -23,7 +23,8 @@
 | 异象（独立分类） | `Anomaly` | 0（不随机抽取） | 红色 `#FF4D4D` | 厄兆胃口、迷雾之主 |
 
 - 非标准权重按最接近的基准权重归档，原 `commonality` 数值保留。
-- 标签颜色写在各特性 `<label>`（及英文 DefInjected `label`）的 `<color=#RRGGBB>…</color>` 标签中，纯 XML 实现；`label` 内层颜色与描述里的绿/红数值色互不影响。
+- 标签颜色写在各特性 `<label>`（及英文 DefInjected `label`）的 `<color=#RRGGBB>…</color>` 标签中，纯 XML 实现；`label` 内层颜色与描述文本互不影响。
+- 描述写法：S 档 `<description>`（中英统一）采用纯背景文案，不手写 `statOffsets` 对应的属性绿字（由 `statOffsets` 原生生效并在特性提示中自动列出属性修正）；主动技能、特殊效果等非属性说明文案一律保留。其他档位维持各自现有描述不变。
 - `道途 (Path)` 为独立分类，不属于六档序列；用于职业/专精向特性（当前仅「医师」），`commonality=0`，不参与随机特性抽取，由事件/任务或角色编辑器明确给予。
 - `异象 (Anomaly)` 为独立分类，不属于六档序列；`commonality=0`，不参与随机特性抽取。现有特性可通过怪奇盟友变体/事件授予。「厄兆胃口」无 Anomaly DLC 硬依赖；「迷雾之主」与其能力以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
 - 异象档特性还可通过**怪奇盟友（Creepjoiner）加入事件**出现在加入的小人身上：本模组新增两个形态 ——「异象学者」`Miles_MistTouchedScholar`（携带迷雾之主，约 1/10）与「饥渴的陌生人」`Miles_HarbingTouchedStranger`（携带厄兆胃口，约 1/10），两者互斥不叠加。详见 `docs/Anomaly_异象/TraitDesign_Miles_AnomalyTouched.md`。

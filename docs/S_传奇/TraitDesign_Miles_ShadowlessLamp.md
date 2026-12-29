@@ -37,7 +37,8 @@
   - Anomaly 异象：红色 `#FF4D4D`
 - **实现方式（纯 XML，无 C#）**：
   - 经核对 RimWorld 1.7 `Assembly-CSharp.dll` IL：`TraitDef` 与 `TraitDegreeData` 均**无原生颜色字段**；但标签文本 `GetLabelCapFor` → `GenText.CapitalizeFirst` 内部调用 `GenText.FirstLetterBetweenTags`（专门跳过 `<…>` 标签处理首字母），因此 `label` 中的 `<color=…>` 会被完整保留；人物面板 `CharacterCardUtility.DoLeftSection` 通过 `Widgets.Label(rect, tr.LabelCap)` 绘制（富文本渲染），且全部 `Trait.Label` 调用方均不调用 `StripRichTextTags`。
-  - 因此把各档位对应的 `<color=#RRGGBB>` 直接写进 `<label>`（中）与英文 DefInjected `label`（英）即可让特性名称显示专属色，描述中的绿/红数值颜色保持原惯例。
+  - 因此把各档位对应的 `<color=#RRGGBB>` 直接写进 `<label>`（中）与英文 DefInjected `label`（英）即可让特性名称显示专属色。
+  - **描述文案约定（玩家确认）**：S 档特性的 `<description>`（中）与英文 `description`（英）统一为**纯背景文案**，不手写 `statOffsets` 对应的属性绿字数值行（属性加成仍由 `statOffsets` 正常生效，游戏特性提示会原生列出属性修正）；若特性日后包含主动技能或特殊效果，这类技能/特效说明文案**保留不删**。
 
 ## 4. 实现方式
 
@@ -54,7 +55,7 @@
 
 ## 6. 验证
 
-- [x] XML 语法解析通过；`<label>` 与 `<description>` 颜色标签配对且正确转义。
+- [x] XML 语法解析通过；`<label>` 颜色标签正确转义，`description` 为纯背景文案（中英一致、无手动属性绿字）。
 - [ ] RimWorld 1.7 游戏内验证：
   - 角色编辑器可搜索到「无影灯下」，且标签显示为橙色（`#FFA030`）而非原样显示 `<color=…>` 字符（其他档位同理显示各自配色）；
   - 人物信息页 / 属性面板中治疗速度 +50%、手术速度（medical operation speed）+25% 生效；
