@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 史诗（A）档位特性英文翻译 -->
+	<Miles_A_BetweenTheJoints.degreeDatas.0.description>{PAWN_nameDef} knows every bone and seam of a creature by heart. {PAWN_possessive} blade glides effortlessly between the joints, calm and exact, never wasting a cut.\n\n&lt;color=#00FF00&gt; - +50% butchery speed\n - +15% butchery efficiency&lt;/color&gt;</Miles_A_BetweenTheJoints.degreeDatas.0.description>
+	<Miles_A_BetweenTheJoints.degreeDatas.0.label>&lt;color=#B388FF&gt;between the joints&lt;/color&gt;</Miles_A_BetweenTheJoints.degreeDatas.0.label>
+</LanguageData>

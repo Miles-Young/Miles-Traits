@@ -6,7 +6,7 @@
 
 ## 1. 统计口径与说明
 
-- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 12 个）。
+- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 19 个）。
 - **档位命名**：TraitDef `defName` 已按 `Miles_<档位代码>_<特性名>` 分类（D/C/B/A/S/EX/Path/Anomaly），规则与对照见 `docs/TraitTiers.md`；关联的 Thought/Hediff/Ability Def 与 Keyed 键名不变。
 - **原版特性（C 方案）**：
   - 提供“与本模组直接相关的原版特性”准确对照（含本模组设计文档中已参照 1.7.5041 的信息）。
@@ -23,10 +23,13 @@
 | 普通 (D) | 耐寒体质 | `Miles_D_ColdTolerant` / cold tolerant | 2.0 | 最低舒适温度 -10°C（`ComfyTemperatureMin -10`） | 无 |
 | 普通 (D) | 耐热体质 | `Miles_D_HeatTolerant` / heat tolerant | 2.0 | 最高舒适温度 +10°C（`ComfyTemperatureMax +10`） | 无 |
 | 普通 (D) | 播种熟手 | `Miles_D_SkilledSower` / skilled sower | 2.0 | 种植工作速度 +25%（`PlantWorkSpeed +0.25`） | 无 |
-| 普通 (D) | 灶台熟手 | `Miles_D_StoveHand` / stove hand | 2.0 | 烹饪速度 +25%（`CookSpeed +0.25`）；屠宰速度 +5%（`ButcheryFleshSpeed +0.05`） | 无 |
+| 普通 (D) | 灶台熟手 | `Miles_D_StoveHand` / stove hand | 2.0 | 烹饪速度 +25%（`CookSpeed +0.25`）；屠宰速度 +5%（`ButcheryFleshSpeed +0.05`） | 无（与烹饪熟手/屠宰熟手/游刃知节并存可叠加） |
+| 普通 (D) | 烹饪熟手 | `Miles_D_SkilledCook` / skilled cook | 2.0 | 烹饪速度 +25%（`CookSpeed +0.25`） | 无（与灶台熟手叠加） |
+| 普通 (D) | 屠宰熟手 | `Miles_D_SkilledButcher` / skilled butcher | 2.0 | 屠宰速度 +25%（`ButcheryFleshSpeed +0.25`，仅生物屠宰） | 无（与灶台熟手、游刃知节叠加） |
 | 优良 (C) | 早起鸟 | `Miles_C_EarlyBird` / early bird | 1.3 | 白天（11h-18h）清醒心情 +12；夜间（23h-6h）清醒心情 -8；复用原版 NightOwl 时间窗判定 | 与原版 `NightOwl` 互斥（对位） |
 | 卓越 (B) | 裹身主义 | `Miles_B_CoveringDoctrine` / covering doctrine | 0.7 | 穿戴遮蔽衣物时心情 +5；裸露时额外心情 -8（与原版裸露心情叠加） | 与原版 `Nudist` 互斥（对位） |
 | 卓越 (B) | 领袖气质 | `Miles_B_NaturalLeader` / natural leader | 0.4 | 社交效果 +10%；谈判能力 +10%；精神崩溃阈值 -10%（更不易精神崩溃）；同地图其他殖民者心情 +6；同地图其他殖民者对其好感 +25；领袖死亡后同地图其他殖民者心情 -12（6天）；倒地/精神崩溃时光环失效；多名领袖不叠加 | 无（实现含 Thought/Harmony） |
+| 史诗 (A) | 游刃知节 | `Miles_A_BetweenTheJoints` / between the joints | 0.2 | 屠宰速度 +50%（`ButcheryFleshSpeed +0.5`）；屠宰效率 +15%（`ButcheryFleshEfficiency +0.15`，仅生物屠宰）；史诗档紫色标签 `#B388FF` | 无（与屠宰熟手、灶台熟手叠加） |
 | 传奇 (S) | 无影灯下 | `Miles_S_ShadowlessLamp` / under the shadowless lamp | 0.05 | 治疗速度 +50%（`MedicalTendSpeed +0.5`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；传奇档橙色标签 `#FFA030` | 无（允许与奇迹医师、医师叠加） |
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +30%；治疗质量 +30%；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
@@ -178,6 +181,29 @@
 - **效果**：治疗速度 +10%（`MedicalTendSpeed +0.1`）、治疗质量 +5%（`MedicalTendQuality +0.05`）。
 - **冲突/叠加**：无 `conflictingTraits`，允许与奇迹医师叠加（玩家确认）。
 - **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_Path.xml`），英文翻译 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Path.xml`，无 C#、无需重编 DLL。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
+### 3.18 烹饪熟手（`Miles_D_SkilledCook` / skilled cook）
+- **定位**：D 档「熟手」系列的烹饪向正面特性；`commonality=2.0`，标签不设颜色（默认色）。
+- **效果**：烹饪速度 +25%（`CookSpeed` `statOffsets` +0.25）。
+- **范围**：只加烹饪速度，不含制药速度（`DrugCookingSpeed`）、屠宰速度或屠宰效率。
+- **冲突/叠加**：无 `conflictingTraits`，与灶台熟手并存可叠加（两者同持时 `CookSpeed` offset 合计 +0.50），与屠宰熟手、游刃知节互不干扰（玩家确认灶台熟手保留不动、并存可叠加）。
+- **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_D.xml`），英文翻译在同名 EN DefInjected 文件，无 C#。详见 `docs/D_普通/TraitDesign_Miles_SkilledCook.md`。
+
+### 3.19 屠宰熟手（`Miles_D_SkilledButcher` / skilled butcher）
+- **定位**：D 档「熟手」系列的屠宰向正面特性；`commonality=2.0`，标签不设颜色（默认色）。
+- **效果**：屠宰速度 +25%（`ButcheryFleshSpeed` `statOffsets` +0.25）。
+- **范围**：只作用于生物屠宰（`Recipes_Butchery.xml` 的 `<workSpeedStat>ButcheryFleshSpeed</workSpeedStat>`），不含机械族拆解速度（`ButcheryMechanoidSpeed`），也不含屠宰效率（玩家确认只含生物屠宰）。
+- **冲突/叠加**：无 `conflictingTraits`，与灶台熟手（屠宰 +5%）和游刃知节（屠宰 +50%）均可叠加（玩家确认）。
+- **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_D.xml`），无 C#。详见 `docs/D_普通/TraitDesign_Miles_SkilledButcher.md`。
+
+### 3.20 游刃知节（`Miles_A_BetweenTheJoints` / between the joints）
+- **定位**：史诗（A）档屠宰专精特性，本模组首个 A 档特性（意象：刀刃游走于间隙、熟知每一处骨节、下刀从容）；`commonality=0.2`（A 档基准权重，可随机抽取）。
+- **效果**：
+  - 屠宰速度 +50%（`ButcheryFleshSpeed` `statOffsets` +0.5）。
+  - 屠宰效率 +15%（`ButcheryFleshEfficiency` `statOffsets` +0.15）。
+  - 史诗档专属标签颜色：紫色 `#B388FF`（玩家指定），写在 `<label>` 与英文 `label` 的 `<color>` 标签中。
+- **范围与上限**：只作用于生物屠宰（不含机械族拆解速度/效率 `ButcheryMechanoidSpeed`/`ButcheryMechanoidEfficiency`，玩家确认）。`ButcheryFleshEfficiency` 原版基础值 1.0，受烹饪技能系数 `0.75 + 0.025/级` 影响，并有原版硬上限 `<maxValue>1.5</maxValue>`（150%），超出部分被截断。
+- **冲突/叠加**：无 `conflictingTraits`，与屠宰熟手、灶台熟手均允许叠加（玩家确认并存可叠加）。
+- **机制备注**：纯 XML（新建 `1.7/Defs/TraitDefs/Miles_TraitDefs_A.xml`，英文 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_A.xml`），无 C#、无需重编 DLL。详见 `docs/A_史诗/TraitDesign_Miles_BetweenTheJoints.md`。
 ## 4. 原版特性对照（与本模组直接相关）
 
 > 本节用于解释本模组的对位/冲突关系。数值以 RimWorld 1.7 Core Defs 为最终准；其中“早起鸟”相关的 NightOwl 时间窗/原版效果曾在本模组设计文档中按本机 1.7.5041 参照核对。
@@ -243,4 +269,4 @@
 
 - 新增/修改本模组特性后，应同步更新第 2、3 节（以 Def 为准）。
 - 若要将第 5 节升级为“1.7 已核对”，需读取 RimWorld 1.7 Core `TraitDef`/相关 ThoughtDef 并逐条核对后再更新状态。  
-- 本文档不替代各档位目录（`docs/D_普通/`、`docs/C_优良/`、`docs/B_卓越/`、`docs/S_传奇/`、`docs/EX_超凡/`、`docs/Path_道途/`、`docs/Anomaly_异象/`）下的 `TraitDesign_*.md` 设计文档（索引见 `docs/TraitTiers.md` 第 4 节）；设计细节与实现取舍以对应设计文档与实际 Def/代码为准。
+- 本文档不替代各档位目录（`docs/D_普通/`、`docs/C_优良/`、`docs/B_卓越/`、`docs/A_史诗/`、`docs/S_传奇/`、`docs/EX_超凡/`、`docs/Path_道途/`、`docs/Anomaly_异象/`）下的 `TraitDesign_*.md` 设计文档（索引见 `docs/TraitTiers.md` 第 4 节）；设计细节与实现取舍以对应设计文档与实际 Def/代码为准。

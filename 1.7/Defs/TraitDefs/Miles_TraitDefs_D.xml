@@ -92,4 +92,34 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
+
+	<!-- 烹饪熟手：提升烹饪速度（普通档不设标签颜色） -->
+	<TraitDef>
+		<defName>Miles_D_SkilledCook</defName>
+		<commonality>2.0</commonality>
+		<degreeDatas>
+			<li>
+				<label>烹饪熟手</label>
+				<description>{PAWN_nameDef}切配翻炒都极顺手，锅铲起落之间饭菜便已出锅。\n\n&lt;color=#00FF00&gt; - 烹饪速度 +25%&lt;/color&gt;</description>
+				<statOffsets>
+					<CookSpeed>0.25</CookSpeed>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<!-- 屠宰熟手：提升生物屠宰速度（普通档不设标签颜色） -->
+	<TraitDef>
+		<defName>Miles_D_SkilledButcher</defName>
+		<commonality>2.0</commonality>
+		<degreeDatas>
+			<li>
+				<label>屠宰熟手</label>
+				<description>{PAWN_nameDef}处理牲畜与猎物干净利落，放血分割毫不拖泥带水。\n\n&lt;color=#00FF00&gt; - 屠宰速度 +25%&lt;/color&gt;</description>
+				<statOffsets>
+					<ButcheryFleshSpeed>0.25</ButcheryFleshSpeed>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
 </Defs>

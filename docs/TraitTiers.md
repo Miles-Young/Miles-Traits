@@ -13,10 +13,10 @@
 
 | 档位 | 代码 | 基准权重 commonality | 标签颜色（玩家指定） | 当前特性 |
 |---|---|---:|---|---|
-| 普通 | `D` | 2 | 不设颜色（默认） | 包扎熟手、速建者、耐寒体质、耐热体质、播种熟手、灶台熟手 |
+| 普通 | `D` | 2 | 不设颜色（默认） | 包扎熟手、速建者、耐寒体质、耐热体质、播种熟手、灶台熟手、烹饪熟手、屠宰熟手 |
 | 优良 | `C` | 1 | 绿色 `#6BCB77` | 早起鸟（1.3） |
 | 卓越 | `B` | 0.5 | 蓝色 `#4D96FF` | 裹身主义（0.7）、领袖气质（0.4） |
-| 史诗 | `A` | 0.2 | 紫色 `#B388FF` | —（预留） |
+| 史诗 | `A` | 0.2 | 紫色 `#B388FF` | 游刃知节 |
 | 传奇 | `S` | 0.05 | 橙色 `#FFA030` | 无影灯下 |
 | 超凡 | `EX` | 0.01 | 金色 `#FFD700` | 奇迹医师、编制血肉、死境阻截 |
 | 道途（独立分类） | `Path` | 0（不随机抽取） | `#8FE8FF` | 医师 |
@@ -24,7 +24,6 @@
 
 - 非标准权重按最接近的基准权重归档，原 `commonality` 数值保留。
 - 标签颜色写在各特性 `<label>`（及英文 DefInjected `label`）的 `<color=#RRGGBB>…</color>` 标签中，纯 XML 实现；`label` 内层颜色与描述里的绿/红数值色互不影响。
-- `史诗 (A)` 目前无特性，留待后续新增；新增 A 档特性时标签使用紫色 `#B388FF`。
 - `道途 (Path)` 为独立分类，不属于六档序列；用于职业/专精向特性（当前仅「医师」），`commonality=0`，不参与随机特性抽取，由事件/任务或角色编辑器明确给予。
 - `异象 (Anomaly)` 为独立分类，不属于六档序列；`commonality=0`，不参与随机特性抽取。现有特性可通过怪奇盟友变体/事件授予。「厄兆胃口」无 Anomaly DLC 硬依赖；「迷雾之主」与其能力以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
 - 异象档特性还可通过**怪奇盟友（Creepjoiner）加入事件**出现在加入的小人身上：本模组新增两个形态 ——「异象学者」`Miles_MistTouchedScholar`（携带迷雾之主，约 1/10）与「饥渴的陌生人」`Miles_HarbingTouchedStranger`（携带厄兆胃口，约 1/10），两者互斥不叠加。详见 `docs/Anomaly_异象/TraitDesign_Miles_AnomalyTouched.md`。
@@ -39,9 +38,12 @@
 | 耐热体质 | 普通 (D) | `Miles_HeatTolerant` | `Miles_D_HeatTolerant` | 2.0 |
 | 播种熟手 | 普通 (D) | `Miles_SkilledSower` | `Miles_D_SkilledSower` | 2.0 |
 | 灶台熟手 | 普通 (D) | `Miles_StoveHand` | `Miles_D_StoveHand` | 2.0 |
+| 烹饪熟手 | 普通 (D) | — | `Miles_D_SkilledCook` | 2.0 |
+| 屠宰熟手 | 普通 (D) | — | `Miles_D_SkilledButcher` | 2.0 |
 | 早起鸟 | 优良 (C) | `Miles_EarlyBird` | `Miles_C_EarlyBird` | 1.3 |
 | 裹身主义 | 卓越 (B) | `Miles_CoveringDoctrine` | `Miles_B_CoveringDoctrine` | 0.7 |
 | 领袖气质 | 卓越 (B) | `Miles_NaturalLeader` | `Miles_B_NaturalLeader` | 0.4 |
+| 游刃知节 | 史诗 (A) | — | `Miles_A_BetweenTheJoints` | 0.2 |
 | 奇迹医师 | 超凡 (EX) | `Miles_MiracleDoctor` | `Miles_EX_MiracleDoctor` | 0.01 |
 | 编制血肉 | 超凡 (EX) | `Miles_WovenFlesh` | `Miles_EX_WovenFlesh` | 0.01 |
 | 死境阻截 | 超凡 (EX) | `Miles_DeathrealmIntercept` | `Miles_EX_DeathrealmIntercept` | 0.01 |
@@ -54,20 +56,20 @@
 
 ### 4.1 Def 与翻译 XML
 
-- `1.7/Defs/TraitDefs/`：按档位合并为 `Miles_TraitDefs_D.xml`、`Miles_TraitDefs_C.xml`、`Miles_TraitDefs_B.xml`、`Miles_TraitDefs_S.xml`、`Miles_TraitDefs_EX.xml`、`Miles_TraitDefs_Path.xml`、`Miles_TraitDefs_Anomaly.xml`；每个文件一个 `<Defs>` 根，内含该档位全部 `<TraitDef>`。
-- `Languages/English/DefInjected/TraitDefs/`：同名按档位合并为 7 个文件，键名不变；其他语言目录如有对应文件可按同样方式扩充。
-- 史诗 (A) 暂无特性，不创建占位 XML 文件。
+- `1.7/Defs/TraitDefs/`：按档位合并为 `Miles_TraitDefs_D.xml`、`Miles_TraitDefs_C.xml`、`Miles_TraitDefs_B.xml`、`Miles_TraitDefs_A.xml`、`Miles_TraitDefs_S.xml`、`Miles_TraitDefs_EX.xml`、`Miles_TraitDefs_Path.xml`、`Miles_TraitDefs_Anomaly.xml`；每个文件一个 `<Defs>` 根，内含该档位全部 `<TraitDef>`。
+- `Languages/English/DefInjected/TraitDefs/`：同名按档位合并为 8 个文件，键名不变；其他语言目录如有对应文件可按同样方式扩充。
 
 ### 4.2 设计文档目录
 
 - `docs/` 根目录保留总索引类文档：`TraitStatistics.md`（特性统计总表）、`TraitTiers.md`（本文档）。
-- 各特性的设计文档 `TraitDesign_*.md` 按档位放入子目录（文件名保留原命名，正文中的 `defName` 与 XML 文件路径已同步为当前值）；史诗 (A) 暂无特性，不建空目录。
+- 各特性的设计文档 `TraitDesign_*.md` 按档位放入子目录（文件名保留原命名，正文中的 `defName` 与 XML 文件路径已同步为当前值）。
 
 | 档位目录 | 对应档位合并 XML | 包含的设计文档 |
 |---|---|---|
-| `docs/D_普通/` | `Miles_TraitDefs_D.xml` | `TraitDesign_Miles_TemperatureConstitution.md`（耐寒/耐热）、`TraitDesign_Miles_QuickBuilder.md`、`TraitDesign_Miles_SkilledBandager.md`、`TraitDesign_Miles_SkilledSower.md`、`TraitDesign_Miles_StoveHand.md` |
+| `docs/D_普通/` | `Miles_TraitDefs_D.xml` | `TraitDesign_Miles_TemperatureConstitution.md`（耐寒/耐热）、`TraitDesign_Miles_QuickBuilder.md`、`TraitDesign_Miles_SkilledBandager.md`、`TraitDesign_Miles_SkilledSower.md`、`TraitDesign_Miles_StoveHand.md`、`TraitDesign_Miles_SkilledCook.md`（烹饪熟手）、`TraitDesign_Miles_SkilledButcher.md`（屠宰熟手） |
 | `docs/C_优良/` | `Miles_TraitDefs_C.xml` | `TraitDesign_Miles_EarlyBird.md` |
 | `docs/B_卓越/` | `Miles_TraitDefs_B.xml` | `TraitDesign_Miles_CoveringDoctrine.md`、`TraitDesign_Miles_NaturalLeader.md` |
+| `docs/A_史诗/` | `Miles_TraitDefs_A.xml` | `TraitDesign_Miles_BetweenTheJoints.md`（游刃知节） |
 | `docs/S_传奇/` | `Miles_TraitDefs_S.xml` | `TraitDesign_Miles_ShadowlessLamp.md`（无影灯下） |
 | `docs/EX_超凡/` | `Miles_TraitDefs_EX.xml` | `TraitDesign_Miles_MiracleDoctor.md`、`TraitDesign_Miles_WovenFlesh.md`、`TraitDesign_Miles_DeathrealmIntercept.md` |
 | `docs/Path_道途/` | `Miles_TraitDefs_Path.xml` | `TraitDesign_Miles_Physician.md`（医师） |
