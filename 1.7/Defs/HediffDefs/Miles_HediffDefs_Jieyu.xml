@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 解语：兰心蕙性被动效果，闲聊/深谈完成后有概率使对方获得，持续 1 天（重复触发刷新回满 1 天） -->
+	<HediffDef>
+		<defName>Miles_Jieyu</defName>
+		<label>解语</label>
+		<description>贴心的言语说到心坎里，让人倍感理解与舒心：心情 +10、精神崩溃阈值 -5%，持续 1 天。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>1</maxSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<priceImpact>false</priceImpact>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<statOffsets>
+					<MentalBreakThreshold>-0.05</MentalBreakThreshold>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

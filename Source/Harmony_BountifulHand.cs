@@ -1,0 +1,93 @@
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+
+namespace MilesTraits
+{
+	// Data-driven config for Bountiful Hand's passive "Bounty" effect, declared on Miles_S_BountifulHand.modExtensions.
+	public class BountifulHandExtension : DefModExtension
+	{
+		public float chance = 0.13f;
+		public int extraCount = 1;
+	}
+
+	// Resolve Def references lazily, only after Def loading has completed.
+	internal static class MilesBountifulHandDefs
+	{
+		private const string TraitName = "Miles_S_BountifulHand";
+
+		private static TraitDef trait;
+		private static bool traitResolved;
+
+		internal static TraitDef Trait
+		{
+			get
+			{
+				if (!traitResolved)
+				{
+					trait = DefDatabase<TraitDef>.GetNamedSilentFail(TraitName);
+					traitResolved = true;
+				}
+				return trait;
+			}
+		}
+	}
+
+	// RimWorld 1.7: QuestManager.Notify_PlantHarvested(Pawn, Thing) has a single call site in plant work completion,
+	// reached only when harvestedThingDef != null, the harvest did not fail, and the vanilla stack count is > 0.
+	// Postfix leaves vanilla flow untouched and spawns the bonus stack separately (just like ThingComp.GetAdditionalHarvestYield),
+	// so quest progress (QuestPart_PlantsHarvested) and PlantsHarvested records are never double-counted and this patch cannot recurse.
+	[HarmonyPatch(typeof(QuestManager), nameof(QuestManager.Notify_PlantHarvested))]
+	internal static class Patch_BountifulHand
+	{
+		private static readonly Color MoteColor = new Color(1f, 0.84f, 0f);
+
+		// Positional binding (__0 = pawn, __1 = harvested thing) avoids coupling to parameter names.
+		private static void Postfix(Pawn __0, Thing __1)
+		{
+			Pawn pawn = __0;
+			Thing harvestThing = __1;
+			if (pawn == null || harvestThing == null || pawn.Dead || pawn.story == null || pawn.story.traits == null)
+				return;
+
+			// Only Harvest / HarvestDesignated jobs; CutPlant (wood cutting / grass cutting) never triggers.
+			Job job = pawn.CurJob;
+			if (job == null || (job.def != JobDefOf.Harvest && job.def != JobDefOf.HarvestDesignated))
+				return;
+
+			TraitDef traitDef = MilesBountifulHandDefs.Trait;
+			// TraitSet.HasTrait in RimWorld 1.7 already returns false for suppressed traits.
+			if (traitDef == null || !pawn.story.traits.HasTrait(traitDef))
+				return;
+
+			BountifulHandExtension ext = traitDef.GetModExtension<BountifulHandExtension>();
+			if (ext == null || ext.chance <= 0f || ext.extraCount <= 0)
+				return;
+
+			Map map = pawn.Map;
+			if (map == null)
+				return;
+
+			if (!Rand.Chance(ext.chance))
+				return;
+
+			ThingDef harvestedDef = harvestThing.def;
+			if (harvestedDef == null)
+				return;
+
+			Thing extra = ThingMaker.MakeThing(harvestedDef, null);
+			extra.stackCount = ext.extraCount;
+
+			// Match vanilla harvest item placement rules (same placement mode defaults as vanilla).
+			if (pawn.Faction != Faction.OfPlayer)
+				ForbidUtility.SetForbidden(extra, true, true);
+
+			GenPlace.TryPlaceThing(extra, pawn.Position, map, ThingPlaceMode.Near);
+
+			string text = "Miles_BountifulHand_ExtraYield".Translate(ext.extraCount).Resolve();
+			MoteMaker.ThrowText(pawn.DrawPos, map, text, MoteColor, 3.65f);
+		}
+	}
+}

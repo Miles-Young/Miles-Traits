@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 血战被动「浴血」：向 Core 近战伤害系数（MeleeDamageFactor）追加 StatPart；对不持有血战特性的小人不产生任何效果 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/StatDef[defName="MeleeDamageFactor"]/parts</xpath>
+		<value>
+			<li Class="MilesTraits.StatPart_BathInBlood">
+				<factorPerInjury>0.05</factorPerInjury>
+			</li>
+		</value>
+	</Operation>
+</Patch>

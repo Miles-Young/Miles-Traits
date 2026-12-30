@@ -25,14 +25,21 @@
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#FFA030&gt;兰心蕙性&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}有兰花般纯洁高雅的心、蕙草般温柔灵秀的品性，待人处事温润得体，做起活来亦是心思灵巧、从容利落。</description>
+				<description>{PAWN_nameDef}有兰花般纯洁高雅的心、蕙草般温柔灵秀的品性，待人处事温润得体，做起活来亦是心思灵巧、从容利落。\n\n&lt;color=#FFD700&gt;【解语】\n每次完成闲聊或深谈，有 13% 概率使对方获得「解语」（持续 1 天）：心情 +10、精神崩溃阈值 -5%&lt;/color&gt;</description>
 				<statOffsets>
 					<CookSpeed>0.68</CookSpeed>
-					<WorkSpeedGlobal>0.35</WorkSpeedGlobal>
-					<SocialImpact>0.35</SocialImpact>
+					<WorkSpeedGlobal>0.13</WorkSpeedGlobal>
+					<SocialImpact>0.26</SocialImpact>
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="MilesTraits.OrchidHeartJieyuExtension">
+				<hediff>Miles_Jieyu</hediff>
+				<chance>0.13</chance>
+				<durationTicks>60000</durationTicks>
+			</li>
+		</modExtensions>
 	</TraitDef>
 
 	<!-- 英雄气概：意识 +30%（由隐藏被动 Hediff 提供）、疼痛休克阈值 +15%、崩溃临界值 -15% -->
@@ -52,6 +59,48 @@
 		<modExtensions>
 			<li Class="MilesTraits.PassiveTraitHediffExtension">
 				<hediff>Miles_HeroicMettleConsciousness</hediff>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
+	<!-- 血战：近战伤害 +71%、近战命中率曲线前 +30 评级点、疼痛休克阈值 +27%（受原生 99% 上限约束），代价为近战闪避曲线前 -25 评级点、移动速度 -0.25 -->
+	<TraitDef>
+		<defName>Miles_S_BloodFight</defName>
+		<commonality>0.05</commonality>
+		<degreeDatas>
+			<li>
+				<label>&lt;color=#FFA030&gt;血战&lt;/color&gt;</label>
+				<description>{PAWN_nameDef}骨子里嗜血好战，一旦踏入近身搏杀的泥潭便再无半分退缩之意。刀光血影越浓，攻势便越发凶狠凌厉，宁可硬扛伤痛也要将对手置于死地；只是这般以命搏命的打法全然不顾章法与身法，步伐愈发沉重，周身破绽也随之大开。\n\n&lt;color=#FFD700&gt;【浴血】\n每有一处未愈合的外伤（含包扎中的伤口，不含永久伤疤），近战伤害系数 +5%&lt;/color&gt;</description>
+				<statOffsets>
+					<MeleeDamageFactor>0.71</MeleeDamageFactor>
+					<MeleeHitChance>30</MeleeHitChance>
+					<PainShockThreshold>0.27</PainShockThreshold>
+					<MeleeDodgeChance>-25</MeleeDodgeChance>
+					<MoveSpeed>-0.25</MoveSpeed>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<!-- 丰饶之手：植物收获效率 +35%（原生 DrugHarvestYield 与木材产量亦原生乘算此属性，150% 封顶）、种植速度 +27%（原生乘算全局工作速度，亦加速收获/砍伐工时）、全局工作速度 +10%；被动「丰饶」仅收获工作成功产出时 13% 概率额外掉 1 个同款物品 -->
+	<TraitDef>
+		<defName>Miles_S_BountifulHand</defName>
+		<commonality>0.05</commonality>
+		<degreeDatas>
+			<li>
+				<label>&lt;color=#FFA030&gt;丰饶之手&lt;/color&gt;</label>
+				<description>{PAWN_nameDef}的双手仿佛蒙受大地的赐福，指尖拂过之处禾苗茁壮，做起农活来干净利落、事半功倍。田垄之间总是硕果累累，收获时节更是常常能捧出意想不到的额外惊喜。\n\n&lt;color=#FFD700&gt;【丰饶】\n每次收获作物成功产出时，有 13% 概率额外产出 1 份同款作物。&lt;/color&gt;</description>
+				<statOffsets>
+					<PlantHarvestYield>0.35</PlantHarvestYield>
+					<PlantWorkSpeed>0.27</PlantWorkSpeed>
+					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="MilesTraits.BountifulHandExtension">
+				<chance>0.13</chance>
+				<extraCount>1</extraCount>
 			</li>
 		</modExtensions>
 	</TraitDef>

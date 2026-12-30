@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 解语带来的舒心与满足感（与 Miles_Jieyu Hediff 绑定，Hediff 消失后心情自动消失） -->
+	<ThoughtDef>
+		<defName>Miles_JieyuMood</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>Miles_Jieyu</hediff>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<label>解语</label>
+				<description>那场贴心的交谈说到了心坎里，积压的烦闷也随之散去。</description>
+				<baseMoodEffect>10</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>
