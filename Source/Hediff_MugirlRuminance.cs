@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -57,10 +58,22 @@ namespace MilesTraits
 			if (colonists == null)
 				return 0;
 
-			int count = 0;
-			for (int i = 0; i < colonists.Count; i++)
+			// FreeColonists is a shared cached list that gets refilled on every access, so work on a
+			// snapshot instead of the live list.
+			List<Pawn> snapshot;
+			try
 			{
-				Pawn other = colonists[i];
+				snapshot = new List<Pawn>(colonists);
+			}
+			catch (Exception)
+			{
+				return 0;
+			}
+
+			int count = 0;
+			for (int i = 0; i < snapshot.Count; i++)
+			{
+				Pawn other = snapshot[i];
 				if (other == null || other == pawn || other.Dead)
 					continue;
 				if (!HasTrait(other))
@@ -130,9 +143,17 @@ namespace MilesTraits
 			if (pawn == null)
 				return;
 
-			float target = MilesMugirlRuminanceUtility.CountCompanions(pawn);
-			if (!Mathf.Approximately(parent.Severity, target))
-				severityAdjustment += target - parent.Severity;
+			// RimWorld removes a hediff whose tick throws, which would silently kill the passive.
+			// A failed count just means "no change this tick".
+			try
+			{
+				float target = MilesMugirlRuminanceUtility.CountCompanions(pawn);
+				if (!Mathf.Approximately(parent.Severity, target))
+					severityAdjustment += target - parent.Severity;
+			}
+			catch (Exception)
+			{
+			}
 		}
 
 		public override string CompTipStringExtra
