@@ -3,5 +3,6 @@
 	<v1.7>
 		<li>/</li>
 		<li>1.7</li>
+		<li IfModActive="HAR.MugirlRace">1.7/Mugirl</li>
 	</v1.7>
 </loadFolders>

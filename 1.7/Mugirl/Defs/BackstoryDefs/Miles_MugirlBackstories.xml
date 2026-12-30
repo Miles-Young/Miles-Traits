@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 雪牛娘联动：成年背景「雪牛娘营养师」。本文件位于 IfModActive="HAR.MugirlRace" 条件目录下，雪牛娘未启用时不加载 -->
+	<AlienRace.AlienBackstoryDef>
+		<defName>Miles_MugirlNutritionist</defName>
+		<slot>Adulthood</slot>
+		<title>雪牛娘营养师</title>
+		<titleShort>营养师</titleShort>
+		<description>[PAWN_nameDef]曾长期负责调配雪牛娘族群的饲料与营养配餐，既懂得作物的种植与收获，也擅长处理食材和照料伤病。为了让同胞们都能健壮成长，[PAWN_pronoun]还学会了用温和的话术安抚挑食的食客。</description>
+		<skillGains>
+			<Cooking>9</Cooking>
+			<Plants>4</Plants>
+			<Crafting>4</Crafting>
+			<Medicine>8</Medicine>
+			<Social>8</Social>
+		</skillGains>
+		<spawnCategories>
+			<li>Mugirl_Colony</li>
+		</spawnCategories>
+		<bodyTypeFemale>Female</bodyTypeFemale>
+		<bodyTypeMale>Female</bodyTypeMale>
+		<maleCommonality>0</maleCommonality>
+		<femaleCommonality>100</femaleCommonality>
+	</AlienRace.AlienBackstoryDef>
+</Defs>

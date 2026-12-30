@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- Mugirl Race (HAR.MugirlRace) integration backstory; loaded only when 1.7/Mugirl is active via LoadFolders.xml -->
+	<Miles_MugirlNutritionist.title>Mugirl Nutritionist</Miles_MugirlNutritionist.title>
+	<Miles_MugirlNutritionist.titleShort>Nutritionist</Miles_MugirlNutritionist.titleShort>
+	<Miles_MugirlNutritionist.description>[PAWN_nameDef] spent years planning feed rations and balanced meals for Mugirl herds. Skilled at growing crops, preparing food, and treating injuries, [PAWN_pronoun] also learned how to talk even the pickiest eaters into finishing their portions.</Miles_MugirlNutritionist.description>
+</LanguageData>
