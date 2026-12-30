@@ -80,6 +80,11 @@
     - `CompAbility_MilesPathUpgrade : AbilityComp`（override `GizmoDisabled(out string reason)`）
     - `Command_MilesPathUpgrade : Command_Ability`（`ctor(Ability, Pawn)`；override `Label` / `TopRightLabel` / `Tooltip` / `DisabledCheck()` / `ProcessInput(Event)`，`ProcessInput` 不调用 `base`）
   - 逻辑辅助类 `MilesPathUpgradeLogic`（`internal static`）：链状态查找、`CanUpgrade` 判定、tooltip/确认文本构建、`ExecuteUpgrade`（重校验 → 移除全部已持有链特性 → 授予下一阶 → `GainAbility` 兜底 → 消息/光效/浮动字/音效）。
+  - **UI 缓存（2026-12-30 性能优化）**：`GizmoDisabled` / `TopRightLabel` / `Tooltip` 都会被 UI **逐帧**读取，而重建它们意味着每次都遍历特性列表并格式化多个字符串（`Translate` + `string.Format` + `StringBuilder`）。因此这三者改为走**按小人缓存**（`ConditionalWeakTable<Pawn, UiCache>`，小人死亡后自动回收）：
+    - 缓存内容：链状态（`currentIndex` + 已持有链特性列表）、`CanUpgrade` 与原因、右上角标签、tooltip 文本；
+    - 刷新节奏：**最多每 60 tick（1 秒）**一次，或游戏 tick 未推进时复用旧值；
+    - `OpenConfirmDialog` 与 `ExecuteUpgrade` 会**强制刷新**（`forceRefresh`），所以"确认期间特性被改动"仍然会被重新校验，不会连跳两阶；
+    - 效果：稳态下这三个入口从"每帧重建字符串"降为"每秒一次"，UI 帧开销显著下降，玩家可见行为不变（最多 1 秒的状态延迟）。
   - 未新增 Harmony Patch：能力授予/撤销沿用原版 `TraitSet.GainTrait` / `TraitSet.RemoveTrait` 与已有的 `Harmony_TraitAbilities.cs`（该文件的 Postfix 仅做幂等 `GrantAbilitiesForAllTraits` 和编辑器同步，先移除后授予的顺序下完全安全）。
 - **文本与本地化**：
   - 中文：`Miles_AbilityDefs_PathUpgrade.xml` 原生 `<label>`/`<description>`；`Languages/ChineseSimplified/Keyed/Miles_PathUpgrade.xml`（16 个键）。

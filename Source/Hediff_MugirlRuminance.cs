@@ -54,33 +54,31 @@ namespace MilesTraits
 			if (map == null || map.mapPawns == null)
 				return 0;
 
-			List<Pawn> colonists = map.mapPawns.FreeColonists;
-			if (colonists == null)
-				return 0;
-
-			// FreeColonists is a shared cached list that gets refilled on every access, so work on a
-			// snapshot instead of the live list.
-			List<Pawn> snapshot;
+			// FreeColonists is a shared cached list that is refilled on every access, so the count
+			// is done defensively: a failure only means "no change this tick".
 			try
 			{
-				snapshot = new List<Pawn>(colonists);
+				List<Pawn> colonists = map.mapPawns.FreeColonists;
+				if (colonists == null)
+					return 0;
+
+				int count = 0;
+				int last = colonists.Count - 1;
+				for (int i = 0; i <= last; i++)
+				{
+					Pawn other = colonists[i];
+					if (other == null || other == pawn || other.Dead)
+						continue;
+					if (!HasTrait(other))
+						continue;
+					count++;
+				}
+				return count;
 			}
 			catch (Exception)
 			{
 				return 0;
 			}
-
-			int count = 0;
-			for (int i = 0; i < snapshot.Count; i++)
-			{
-				Pawn other = snapshot[i];
-				if (other == null || other == pawn || other.Dead)
-					continue;
-				if (!HasTrait(other))
-					continue;
-				count++;
-			}
-			return count;
 		}
 	}
 
@@ -164,7 +162,9 @@ namespace MilesTraits
 				if (pawn == null)
 					return null;
 
-				return "Miles_CattleThought_Companions".Translate(MilesMugirlRuminanceUtility.CountCompanions(pawn));
+				// The severity already is the companion count, so the tooltip does not have to
+				// count again (the tooltip is rebuilt every frame while it is shown).
+				return "Miles_CattleThought_Companions".Translate(Mathf.RoundToInt(parent.Severity));
 			}
 		}
 	}

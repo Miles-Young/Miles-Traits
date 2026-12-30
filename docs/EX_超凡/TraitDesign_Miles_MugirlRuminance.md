@@ -126,7 +126,10 @@
 - **模组依赖**：硬依赖为零 —— `HAR.MugirlRace` 未安装时相关文件不加载；`Royalty`/`Biotech` 缺失时特性不加载。`About.xml` 无需新增 `modDependencies`。
 - **存档兼容**：纯新增 Def（`commonality=0`，不会出现在随机池），旧存档不受影响；被动 Hediff 的 severity 每次由 comp 重算，读档后不会残留旧数值；特性被移除时该 Hediff 会被同步器清除。
 - **叠加**：`PsychicSensitivity` / `MeditationFocusGain` 的加算与其他来源（服装、基因、种族）线性叠加，`PsychicSensitivity` 无上限；`MeditationFocusGain` 无上限（`minValue=0`）。
-- **性能**：只有持有本特性的少数小人才有该 Hediff；comp 每 30 tick 重算一次同伴数，遍历同图自由殖民者列表（通常个位数到十几人）。
+- **性能（2026-12-30 优化）**：
+  - 同伴计数不再为每次同步**复制一份 `FreeColonists` 列表**（该列表是 `MapPawns` 的共享缓存，每次访问都会清空重填）；改为按索引遍历并整体 try/catch 包裹，失败时按"本 tick 无变化"处理（不分配、不抛错）。
+  - Hediff 悬停提示（`CompTipStringExtra`）不再重新计数 —— **severity 本身就是同伴数**，直接取用（悬停提示是逐帧重建的）。
+  - 每 30 tick 才重算一次，且只有持有者才付这个成本；`HasTrait` 是 O(该小人特性数) 的轻量检查。
 - **压制**：特性被压制（`Trait.Suppressed`）时 `TraitSet.HasTrait` 返回 false，被动即时失效（同步器同时摘除该 Hediff）。
 - **文件保护**：未触碰既有 `Miles_TraitDefs_EX.xml`、`LoadFolders.xml` 既有条目、雪牛娘模组本身任何文件；雪牛娘模组的 Def 一律只读参考，不做修改。
 

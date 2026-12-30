@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 using RimWorld;
 using UnityEngine;
@@ -111,6 +112,90 @@ public class Command_MilesPathUpgrade : Command_Ability
 
 internal static class MilesPathUpgradeLogic
 {
+	// The gizmo's disabled state, its top-right label and its tooltip are all queried while the UI
+	// draws them, i.e. once per frame. Rebuilding them means walking the pawn's traits and
+	// formatting several strings every frame, so the result is cached per pawn and refreshed at
+	// most once per second. The action path (ExecuteUpgrade) forces a refresh, so a stale cache
+	// can never let a player jump two ranks at once.
+	private const int UiCacheDurationTicks = 60;
+
+	private class UiCache
+	{
+		public int stampTick = int.MinValue;
+		public int currentIndex = -1;
+		public readonly List<Trait> heldTraits = new List<Trait>();
+		public bool chainValid;
+		public bool canUpgrade;
+		public string upgradeReason;
+		public string topRightLabel;
+		public string tooltip;
+	}
+
+	// ConditionalWeakTable so dead pawns are not kept alive by the cache.
+	private static readonly ConditionalWeakTable<Pawn, UiCache> uiCaches = new ConditionalWeakTable<Pawn, UiCache>();
+
+	private static UiCache CreateUiCache(Pawn pawn)
+	{
+		return new UiCache();
+	}
+
+	private static UiCache GetUiCache(Pawn pawn, CompProperties_MilesPathUpgrade props, bool forceRefresh)
+	{
+		if (pawn == null)
+			return null;
+
+		UiCache cache = uiCaches.GetValue(pawn, CreateUiCache);
+
+		int tick = Find.TickManager != null ? Find.TickManager.TicksGame : int.MinValue;
+		if (!forceRefresh)
+		{
+			if (cache.stampTick == tick)
+				return cache;
+			if (tick != int.MinValue && cache.stampTick != int.MinValue && tick - cache.stampTick < UiCacheDurationTicks)
+				return cache;
+		}
+
+		cache.stampTick = tick;
+		Refresh(pawn, props, cache);
+		return cache;
+	}
+
+	private static void Refresh(Pawn pawn, CompProperties_MilesPathUpgrade props, UiCache cache)
+	{
+		cache.currentIndex = -1;
+		cache.heldTraits.Clear();
+		cache.chainValid = TryGetChainState(pawn, props, out cache.currentIndex, cache.heldTraits);
+
+		cache.canUpgrade = false;
+		cache.upgradeReason = null;
+
+		if (props == null || props.chain == null || props.chain.Count == 0)
+		{
+			cache.upgradeReason = "Miles_PathUpgrade_InvalidChain".Translate().ToString();
+		}
+		else if (!cache.chainValid)
+		{
+			cache.upgradeReason = "Miles_PathUpgrade_NoChainTrait".Translate().ToString();
+		}
+		else if (cache.currentIndex >= props.chain.Count - 1)
+		{
+			MilesPathUpgradeStage currentStage = props.chain[cache.currentIndex];
+			int peakRank = currentStage != null ? currentStage.rank : 0;
+			cache.upgradeReason = string.Format("Miles_PathUpgrade_MaxRank".Translate().ToString(), FormatRank(peakRank));
+		}
+		else
+		{
+			MilesPathUpgradeStage nextStage = props.chain[cache.currentIndex + 1];
+			if (nextStage == null || nextStage.trait == null)
+				cache.upgradeReason = "Miles_PathUpgrade_InvalidChain".Translate().ToString();
+			else
+				cache.canUpgrade = true;
+		}
+
+		cache.topRightLabel = BuildTopRightLabel(props, cache);
+		cache.tooltip = BuildTooltip(props, cache);
+	}
+
 	internal static CompProperties_MilesPathUpgrade GetProps(AbilityDef abilityDef)
 	{
 		if (abilityDef == null || abilityDef.comps == null)
@@ -138,10 +223,11 @@ internal static class MilesPathUpgradeLogic
 
 	// Returns true when at least one trait from the chain is currently held.
 	// currentIndex is the furthest advanced stage held (chain is ordered start -> peak).
-	internal static bool TryGetChainState(Pawn pawn, CompProperties_MilesPathUpgrade props, out int currentIndex, out List<Trait> heldTraits)
+	// Fills the caller supplied list so the cached list can be reused without allocating.
+	private static bool TryGetChainState(Pawn pawn, CompProperties_MilesPathUpgrade props, out int currentIndex, List<Trait> heldTraits)
 	{
 		currentIndex = -1;
-		heldTraits = new List<Trait>();
+		heldTraits.Clear();
 
 		if (pawn == null || pawn.story == null || pawn.story.traits == null || props == null || props.chain == null)
 			return false;
@@ -187,62 +273,42 @@ internal static class MilesPathUpgradeLogic
 	{
 		reason = null;
 
-		if (props == null || props.chain == null || props.chain.Count == 0)
-		{
-			reason = "Miles_PathUpgrade_InvalidChain".Translate().ToString();
+		UiCache cache = GetUiCache(pawn, props, false);
+		if (cache == null)
 			return false;
-		}
 
-		int currentIndex;
-		List<Trait> held;
-		if (!TryGetChainState(pawn, props, out currentIndex, out held))
-		{
-			reason = "Miles_PathUpgrade_NoChainTrait".Translate().ToString();
-			return false;
-		}
-
-		MilesPathUpgradeStage currentStage = props.chain[currentIndex];
-		if (currentIndex >= props.chain.Count - 1)
-		{
-			int peakRank = currentStage != null ? currentStage.rank : 0;
-			reason = string.Format("Miles_PathUpgrade_MaxRank".Translate().ToString(), FormatRank(peakRank));
-			return false;
-		}
-
-		MilesPathUpgradeStage nextStage = props.chain[currentIndex + 1];
-		if (nextStage == null || nextStage.trait == null)
-		{
-			reason = "Miles_PathUpgrade_InvalidChain".Translate().ToString();
-			return false;
-		}
-
-		return true;
+		reason = cache.upgradeReason;
+		return cache.canUpgrade;
 	}
 
 	internal static string GetTopRightLabel(Pawn pawn, CompProperties_MilesPathUpgrade props)
 	{
-		int currentIndex;
-		List<Trait> held;
-		if (!TryGetChainState(pawn, props, out currentIndex, out held))
-			return null;
-		if (currentIndex < 0 || currentIndex >= props.chain.Count - 1)
+		UiCache cache = GetUiCache(pawn, props, false);
+		return cache != null ? cache.topRightLabel : null;
+	}
+
+	internal static string GetTooltip(Pawn pawn, CompProperties_MilesPathUpgrade props)
+	{
+		UiCache cache = GetUiCache(pawn, props, false);
+		return cache != null ? cache.tooltip : null;
+	}
+
+	private static string BuildTopRightLabel(CompProperties_MilesPathUpgrade props, UiCache cache)
+	{
+		if (props == null || props.chain == null || cache.currentIndex < 0 || cache.currentIndex >= props.chain.Count - 1)
 			return null;
 
-		MilesPathUpgradeStage cur = props.chain[currentIndex];
-		MilesPathUpgradeStage next = props.chain[currentIndex + 1];
+		MilesPathUpgradeStage cur = props.chain[cache.currentIndex];
+		MilesPathUpgradeStage next = props.chain[cache.currentIndex + 1];
 		if (cur == null || next == null)
 			return null;
 
 		return string.Format("Miles_PathUpgrade_TopRightFormat".Translate().ToString(), cur.rank, next.rank);
 	}
 
-	internal static string GetTooltip(Pawn pawn, CompProperties_MilesPathUpgrade props)
+	private static string BuildTooltip(CompProperties_MilesPathUpgrade props, UiCache cache)
 	{
 		StringBuilder sb = new StringBuilder();
-
-		int currentIndex;
-		List<Trait> held;
-		bool hasChain = TryGetChainState(pawn, props, out currentIndex, out held);
 
 		if (props == null || props.chain == null || props.chain.Count == 0)
 		{
@@ -250,13 +316,13 @@ internal static class MilesPathUpgradeLogic
 			return sb.ToString().TrimEnd();
 		}
 
-		if (!hasChain)
+		if (!cache.chainValid)
 		{
 			sb.AppendLine("Miles_PathUpgrade_NoChainTrait".Translate().ToString());
 			return sb.ToString().TrimEnd();
 		}
 
-		MilesPathUpgradeStage cur = currentIndex >= 0 && currentIndex < props.chain.Count ? props.chain[currentIndex] : null;
+		MilesPathUpgradeStage cur = cache.currentIndex >= 0 && cache.currentIndex < props.chain.Count ? props.chain[cache.currentIndex] : null;
 		if (cur == null)
 		{
 			sb.AppendLine("Miles_PathUpgrade_InvalidChain".Translate().ToString());
@@ -265,7 +331,7 @@ internal static class MilesPathUpgradeLogic
 
 		sb.AppendLine(string.Format("Miles_PathUpgrade_TooltipCurrent".Translate().ToString(), FormatRank(cur.rank)));
 
-		if (currentIndex >= props.chain.Count - 1)
+		if (cache.currentIndex >= props.chain.Count - 1)
 		{
 			sb.AppendLine(string.Format("Miles_PathUpgrade_MaxRank".Translate().ToString(), FormatRank(cur.rank)));
 			sb.AppendLine();
@@ -274,7 +340,7 @@ internal static class MilesPathUpgradeLogic
 			return sb.ToString().TrimEnd();
 		}
 
-		MilesPathUpgradeStage next = props.chain[currentIndex + 1];
+		MilesPathUpgradeStage next = props.chain[cache.currentIndex + 1];
 		if (next == null || next.trait == null)
 		{
 			sb.AppendLine("Miles_PathUpgrade_InvalidChain".Translate().ToString());
@@ -283,17 +349,14 @@ internal static class MilesPathUpgradeLogic
 
 		sb.AppendLine(string.Format("Miles_PathUpgrade_TooltipNext".Translate().ToString(), FormatRank(next.rank)));
 		sb.AppendLine();
-
 		sb.AppendLine("Miles_PathUpgrade_CurrentStatsHeader".Translate().ToString());
 		sb.Append(BuildStatBlock(cur.trait, cur.degree));
 		sb.AppendLine();
 		sb.AppendLine();
-
 		sb.AppendLine("Miles_PathUpgrade_NextStatsHeader".Translate().ToString());
 		sb.Append(BuildStatBlock(next.trait, next.degree));
 		sb.AppendLine();
 		sb.AppendLine();
-
 		sb.Append("Miles_PathUpgrade_ReplaceNote".Translate().ToString());
 		return sb.ToString();
 	}
@@ -342,15 +405,13 @@ internal static class MilesPathUpgradeLogic
 		if (pawn == null || props == null || props.chain == null)
 			return;
 
-		int currentIndex;
-		List<Trait> held;
-		if (!TryGetChainState(pawn, props, out currentIndex, out held))
-			return;
-		if (currentIndex < 0 || currentIndex >= props.chain.Count - 1)
+		// Force a fresh read of the chain state: the dialog is not modal over the game.
+		UiCache cache = GetUiCache(pawn, props, true);
+		if (cache == null || cache.currentIndex < 0 || cache.currentIndex >= props.chain.Count - 1)
 			return;
 
-		MilesPathUpgradeStage cur = props.chain[currentIndex];
-		MilesPathUpgradeStage next = props.chain[currentIndex + 1];
+		MilesPathUpgradeStage cur = props.chain[cache.currentIndex];
+		MilesPathUpgradeStage next = props.chain[cache.currentIndex + 1];
 		if (cur == null || next == null || next.trait == null)
 			return;
 
@@ -361,10 +422,10 @@ internal static class MilesPathUpgradeLogic
 		body.AppendLine(string.Format("Miles_PathUpgrade_TooltipNext".Translate().ToString(), FormatRank(next.rank)));
 		body.AppendLine();
 		body.AppendLine("Miles_PathUpgrade_CurrentStatsHeader".Translate().ToString());
-		body.AppendLine(BuildStatBlock(cur.trait, cur.degree));
+		body.Append(BuildStatBlock(cur.trait, cur.degree));
 		body.AppendLine();
 		body.AppendLine("Miles_PathUpgrade_NextStatsHeader".Translate().ToString());
-		body.AppendLine(BuildStatBlock(next.trait, next.degree));
+		body.Append(BuildStatBlock(next.trait, next.degree));
 		body.AppendLine();
 		body.Append("Miles_PathUpgrade_ReplaceNote".Translate().ToString());
 
@@ -385,17 +446,20 @@ internal static class MilesPathUpgradeLogic
 
 	internal static void ExecuteUpgrade(Pawn pawn, AbilityDef abilityDef, CompProperties_MilesPathUpgrade props)
 	{
-		string reason;
-		if (!CanUpgrade(pawn, props, out reason))
+		// Force a refresh here as well: the dialog may have been open for a while.
+		UiCache cache = GetUiCache(pawn, props, true);
+		if (cache == null)
+			return;
+
+		if (!cache.canUpgrade)
 		{
-			if (!string.IsNullOrEmpty(reason))
-				Messages.Message(reason, MessageTypeDefOf.RejectInput, false);
+			if (!string.IsNullOrEmpty(cache.upgradeReason))
+				Messages.Message(cache.upgradeReason, MessageTypeDefOf.RejectInput, false);
 			return;
 		}
 
-		int currentIndex;
-		List<Trait> held;
-		if (!TryGetChainState(pawn, props, out currentIndex, out held) || currentIndex < 0 || currentIndex >= props.chain.Count - 1)
+		int currentIndex = cache.currentIndex;
+		if (currentIndex < 0 || currentIndex >= props.chain.Count - 1)
 			return;
 
 		MilesPathUpgradeStage prevStage = props.chain[currentIndex];
@@ -407,7 +471,7 @@ internal static class MilesPathUpgradeLogic
 		// Remove every chain trait currently held first. Vanilla RemoveTrait also strips the
 		// removed degree's abilities (including this upgrade ability), so granting the next
 		// rank afterwards cleanly re-establishes it without stale duplicate entries.
-		List<Trait> toRemove = new List<Trait>(held);
+		List<Trait> toRemove = new List<Trait>(cache.heldTraits);
 		for (int i = 0; i < toRemove.Count; i++)
 		{
 			Trait t = toRemove[i];

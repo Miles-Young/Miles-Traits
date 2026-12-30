@@ -48,12 +48,19 @@ namespace MilesTraits
 		// opinion worker once per pawn pair, so the answer is cached per map, faction and tick.
 		// The cache matters because MapPawns.FreeColonists rebuilds its list on every access,
 		// which makes an uncached lookup cost O(pawns on the map) per caller.
+		// One cache slot per (map, faction) pair, so alternating queries on different maps do not
+		// throw the cached list away on every call.
 		// The returned list is shared and must not be modified by callers.
-		private static readonly List<Pawn> leaderCache = new List<Pawn>();
+		private struct LeaderCacheEntry
+		{
+			public int tick;
+			public List<Pawn> leaders;
+		}
+
+		private static readonly Dictionary<(Map map, Faction faction), LeaderCacheEntry> leaderCaches
+			= new Dictionary<(Map map, Faction faction), LeaderCacheEntry>();
+
 		private static readonly List<Pawn> emptyLeaders = new List<Pawn>(0);
-		private static Map cachedMap;
-		private static Faction cachedFaction;
-		private static int cachedTick = -1;
 
 		// All pawns on the map that currently qualify as a leader for the given faction.
 		internal static List<Pawn> ActiveLeadersOnMap(Map map, TraitDef leaderTrait, Faction faction)
@@ -66,29 +73,29 @@ namespace MilesTraits
 				return FindLeaders(map, leaderTrait, faction);
 
 			int tick = tickManager.TicksGame;
-			if (cachedMap == map && cachedFaction == faction && cachedTick == tick)
-				return leaderCache;
+			(Map map, Faction faction) key = (map, faction);
+			if (leaderCaches.TryGetValue(key, out LeaderCacheEntry entry) && entry.tick == tick)
+				return entry.leaders;
 
-			cachedMap = map;
-			cachedFaction = faction;
-			cachedTick = tick;
+			// Keep the cache from growing without bound on maps that are gone.
+			if (leaderCaches.Count > 16)
+				leaderCaches.Clear();
 
-			leaderCache.Clear();
-			List<Pawn> colonists = map.mapPawns.FreeColonists;
-			for (int i = 0; i < colonists.Count; i++)
-			{
-				Pawn candidate = colonists[i];
-				if (candidate == null)
-					continue;
-				if (IsActiveLeader(candidate, leaderTrait, faction))
-					leaderCache.Add(candidate);
-			}
-			return leaderCache;
+			List<Pawn> leaders = new List<Pawn>();
+			CollectLeaders(map, leaderTrait, faction, leaders);
+			leaderCaches[key] = new LeaderCacheEntry { tick = tick, leaders = leaders };
+			return leaders;
 		}
 
 		private static List<Pawn> FindLeaders(Map map, TraitDef leaderTrait, Faction faction)
 		{
 			List<Pawn> result = new List<Pawn>();
+			CollectLeaders(map, leaderTrait, faction, result);
+			return result;
+		}
+
+		private static void CollectLeaders(Map map, TraitDef leaderTrait, Faction faction, List<Pawn> result)
+		{
 			List<Pawn> colonists = map.mapPawns.FreeColonists;
 			for (int i = 0; i < colonists.Count; i++)
 			{
@@ -98,7 +105,6 @@ namespace MilesTraits
 				if (IsActiveLeader(candidate, leaderTrait, faction))
 					result.Add(candidate);
 			}
-			return result;
 		}
 
 		internal static bool IsActiveLeader(Pawn pawn, TraitDef leaderTrait, Faction faction)
