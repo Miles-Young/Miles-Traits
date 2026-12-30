@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Miles_EX_MugirlRuminance.degreeDatas.0.label>&lt;color=#FFD700&gt;mugirl ruminance&lt;/color&gt;</Miles_EX_MugirlRuminance.degreeDatas.0.label>
+	<Miles_EX_MugirlRuminance.degreeDatas.0.description>{PAWN_nameDef} has a mind that readily turns to musing: when kindred spirits nearby ponder in their own way, {PAWN_possessive} thoughts resonate with theirs. The more of them share the map, the deeper that strange clarity settles in.\n\n&lt;color=#FFD700&gt;Mugirl ruminance:\nFor each colonist on the same map who also carries "mugirl ruminance" (not counting {PAWN_pronoun}), psychic sensitivity +100% and meditation psyfocus gain +50%.&lt;/color&gt;</Miles_EX_MugirlRuminance.degreeDatas.0.description>
+</LanguageData>

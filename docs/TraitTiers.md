@@ -18,7 +18,7 @@
 | 卓越 | `B` | 0.5 | 蓝色 `#4D96FF` | 裹身主义（0.7）、领袖气质（0.4） |
 | 史诗 | `A` | 0.2 | 紫色 `#B388FF` | 游刃知节 |
 | 传奇 | `S` | 0.05 | 橙色 `#FFA030` | 无影灯下、兰心蕙性、英雄气概、血战、丰饶之手 |
-| 超凡 | `EX` | 0.01 | 金色 `#FFD700` | 奇迹医师、编制血肉、死境阻截 |
+| 超凡 | `EX` | 0.01 | 金色 `#FFD700` | 奇迹医师、编制血肉、死境阻截、牛寻思之力（雪牛娘联动，commonality 0） |
 | 道途（独立分类） | `Path` | 0（不随机抽取） | `#8FE8FF` | 医师（阶级9 / 阶级8 / 阶级7，label 统一为「医师」） |
 | 异象（独立分类） | `Anomaly` | 0（不随机抽取） | 红色 `#FF4D4D` | 厄兆胃口、迷雾之主 |
 
@@ -28,6 +28,7 @@
 - `道途 (Path)` 为独立分类，不属于六档序列；用于职业/专精向特性（当前为「医师」道途系列：阶级9、阶级8、阶级7，阶数数字越小阶位越高），`commonality=0`，不参与随机特性抽取，由事件/任务或角色编辑器明确给予。「医师」三个阶位的 label 统一为「医师」（玩家指定，靠 `defName` 与描述首句阶位区分）；三者仍不写 `conflictingTraits`（玩家确认），并各自通过 `<abilities>` 授予「道途晋阶」能力（`Miles_PathUpgrade`）：点击确认后从 9 → 8 → 7 逐阶晋阶，自动移除同链已持有的其他阶位，仅保留新阶位；链顶（当前为阶级7）按钮保留但禁用并提示已臻至当前道途巅峰。外部工具若手动同时授予多个阶位仍可并存叠加，点一次晋阶按钮即可按规则收束（详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`）。
 - `异象 (Anomaly)` 为独立分类，不属于六档序列；`commonality=0`，不参与随机特性抽取。现有特性可通过怪奇盟友变体/事件授予。「厄兆胃口」无 Anomaly DLC 硬依赖；「迷雾之主」与其能力以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
 - 异象档特性还可通过**怪奇盟友（Creepjoiner）加入事件**出现在加入的小人身上：本模组新增两个形态 ——「异象学者」`Miles_MistTouchedScholar`（携带迷雾之主，约 1/10）与「饥渴的陌生人」`Miles_HarbingTouchedStranger`（携带厄兆胃口，约 1/10），两者互斥不叠加。详见 `docs/Anomaly_异象/TraitDesign_Miles_AnomalyTouched.md`。
+- **雪牛娘（Mugirl）联动**：EX 档新增「牛寻思之力」`Miles_EX_MugirlRuminance`（金色 `#FFD700`），`commonality=0`（不参与随机抽取，只能手动/事件给予）。该特性的 Def、补丁与英文翻译都放在**条件加载目录 `1.7/Mugirl/`**（`LoadFolders.xml` 中 `<li IfModActive="HAR.MugirlRace">1.7/Mugirl</li>`）：雪牛娘模组未启用时这些文件根本不加载，不会留下任何报错或残留效果。特性另受 `MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech"` 限制（冥想效力 `MeditationFocusGain` StatDef 依赖）。详见 `docs/EX_超凡/TraitDesign_Miles_MugirlRuminance.md`。
 
 ## 3. defName 对照（旧 → 新）
 
@@ -48,6 +49,7 @@
 | 奇迹医师 | 超凡 (EX) | `Miles_MiracleDoctor` | `Miles_EX_MiracleDoctor` | 0.01 |
 | 编制血肉 | 超凡 (EX) | `Miles_WovenFlesh` | `Miles_EX_WovenFlesh` | 0.01 |
 | 死境阻截 | 超凡 (EX) | `Miles_DeathrealmIntercept` | `Miles_EX_DeathrealmIntercept` | 0.01 |
+| 牛寻思之力 | 超凡 (EX) | — | `Miles_EX_MugirlRuminance` | 0（雪牛娘联动，仅手动给予） |
 | 无影灯下 | 传奇 (S) | — | `Miles_S_ShadowlessLamp` | 0.05 |
 | 兰心蕙性 | 传奇 (S) | — | `Miles_S_OrchidHeart` | 0.05 |
 | 英雄气概 | 传奇 (S) | — | `Miles_S_HeroicMettle` | 0.05 |
@@ -64,6 +66,7 @@
 ### 4.1 Def 与翻译 XML
 
 - `1.7/Defs/TraitDefs/`：按档位合并为 `Miles_TraitDefs_D.xml`、`Miles_TraitDefs_C.xml`、`Miles_TraitDefs_B.xml`、`Miles_TraitDefs_A.xml`、`Miles_TraitDefs_S.xml`、`Miles_TraitDefs_EX.xml`、`Miles_TraitDefs_Path.xml`、`Miles_TraitDefs_Anomaly.xml`；每个文件一个 `<Defs>` 根，内含该档位全部 `<TraitDef>`。
+- `1.7/Mugirl/`：**雪牛娘模组（`HAR.MugirlRace`）专属的条件加载目录**（`LoadFolders.xml` → `IfModActive`），内含 `Defs/TraitDefs/Miles_TraitDefs_Mugirl.xml`（牛寻思之力）、`Patches/Miles_MugirlRuminance.xml`（追加 `StatPart`）、`Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Mugirl.xml`；该目录下的文件仅在雪牛娘模组启用时加载。
 - `Languages/English/DefInjected/TraitDefs/`：同名按档位合并为 8 个文件，键名不变；其他语言目录如有对应文件可按同样方式扩充。
 
 ### 4.2 设计文档目录
@@ -78,7 +81,7 @@
 | `docs/B_卓越/` | `Miles_TraitDefs_B.xml` | `TraitDesign_Miles_CoveringDoctrine.md`、`TraitDesign_Miles_NaturalLeader.md` |
 | `docs/A_史诗/` | `Miles_TraitDefs_A.xml` | `TraitDesign_Miles_BetweenTheJoints.md`（游刃知节） |
 | `docs/S_传奇/` | `Miles_TraitDefs_S.xml` | `TraitDesign_Miles_ShadowlessLamp.md`（无影灯下）、`TraitDesign_Miles_OrchidHeart.md`（兰心蕙性）、`TraitDesign_Miles_HeroicMettle.md`（英雄气概）、`TraitDesign_Miles_BloodFight.md`（血战）、`TraitDesign_Miles_BountifulHand.md`（丰饶之手） |
-| `docs/EX_超凡/` | `Miles_TraitDefs_EX.xml` | `TraitDesign_Miles_MiracleDoctor.md`、`TraitDesign_Miles_WovenFlesh.md`、`TraitDesign_Miles_DeathrealmIntercept.md` |
+| `docs/EX_超凡/` | `Miles_TraitDefs_EX.xml`（牛寻思之力的 Def 位于条件目录 `1.7/Mugirl/Defs/TraitDefs/Miles_TraitDefs_Mugirl.xml`） | `TraitDesign_Miles_MiracleDoctor.md`、`TraitDesign_Miles_WovenFlesh.md`、`TraitDesign_Miles_DeathrealmIntercept.md`、`TraitDesign_Miles_MugirlRuminance.md`（牛寻思之力） |
 | `docs/Path_道途/` | `Miles_TraitDefs_Path.xml` | `TraitDesign_Miles_Physician.md`（医师阶级9/8/7 系列合并文档） |
 | `docs/Anomaly_异象/` | `Miles_TraitDefs_Anomaly.xml` | `TraitDesign_Miles_HarbingerAppetite.md`（厄兆胃口）、`TraitDesign_Miles_MistLord.md`（迷雾之主）、`TraitDesign_Miles_AnomalyTouched.md`（被异象触碰的怪奇盟友） |
 

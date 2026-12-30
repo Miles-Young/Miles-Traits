@@ -2,11 +2,11 @@
 
 > 目标版本：**RimWorld 1.7**（本模组 `About.xml` 当前仅声明 `1.7`）  
 > 文档用途：特性查阅/对照统计（非玩法设计变更）  
-> 最后整理：2026-12-30（基于当前仓库内容；S 档新增「英雄气概」「血战」「丰饶之手」，医师道途含「道途晋阶」机制，档位 defName 分类见 `docs/TraitTiers.md`）
+> 最后整理：2026-12-30（基于当前仓库内容；S 档新增「英雄气概」「血战」「丰饶之手」，EX 档新增雪牛娘联动「牛寻思之力」，医师道途含「道途晋阶」机制，档位 defName 分类见 `docs/TraitTiers.md`）
 
 ## 1. 统计口径与说明
 
-- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 25 个）。
+- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 26 个）。
 - **档位命名**：TraitDef `defName` 已按 `Miles_<档位代码>_<特性名>` 分类（D/C/B/A/S/EX/Path/Anomaly），规则与对照见 `docs/TraitTiers.md`；关联的 Thought/Hediff/Ability Def 与 Keyed 键名不变。
 - **原版特性（C 方案）**：
   - 提供“与本模组直接相关的原版特性”准确对照（含本模组设计文档中已参照 1.7.5041 的信息）。
@@ -38,6 +38,7 @@
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +72%（`MedicalTendSpeed +0.72`）；治疗质量 +16%（`MedicalTendQuality +0.16`）；手术成功率 +13%（`MedicalSurgerySuccessChance +0.13`）；社交效果 +21%（`SocialImpact +0.21`）；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
 | 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +25%；精神崩溃阈值 +10%（更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
+| 超凡 (EX) | 牛寻思之力 | `Miles_EX_MugirlRuminance` / mugirl ruminance | 0 | 被动「牛寻思」：同一张地图上每有 1 名同样拥有本特性的殖民者（不含自身），心灵敏感度 +100%（`PsychicSensitivity +1.0`/同伴）、冥想效力 +50%（`MeditationFocusGain +0.5`/同伴），由 `StatPart` 实时结算（同伴增减即时生效）；不参与随机抽取；仅在雪牛娘模组（`HAR.MugirlRace`）启用时存在 | 无 `conflictingTraits`；需 Royalty/Biotech（`MeditationFocusGain` StatDef 依赖，缺少则特性不加载）；雪牛娘专属，手动/事件给予 |
 | 道途 (Path) | 医师（阶级9，label 为「医师」） | `Miles_Path_Physician` / physician | 0 | 治疗速度 +42%（`MedicalTendSpeed +0.42`）；治疗质量 +21%（`MedicalTendQuality +0.21`）；授予「道途晋阶」按钮（`Miles_PathUpgrade`，无消耗/冷却，确认后晋阶至 8）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与奇迹医师、无影灯下叠加） |
 | 道途 (Path) | 医师（阶级8，label 为「医师」） | `Miles_Path_Physician8` / physician | 0 | 治疗速度 +53%（`MedicalTendSpeed +0.53`）；治疗质量 +26%（`MedicalTendQuality +0.26`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；手术质量/成功率 +13%（`MedicalSurgerySuccessChance +0.13`）；授予「道途晋阶」按钮（确认后晋阶至 7）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与其他医疗特性叠加） |
 | 道途 (Path) | 医师（阶级7，label 为「医师」） | `Miles_Path_Physician7` / physician | 0 | 治疗速度 +60%（`MedicalTendSpeed +0.6`）；治疗质量 +30%（`MedicalTendQuality +0.3`）；手术速度 +42%（`MedicalOperationSpeed +0.42`）；手术质量/成功率 +21%（`MedicalSurgerySuccessChance +0.21`）；授予「道途晋阶」按钮（链顶禁用并提示已臻至巅峰）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与其他医疗特性叠加） |
@@ -285,6 +286,20 @@
 - **标签与描述**：S 档惯例纯背景叙事 + 金色「【丰饶】」被动说明块（中英一致）；不手写 3 项 `statOffsets` 绿字（由原生特性提示自动列出）。
 - **冲突/叠加**：无 `conflictingTraits`（玩家确认不设互斥），可与播种熟手（`PlantWorkSpeed`/`PlantHarvestYield`）、兰心蕙性（`WorkSpeedGlobal`）等任意叠加。
 - **机制备注**：3 项常驻为 XML `statOffsets`（`1.7/Defs/TraitDefs/Miles_TraitDefs_S.xml` 及英文 DefInjected）；被动「丰饶」由 `TraitDef.modExtensions` 的 `BountifulHandExtension`（`chance=0.13`、`extraCount=1`）配置参数，配合 `Source/Harmony_BountifulHand.cs` 的 `QuestManager.Notify_PlantHarvested` Postfix 实现，飘字走 `Languages/*/Keyed/Miles_BountifulHand.xml`；**已重编 `1.7/Assemblies/MilesTraits.dll`**（仅离线验证，未同步游戏目录、未游戏内实测）。详见 `docs/S_传奇/TraitDesign_Miles_BountifulHand.md`。
+
+### 3.27 牛寻思之力（`Miles_EX_MugirlRuminance` / mugirl ruminance）
+- **定位**：雪牛娘（Mugirl）专属的超凡（EX）档共鸣型增益特性；`commonality=0`（不参与随机抽取，只能由玩家/事件/模组手动给予）；金色标签 `#FFD700`；**仅在雪牛娘模组 `HAR.MugirlRace` 启用时存在**（Def 与补丁都放在 `IfModActive` 条件目录 `1.7/Mugirl/` 下）。
+- **常驻被动「牛寻思」**（金色 `#FFD700` 块 `【牛寻思】`，英文块标题 `Mugirl ruminance:`）：
+  - **计数口径（玩家拍板）**：同一张地图上每有 1 名**同样拥有「牛寻思之力」的殖民者**（不含自身），自身即获得一份加成。计数口径为该地图 `Map.mapPawns.FreeColonists`（玩家派系自由殖民者）中持有该特性且未死亡的小人；囚犯、访客不计入。
+  - **数值（玩家拍板，百分点加算）**：心灵敏感度 `PsychicSensitivity +1.0`/同伴（100 个百分点），冥想效力 `MeditationFocusGain +0.5`/同伴（50 个百分点/天）。
+    - 1 名同伴：心灵敏感度 100% → 200%，冥想效力 0.5 → 1.0 /天；
+    - 2 名同伴：300%、1.5 /天；3 名同伴：400%、2.0 /天。
+  - **结算方式**：不写 `statOffsets`（人数是动态的），改为向 Core `PsychicSensitivity` 与 `MeditationFocusGain` 的 `parts` 追加自定义 `StatPart`（`StatPart_MugirlRuminance`，`perUnitOffset` 分别为 1 与 0.5），在 `StatWorker.FinalizeValue` 的 `TransformValue` 阶段加算（加算发生在 `minValue`/`maxValue` 钳制之前）。默认 `GetStatValue` 不走缓存（`cacheStaleAfterTicks=-1`），因此同伴增减即时反映到属性面板。
+  - **压制判定**：`TraitSet.HasTrait` 在 1.7 原生检查 `Trait.Suppressed`，特性被压制时被动失效。
+- **标签与描述**：纯背景叙事 + 金色「【牛寻思】」被动说明块（中英一致）；本特性无任何 `statOffsets`，故特性提示不列出任何绿字。
+- **冲突/叠加**：无 `conflictingTraits`；可与任意其他特性叠加（不与任何特性争抢属性）。
+- **依赖与限制**：`MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech"` —— 冥想效力 `MeditationFocusGain` 只在 Royalty/Biotech 存在，缺少这两个 DLC 时整个特性不加载（避免描述与实际不符）。雪牛娘模组未启用时 Def 与补丁都不加载（无报错、无残留效果）。
+- **机制备注**：Def 位于 `1.7/Mugirl/Defs/TraitDefs/Miles_TraitDefs_Mugirl.xml`，补丁位于 `1.7/Mugirl/Patches/Miles_MugirlRuminance.xml`（`PatchOperationAdd` 追加 `StatPart`），英文翻译位于 `1.7/Mugirl/Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Mugirl.xml`，属性明细说明走 `Languages/*/Keyed/Miles_MugirlRuminance.xml`（键 `Miles_StatsReport_MugirlRuminance`）；C# 为 `Source/StatPart_MugirlRuminance.cs`，**已重编 `1.7/Assemblies/MilesTraits.dll`**。详见 `docs/EX_超凡/TraitDesign_Miles_MugirlRuminance.md`。
 
 ## 4. 原版特性对照（与本模组直接相关）
 
