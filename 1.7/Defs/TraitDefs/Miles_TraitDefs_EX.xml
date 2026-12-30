@@ -2,17 +2,19 @@
 <Defs>
 	<!-- 超凡（EX）档位特性 -->
 
-	<!-- 奇迹医师：治疗速度与质量提升，并处理完的伤口有 25% 独立概率直接痊愈 -->
+	<!-- 奇迹医师：治疗速度/质量/手术成功率与社交效果提升，处理完的伤口有 25% 独立概率直接痊愈 -->
 	<TraitDef>
 		<defName>Miles_EX_MiracleDoctor</defName>
 		<commonality>0.01</commonality>
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#FFD700&gt;奇迹医师&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}拥有近乎奇迹般的医术，治疗起来又快又稳，偶尔甚至能让重伤瞬间痊愈。\n\n&lt;color=#00FF00&gt; - 治疗速度 +30%\n - 治疗质量 +30%\n - 每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}拥有近乎奇迹般的医术，治疗起来又快又稳，偶尔甚至能让重伤瞬间痊愈。\n\n&lt;color=#FFD700&gt;【奇迹治愈】\n每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤）&lt;/color&gt;</description>
 				<statOffsets>
-					<MedicalTendSpeed>0.3</MedicalTendSpeed>
-					<MedicalTendQuality>0.3</MedicalTendQuality>
+					<MedicalTendSpeed>0.72</MedicalTendSpeed>
+					<MedicalTendQuality>0.16</MedicalTendQuality>
+					<MedicalSurgerySuccessChance>0.13</MedicalSurgerySuccessChance>
+					<SocialImpact>0.21</SocialImpact>
 				</statOffsets>
 			</li>
 		</degreeDatas>

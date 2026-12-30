@@ -18,14 +18,14 @@
 
 | 中文名 | 档位 | 代码英文（defName / 英文 label） | 稀有度 commonality | 主要效果（摘要） | 冲突/关系 |
 |---|---|---|---:|---|---|
-| 普通 (D) | 包扎熟手 | `Miles_D_SkilledBandager` / skilled bandager | 2.0 | 治疗速度 +25%（`MedicalTendSpeed +0.25`） | 无 |
-| 普通 (D) | 速建者 | `Miles_D_QuickBuilder` / quick builder | 2.0 | 建造速度 +25%（`ConstructionSpeed +0.25`） | 无 |
+| 普通 (D) | 包扎熟手 | `Miles_D_SkilledBandager` / skilled bandager | 2.0 | 治疗速度 +25%（`MedicalTendSpeed +0.25`）；治疗质量 +6%（`MedicalTendQuality +0.06`） | 无 |
+| 普通 (D) | 速建者 | `Miles_D_QuickBuilder` / quick builder | 2.0 | 建造速度 +25%（`ConstructionSpeed +0.25`）；建造成功率 +6%（`ConstructSuccessChance +0.06`） | 无 |
 | 普通 (D) | 耐寒体质 | `Miles_D_ColdTolerant` / cold tolerant | 2.0 | 最低舒适温度 -10°C（`ComfyTemperatureMin -10`） | 无 |
 | 普通 (D) | 耐热体质 | `Miles_D_HeatTolerant` / heat tolerant | 2.0 | 最高舒适温度 +10°C（`ComfyTemperatureMax +10`） | 无 |
-| 普通 (D) | 播种熟手 | `Miles_D_SkilledSower` / skilled sower | 2.0 | 种植工作速度 +25%（`PlantWorkSpeed +0.25`） | 无 |
-| 普通 (D) | 灶台熟手 | `Miles_D_StoveHand` / stove hand | 2.0 | 烹饪速度 +25%（`CookSpeed +0.25`）；屠宰速度 +5%（`ButcheryFleshSpeed +0.05`） | 无（与烹饪熟手/屠宰熟手/游刃知节并存可叠加） |
-| 普通 (D) | 烹饪熟手 | `Miles_D_SkilledCook` / skilled cook | 2.0 | 烹饪速度 +25%（`CookSpeed +0.25`） | 无（与灶台熟手叠加） |
-| 普通 (D) | 屠宰熟手 | `Miles_D_SkilledButcher` / skilled butcher | 2.0 | 屠宰速度 +25%（`ButcheryFleshSpeed +0.25`，仅生物屠宰） | 无（与灶台熟手、游刃知节叠加） |
+| 普通 (D) | 播种熟手 | `Miles_D_SkilledSower` / skilled sower | 2.0 | 种植工作速度 +25%（`PlantWorkSpeed +0.25`）；植物收获效率 +6%（`PlantHarvestYield +0.06`） | 无 |
+| 普通 (D) | 灶台熟手 | `Miles_D_StoveHand` / stove hand | 2.0 | 烹饪速度 +25%（`CookSpeed +0.25`）；屠宰速度 +13%（`ButcheryFleshSpeed +0.13`） | 无（与烹饪熟手/屠宰熟手/游刃知节并存可叠加） |
+| 普通 (D) | 烹饪熟手 | `Miles_D_SkilledCook` / skilled cook | 2.0 | 烹饪速度 +25%（`CookSpeed +0.25`）；食物有毒率 -6%（`FoodPoisonChance -0.06`） | 无（与灶台熟手叠加） |
+| 普通 (D) | 屠宰熟手 | `Miles_D_SkilledButcher` / skilled butcher | 2.0 | 屠宰速度 +25%（`ButcheryFleshSpeed +0.25`，仅生物屠宰）；屠宰效率 +6%（`ButcheryFleshEfficiency +0.06`） | 无（与灶台熟手、游刃知节叠加） |
 | 优良 (C) | 早起鸟 | `Miles_C_EarlyBird` / early bird | 1.3 | 白天（11h-18h）清醒心情 +12；夜间（23h-6h）清醒心情 -8；复用原版 NightOwl 时间窗判定 | 与原版 `NightOwl` 互斥（对位） |
 | 卓越 (B) | 裹身主义 | `Miles_B_CoveringDoctrine` / covering doctrine | 0.7 | 穿戴遮蔽衣物时心情 +5；裸露时额外心情 -8（与原版裸露心情叠加） | 与原版 `Nudist` 互斥（对位） |
 | 卓越 (B) | 领袖气质 | `Miles_B_NaturalLeader` / natural leader | 0.4 | 社交效果 +10%；谈判能力 +10%；精神崩溃阈值 -10%（更不易精神崩溃）；同地图其他殖民者心情 +6；同地图其他殖民者对其好感 +25；领袖死亡后同地图其他殖民者心情 -12（6天）；倒地/精神崩溃时光环失效；多名领袖不叠加 | 无（实现含 Thought/Harmony） |
@@ -33,7 +33,7 @@
 | 传奇 (S) | 兰心蕙性 | `Miles_S_OrchidHeart` / orchid heart | 0.05 | 烹饪速度 +68%（`CookSpeed +0.68`）；全局工作速度 +35%（`WorkSpeedGlobal +0.35`）；社交效果 +35%（`SocialImpact +0.35`）；传奇档橙色标签 `#FFA030` | 无（允许与其他特性叠加） |
 | 传奇 (S) | 无影灯下 | `Miles_S_ShadowlessLamp` / under the shadowless lamp | 0.05 | 治疗速度 +50%（`MedicalTendSpeed +0.5`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；传奇档橙色标签 `#FFA030` | 无（允许与奇迹医师、医师叠加） |
 | 传奇 (S) | 英雄气概 | `Miles_S_HeroicMettle` / heroic mettle | 0.05 | 意识 +30%（隐藏被动 Hediff `capMods` offset +0.3）；疼痛休克阈值 +15%（`PainShockThreshold +0.15`）；崩溃临界值 -15%（`MentalBreakThreshold -0.15`）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（允许与原版软弱等叠加） |
-| 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +30%；治疗质量 +30%；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
+| 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +72%（`MedicalTendSpeed +0.72`）；治疗质量 +16%（`MedicalTendQuality +0.16`）；手术成功率 +13%（`MedicalSurgerySuccessChance +0.13`）；社交效果 +21%（`SocialImpact +0.21`）；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编制血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +10%；治疗速度 +15%；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
 | 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +25%；精神崩溃阈值 +10%（更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
 | 道途 (Path) | 医师（阶级9，label 为「医师」） | `Miles_Path_Physician` / physician | 0 | 治疗速度 +42%（`MedicalTendSpeed +0.42`）；治疗质量 +21%（`MedicalTendQuality +0.21`）；授予「道途晋阶」按钮（`Miles_PathUpgrade`，无消耗/冷却，确认后晋阶至 8）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与奇迹医师、无影灯下叠加） |
@@ -83,8 +83,10 @@
 ### 3.6 奇迹医师（`Miles_EX_MiracleDoctor` / miracle doctor）
 - **定位**：医疗特性（被动）。
 - **效果**：
-  - 治疗速度 +30%（`MedicalTendSpeed`）。
-  - 治疗质量 +30%（`MedicalTendQuality`）。
+  - 治疗速度 +72%（`MedicalTendSpeed +0.72`）。
+  - 治疗质量 +16%（`MedicalTendQuality +0.16`）。
+  - 手术成功率 +13%（`MedicalSurgerySuccessChance +0.13`）。
+  - 社交效果 +21%（`SocialImpact +0.21`）。
   - 每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤）。
 - **机制备注**：基础数值为 XML `statOffsets`；“直接痊愈”概率由 C# Harmony 逻辑实现。
 
@@ -121,19 +123,22 @@
 ### 3.9 速建者（`Miles_D_QuickBuilder` / quick builder）
 - **定位**：建造向正面特性（纯数值增益）。
 - **效果**：
-  - 建造速度 +25%（`ConstructionSpeed` offset +0.25）。
+  - 建造速度 +25%（`ConstructionSpeed +0.25`）。
+  - 建造成功率 +6%（`ConstructSuccessChance +0.06`）。
 - **机制备注**：纯 XML `statOffsets`，无额外机制。
 
 ### 3.10 包扎熟手（`Miles_D_SkilledBandager` / skilled bandager）
 - **定位**：医疗向正面特性（纯数值增益）。
 - **效果**：
-  - 治疗速度 +25%（`MedicalTendSpeed` offset +0.25）。
+  - 治疗速度 +25%（`MedicalTendSpeed +0.25`）。
+  - 治疗质量 +6%（`MedicalTendQuality +0.06`）。
 - **机制备注**：纯 XML `statOffsets`，无额外机制。
 
 ### 3.11 播种熟手（`Miles_D_SkilledSower` / skilled sower）
 - **定位**：种植向正面特性（纯数值增益）。
 - **效果**：
-  - 种植工作速度 +25%（`PlantWorkSpeed` offset +0.25）。
+  - 种植工作速度 +25%（`PlantWorkSpeed +0.25`）。
+  - 植物收获效率 +6%（`PlantHarvestYield +0.06`）。
 - **机制备注**：纯 XML `statOffsets`，无额外机制；PlantWorkSpeed 的 1.7 实际作用范围（是否含收获等）需游戏内实测确认。
 
 ### 3.12 厄兆胃口（`Miles_Anomaly_HarbingerAppetite` / harbinger appetite）
@@ -150,7 +155,7 @@
 - **定位**：烹饪/屠宰向正面特性（纯数值增益）。
 - **效果**：
   - 烹饪速度 +25%（`CookSpeed +0.25`）。
-  - 屠宰速度 +5%（`ButcheryFleshSpeed +0.05`）。
+  - 屠宰速度 +13%（`ButcheryFleshSpeed +0.13`）。
 - **机制备注**：纯 XML `statOffsets`，无额外机制；不包含制药速度（`DrugCookingSpeed`）与屠宰效率（`ButcheryFleshEfficiency`）。
 
 ### 3.14 迷雾之主（`Miles_Anomaly_MistLord` / mist lord）
@@ -177,7 +182,7 @@
   - 治疗速度 +50%（`MedicalTendSpeed +0.5`）。
   - 手术速度 +25%（`MedicalOperationSpeed +0.25`；原版手术配方 `<workSpeedStat>MedicalOperationSpeed</workSpeedStat>`，与治疗速度相互独立）。
   - 传奇档专属标签颜色：橙色 `#FFA030`（玩家指定，全档位配色见 `docs/TraitTiers.md` 档位表），写在 `<label>` 的 `<color>` 标签中；描述里的绿/红正负数值色不变。
-- **冲突/叠加**：无 `conflictingTraits`，允许与奇迹医师（+30% 治疗速度）和医师道途系列（阶级9/8/7 治疗速度分别为 +42%/+53%/+60%）叠加（玩家确认；以阶级9 为例，三者同持治疗速度 offset 合计 +122%）。
+- **冲突/叠加**：无 `conflictingTraits`，允许与奇迹医师（+72% 治疗速度）和医师道途系列（阶级9/8/7 治疗速度分别为 +42%/+53%/+60%）叠加（玩家确认；以阶级9 为例，三者同持治疗速度 offset 合计 +164%）。
 - **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_S.xml`），英文翻译 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_S.xml`，无 C#、无需重编 DLL。标签 `<color>` 上色依赖 1.7 的 `GenText.CapitalizeFirst`（内部 `FirstLetterBetweenTags` 跳过标签）与 `Widgets.Label` 富文本绘制（已核对 IL，无 `StripRichTextTags`）。详见 `docs/S_传奇/TraitDesign_Miles_ShadowlessLamp.md`。
 
 ### 3.17 医师·阶级9（`Miles_Path_Physician` / physician）
@@ -185,20 +190,20 @@
 - **效果**：治疗速度 +42%（`MedicalTendSpeed +0.42`）、治疗质量 +21%（`MedicalTendQuality +0.21`；玩家指定由 +25%/+8% 调整）。
 - **标签与描述**：label 统一为「医师」（道途色 `#8FE8FF`，玩家指定三个阶位同名、靠 `defName` 区分）；描述为纯道途背景叙事（首句写明 `阶级9`），不带手写属性绿字。
 - **道途晋阶**：通过 `<abilities>` 授予 `Miles_PathUpgrade`（「道途晋阶」）：按钮右上角 `9→8`，悬停预览当前与下一阶完整属性；无消耗/冷却，点击弹确认框，确认后先移除同链全部已持有阶位再授予阶级8，并发出左上角消息与光效/浮动字/音效。
-- **冲突/叠加**：无 `conflictingTraits`（玩家确认保留）；正常晋阶流程保证只保留单一新阶，外部工具手动同时授予多阶时仍可叠加并存；允许与奇迹医师、无影灯下叠加（阶级9 与奇迹医师同持治疗速度 offset 合计 +72%、治疗质量 +51%）。
+- **冲突/叠加**：无 `conflictingTraits`（玩家确认保留）；正常晋阶流程保证只保留单一新阶，外部工具手动同时授予多阶时仍可叠加并存；允许与奇迹医师、无影灯下叠加（阶级9 与奇迹医师同持治疗速度 offset 合计 +114%、治疗质量 +37%）。
 - **机制备注**：属性为 XML `statOffsets`（`1.7/Defs/TraitDefs/Miles_TraitDefs_Path.xml`，英文 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Path.xml`）；晋阶由 `1.7/Defs/AbilityDefs/Miles_AbilityDefs_PathUpgrade.xml` 与 `Source/MilesPathUpgrade.cs`（编译入 `1.7/Assemblies/MilesTraits.dll`）实现，未新增 Harmony Patch，玩家可见动态文本走中英文 Keyed（`Miles_PathUpgrade.xml`）。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
 ### 3.18 烹饪熟手（`Miles_D_SkilledCook` / skilled cook）
 - **定位**：D 档「熟手」系列的烹饪向正面特性；`commonality=2.0`，标签不设颜色（默认色）。
-- **效果**：烹饪速度 +25%（`CookSpeed` `statOffsets` +0.25）。
-- **范围**：只加烹饪速度，不含制药速度（`DrugCookingSpeed`）、屠宰速度或屠宰效率。
+- **效果**：烹饪速度 +25%（`CookSpeed +0.25`）；食物有毒率 -6%（`FoodPoisonChance -0.06`）。
+- **范围**：不含制药速度（`DrugCookingSpeed`）、屠宰速度或屠宰效率。
 - **冲突/叠加**：无 `conflictingTraits`，与灶台熟手并存可叠加（两者同持时 `CookSpeed` offset 合计 +0.50），与屠宰熟手、游刃知节互不干扰（玩家确认灶台熟手保留不动、并存可叠加）。
 - **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_D.xml`），英文翻译在同名 EN DefInjected 文件，无 C#。详见 `docs/D_普通/TraitDesign_Miles_SkilledCook.md`。
 
 ### 3.19 屠宰熟手（`Miles_D_SkilledButcher` / skilled butcher）
 - **定位**：D 档「熟手」系列的屠宰向正面特性；`commonality=2.0`，标签不设颜色（默认色）。
-- **效果**：屠宰速度 +25%（`ButcheryFleshSpeed` `statOffsets` +0.25）。
-- **范围**：只作用于生物屠宰（`Recipes_Butchery.xml` 的 `<workSpeedStat>ButcheryFleshSpeed</workSpeedStat>`），不含机械族拆解速度（`ButcheryMechanoidSpeed`），也不含屠宰效率（玩家确认只含生物屠宰）。
-- **冲突/叠加**：无 `conflictingTraits`，与灶台熟手（屠宰 +5%）和游刃知节（屠宰 +50%）均可叠加（玩家确认）。
+- **效果**：屠宰速度 +25%（`ButcheryFleshSpeed +0.25`）；屠宰效率 +6%（`ButcheryFleshEfficiency +0.06`，仅生物屠宰）。
+- **范围**：只作用于生物屠宰（`Recipes_Butchery.xml` 的 `<workSpeedStat>ButcheryFleshSpeed</workSpeedStat>`），不含机械族拆解速度（`ButcheryMechanoidSpeed`）/效率（`ButcheryMechanoidEfficiency`）。
+- **冲突/叠加**：无 `conflictingTraits`，与灶台熟手（屠宰 +13%）和游刃知节（屠宰 +50%）均可叠加（玩家确认）。
 - **机制备注**：纯 XML（`1.7/Defs/TraitDefs/Miles_TraitDefs_D.xml`），无 C#。详见 `docs/D_普通/TraitDesign_Miles_SkilledButcher.md`。
 
 ### 3.20 游刃知节（`Miles_A_BetweenTheJoints` / between the joints）
@@ -226,7 +231,7 @@
 - **效果**：治疗速度 +53%（`MedicalTendSpeed +0.53`）、治疗质量 +26%（`MedicalTendQuality +0.26`）、手术速度 +25%（`MedicalOperationSpeed +0.25`）、手术质量/成功率 +13%（`MedicalSurgerySuccessChance +0.13`）。
 - **标签与描述**：label 与阶级9/7 统一为「医师」（`#8FE8FF`）；描述为纯道途背景叙事（首句写明 `阶级8`），不带手写属性绿字。
 - **道途晋阶**：同样授予 `Miles_PathUpgrade`（右上角 `8→7`）：点击确认后先移除同链全部已持有阶位再授予阶级7，并发出左上角消息与光效/浮动字/音效。
-- **冲突/叠加**：无 `conflictingTraits`（玩家确认保留）；正常晋阶只保留单一新阶，外部工具手动叠加不受 `conflictingTraits` 阻止；与其他医疗特性亦不互斥（与奇迹医师同持治疗速度 +83%、治疗质量 +56%、手术速度 +25%、手术成功率 +13%）。
+- **冲突/叠加**：无 `conflictingTraits`（玩家确认保留）；正常晋阶只保留单一新阶，外部工具手动叠加不受 `conflictingTraits` 阻止；与其他医疗特性亦不互斥（与奇迹医师同持治疗速度 +125%、治疗质量 +42%、手术速度 +25%、手术成功率 +26%）。
 - **机制备注**：属性为 XML `statOffsets`（`Miles_TraitDefs_Path.xml` 及同名 EN DefInjected）；晋阶机制与文件同 3.17（`Miles_AbilityDefs_PathUpgrade.xml` + `MilesPathUpgrade.cs` + Keyed 文本）。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
 
 ### 3.23 医师·阶级7（`Miles_Path_Physician7` / physician）
@@ -234,7 +239,7 @@
 - **效果**：治疗速度 +60%（`MedicalTendSpeed +0.6`）、治疗质量 +30%（`MedicalTendQuality +0.3`）、手术速度 +42%（`MedicalOperationSpeed +0.42`）、手术质量/成功率 +21%（`MedicalSurgerySuccessChance +0.21`）。
 - **标签与描述**：label 与阶级9/8 统一为「医师」（`#8FE8FF`）；描述为纯道途背景叙事（首句写明 `阶级7`），不带手写属性绿字。
 - **道途晋阶（当前链顶）**：同样持有 `Miles_PathUpgrade` 按钮但禁用，悬停原因显示「已臻至当前道途巅峰（阶级7）」，悬停提示列出当前阶位属性。
-- **冲突/叠加**：无 `conflictingTraits`（玩家确认保留）；正常晋阶流程只会留下本阶，外部工具手动授予多个阶位仍可并存叠加；与其他医疗特性亦不互斥（与奇迹医师同持治疗速度 +90%、治疗质量 +60%、手术速度 +42%、手术成功率 +21%）。
+- **冲突/叠加**：无 `conflictingTraits`（玩家确认保留）；正常晋阶流程只会留下本阶，外部工具手动授予多个阶位仍可并存叠加；与其他医疗特性亦不互斥（与奇迹医师同持治疗速度 +132%、治疗质量 +46%、手术速度 +42%、手术成功率 +34%）。
 - **机制备注**：属性为 XML `statOffsets`（`Miles_TraitDefs_Path.xml` 及同名 EN DefInjected）；晋阶机制与文件同 3.17（`Miles_AbilityDefs_PathUpgrade.xml` + `MilesPathUpgrade.cs` + Keyed 文本）。详见 `docs/Path_道途/TraitDesign_Miles_Physician.md`。
 
 ### 3.24 英雄气概（`Miles_S_HeroicMettle` / heroic mettle）

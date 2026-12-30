@@ -32,46 +32,49 @@
 		</degreeDatas>
 	</TraitDef>
 
-	<!-- 速建者：提升建造速度 -->
+	<!-- 速建者：提升建造速度与建造成功率 -->
 	<TraitDef>
 		<defName>Miles_D_QuickBuilder</defName>
 		<commonality>2.0</commonality>
 		<degreeDatas>
 			<li>
 				<label>速建者</label>
-				<description>{PAWN_nameDef}干起建筑活来又快又利索，总能比别人更早把框架搭好。\n\n&lt;color=#00FF00&gt; - 建造速度 +25%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}干起建筑活来又快又利索，总能比别人更早把框架搭好。</description>
 				<statOffsets>
 					<ConstructionSpeed>0.25</ConstructionSpeed>
+					<ConstructSuccessChance>0.06</ConstructSuccessChance>
 				</statOffsets>
 			</li>
 		</degreeDatas>
 	</TraitDef>
 
-	<!-- 包扎熟手：提升治疗速度 -->
+	<!-- 包扎熟手：提升治疗速度与治疗质量 -->
 	<TraitDef>
 		<defName>Miles_D_SkilledBandager</defName>
 		<commonality>2.0</commonality>
 		<degreeDatas>
 			<li>
 				<label>包扎熟手</label>
-				<description>{PAWN_nameDef}包扎伤口又快又稳，处理起伤情来手脚麻利。\n\n&lt;color=#00FF00&gt; - 治疗速度 +25%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}包扎伤口又快又稳，处理起伤情来手脚麻利。</description>
 				<statOffsets>
 					<MedicalTendSpeed>0.25</MedicalTendSpeed>
+					<MedicalTendQuality>0.06</MedicalTendQuality>
 				</statOffsets>
 			</li>
 		</degreeDatas>
 	</TraitDef>
 
-	<!-- 播种熟手：种植工作速度 +25% -->
+	<!-- 播种熟手：种植工作速度 +25%，植物收获效率 +6% -->
 	<TraitDef>
 		<defName>Miles_D_SkilledSower</defName>
 		<commonality>2.0</commonality>
 		<degreeDatas>
 			<li>
 				<label>播种熟手</label>
-				<description>{PAWN_nameDef}对播种和田间活计很上手，干起农活来又快又稳。\n\n&lt;color=#00FF00&gt; - 种植速度 +25%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对播种和田间活计很上手，干起农活来又快又稳。</description>
 				<statOffsets>
 					<PlantWorkSpeed>0.25</PlantWorkSpeed>
+					<PlantHarvestYield>0.06</PlantHarvestYield>
 				</statOffsets>
 			</li>
 		</degreeDatas>
@@ -84,40 +87,42 @@
 		<degreeDatas>
 			<li>
 				<label>灶台熟手</label>
-				<description>{PAWN_nameDef}在灶台前手脚利落，切配烹煮都很麻利，处理肉食也比常人更快。\n\n&lt;color=#00FF00&gt; - 烹饪速度 +25%\n - 屠宰速度 +5%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}在灶台前手脚利落，切配烹煮都很麻利，处理肉食也比常人更快。</description>
 				<statOffsets>
 					<CookSpeed>0.25</CookSpeed>
-					<ButcheryFleshSpeed>0.05</ButcheryFleshSpeed>
+					<ButcheryFleshSpeed>0.13</ButcheryFleshSpeed>
 				</statOffsets>
 			</li>
 		</degreeDatas>
 	</TraitDef>
 
-	<!-- 烹饪熟手：提升烹饪速度（普通档不设标签颜色） -->
+	<!-- 烹饪熟手：提升烹饪速度，降低食物有毒率（普通档不设标签颜色） -->
 	<TraitDef>
 		<defName>Miles_D_SkilledCook</defName>
 		<commonality>2.0</commonality>
 		<degreeDatas>
 			<li>
 				<label>烹饪熟手</label>
-				<description>{PAWN_nameDef}切配翻炒都极顺手，锅铲起落之间饭菜便已出锅。\n\n&lt;color=#00FF00&gt; - 烹饪速度 +25%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}切配翻炒都极顺手，锅铲起落之间饭菜便已出锅。</description>
 				<statOffsets>
 					<CookSpeed>0.25</CookSpeed>
+					<FoodPoisonChance>-0.06</FoodPoisonChance>
 				</statOffsets>
 			</li>
 		</degreeDatas>
 	</TraitDef>
 
-	<!-- 屠宰熟手：提升生物屠宰速度（普通档不设标签颜色） -->
+	<!-- 屠宰熟手：提升生物屠宰速度与屠宰效率（普通档不设标签颜色） -->
 	<TraitDef>
 		<defName>Miles_D_SkilledButcher</defName>
 		<commonality>2.0</commonality>
 		<degreeDatas>
 			<li>
 				<label>屠宰熟手</label>
-				<description>{PAWN_nameDef}处理牲畜与猎物干净利落，放血分割毫不拖泥带水。\n\n&lt;color=#00FF00&gt; - 屠宰速度 +25%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}处理牲畜与猎物干净利落，放血分割毫不拖泥带水。</description>
 				<statOffsets>
 					<ButcheryFleshSpeed>0.25</ButcheryFleshSpeed>
+					<ButcheryFleshEfficiency>0.06</ButcheryFleshEfficiency>
 				</statOffsets>
 			</li>
 		</degreeDatas>
