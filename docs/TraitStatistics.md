@@ -32,7 +32,7 @@
 | 史诗 (A) | 游刃知节 | `Miles_A_BetweenTheJoints` / between the joints | 0.2 | 屠宰速度 +65%（`ButcheryFleshSpeed +0.65`）；屠宰效率 +13%（`ButcheryFleshEfficiency +0.13`，仅生物屠宰）；史诗档紫色标签 `#B388FF` | 无（与屠宰熟手、灶台熟手叠加） |
 | 传奇 (S) | 兰心蕙性 | `Miles_S_OrchidHeart` / orchid heart | 0.05 | 烹饪速度 +68%（`CookSpeed +0.68`）；全局工作速度 +35%（`WorkSpeedGlobal +0.35`）；社交效果 +35%（`SocialImpact +0.35`）；被动「解语」：完成闲聊或深谈后 13% 概率使对方获得「解语」1 天（心情 +10、精神崩溃阈值 -5%，重复触发刷新回满 1 天）；传奇档橙色标签 `#FFA030` | 无（允许与其他特性叠加） |
 | 传奇 (S) | 无影灯下 | `Miles_S_ShadowlessLamp` / under the shadowless lamp | 0.05 | 治疗速度 +50%（`MedicalTendSpeed +0.5`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；传奇档橙色标签 `#FFA030` | 无（允许与奇迹医师、医师叠加） |
-| 传奇 (S) | 英雄气概 | `Miles_S_HeroicMettle` / heroic mettle | 0.05 | 意识 +30%（隐藏被动 Hediff `capMods` offset +0.3）；疼痛休克阈值 +15%（`PainShockThreshold +0.15`）；崩溃临界值 -15%（`MentalBreakThreshold -0.15`）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（允许与原版软弱等叠加） |
+| 传奇 (S) | 英雄气概 | `Miles_S_HeroicMettle` / heroic mettle | 0.05 | 意识 +30%（被动 Hediff `Miles_HeroicMettleConsciousness` 的 `capMods` offset +0.3，常驻显示在健康面板「病症 - 全身」并列出「意识 +30%」）；疼痛休克阈值 +15%（`PainShockThreshold +0.15`）；崩溃临界值 -15%（`MentalBreakThreshold -0.15`）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（允许与原版软弱等叠加） |
 | 传奇 (S) | 血战 | `Miles_S_BloodFight` / blood fight | 0.05 | 近战伤害系数 +71%（`MeleeDamageFactor +0.71` statOffsets，基础 1→1.71）；近战命中率 +30 评级点（`MeleeHitChance +30` statOffsets，曲线前，如格斗 10 命中 80%→96%）；疼痛休克阈值 +27%（`PainShockThreshold +0.27` statOffsets，原生 99% 上限封顶，基础 80%→99%）；近战闪避 -25 评级点（`MeleeDodgeChance -25` statOffsets，曲线前，格斗 25 级以下闪避归零）；移动速度 -0.25（`MoveSpeed -0.25` statOffsets，基础 3.0→2.75）；被动「浴血」：每有一处未愈合外伤（含包扎中伤口，不含永久伤疤/断肢缺失/疾病等，不设上限）近战伤害系数 +5%（`StatPart` 加算 0.05/处，如 4 处伤系数 171%→191%）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（玩家确认不设互斥） |
 | 传奇 (S) | 丰饶之手 | `Miles_S_BountifulHand` / bountiful hand | 0.05 | 植物收获效率 +35%（`PlantHarvestYield +0.35` statOffsets，基础 1→1.35，150% 封顶；原生亦乘入药物作物效率与木材产量）；种植速度 +27%（`PlantWorkSpeed +0.27` statOffsets，原生加速播种/收获/砍伐工时，且受全局工作速度乘算）；全局工作速度 +10%（`WorkSpeedGlobal +0.1` statOffsets，基础 1→1.1）；被动「丰饶」：收获工作（Harvest / HarvestDesignated）成功产出时 13% 概率额外掉落 1 个同款作物物品并显示「丰饶 +1」飘字（特性压制时失效，不含伐木/割草，不重复计任务/统计）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（玩家确认不设互斥） |
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +72%（`MedicalTendSpeed +0.72`）；治疗质量 +16%（`MedicalTendQuality +0.16`）；手术成功率 +13%（`MedicalSurgerySuccessChance +0.13`）；社交效果 +21%（`SocialImpact +0.21`）；每个治疗完的伤口有 25% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
@@ -248,12 +248,12 @@
 ### 3.24 英雄气概（`Miles_S_HeroicMettle` / heroic mettle）
 - **定位**：传奇（S）档意志/抗压向特性；`commonality=0.05`（S 档基准权重，可随机抽取）；橙色标签 `#FFA030`。
 - **效果**：
-  - 意识 +30%（`Consciousness` 为 `PawnCapacityDef` 而非 `StatDef`，通过隐藏被动 Hediff `Miles_HeroicMettleConsciousness` 的 `capMods` `offset +0.3` 加算；健康基础 100% → 130%，基础 60% → 90%）。
+  - 意识 +30%（`Consciousness` 为 `PawnCapacityDef` 而非 `StatDef`，通过被动 Hediff `Miles_HeroicMettleConsciousness` 的 `capMods` `offset +0.3` 加算；健康基础 100% → 130%，基础 60% → 90%）。该 Hediff 常驻显示在健康面板「病症 - 全身」，行内由原生 `HediffStatsUtility.SpecialDisplayStats` 列出「意识 +30%」。
   - 疼痛休克阈值 +15%（`PainShockThreshold` `statOffsets` +0.15：基础 80% → 95%，原生上限 99%）。
   - 崩溃临界值 -15%（`MentalBreakThreshold` `statOffsets` -0.15：基础 35% → 20%，原生下限 1%，数值越低越不易精神崩溃）。
 - **标签与描述**：纯背景叙事 + 末尾一句「意识 +30%。」说明（意识不在原生 `statOffsets` 列表中显示，其余两项由原生属性列表自动列出，不手写绿字）。
 - **冲突/叠加**：无 `conflictingTraits`（玩家确认），可与原版「软弱」（`Wimp`）等特性自由叠加（与软弱叠加时基础疼痛休克阈值为 `0.8 + 0.15 - 0.5 = 0.45`，即 45%）。
-- **机制备注**：XML `statOffsets` + 隐藏 `HediffDef`（`becomeVisible=false`，不在健康面板状态列表显示，不可治疗/治愈，不计价格），配合 `PassiveTraitHediffExtension`（`DefModExtension`）与 `PassiveTraitHediff.cs` 做有/无特性时的挂载/移除同步；复用 `Harmony_TraitAbilities.cs` 已有的 `RecacheTraits`、`Pawn.ExposeData` 和 Character Editor 钩子，无新增 Harmony Patch 类、无玩家可见硬编码 C# 文本。详见 `docs/S_传奇/TraitDesign_Miles_HeroicMettle.md`。
+- **机制备注**：XML `statOffsets` + 被动 `HediffDef`（stage 不写 `becomeVisible`，1.7 默认 true → 常驻显示在健康面板「病症 - 全身」；不可治疗/治愈，不计价格），配合 `PassiveTraitHediffExtension`（`DefModExtension`）与 `PassiveTraitHediff.cs` 做有/无特性时的挂载/移除同步；复用 `Harmony_TraitAbilities.cs` 已有的 `RecacheTraits`、`Pawn.ExposeData` 和 Character Editor 钩子，无新增 Harmony Patch 类、无玩家可见硬编码 C# 文本。详见 `docs/S_传奇/TraitDesign_Miles_HeroicMettle.md`。
 
 ### 3.25 血战（`Miles_S_BloodFight` / blood fight）
 - **定位**：传奇（S）档近战搏杀/代价向特性（高近战伤害与命中、高耐痛阈值，代价为闪避与移速下降，带伤越战越勇）；`commonality=0.05`（S 档基准权重，可随机抽取）；橙色标签 `#FFA030`。

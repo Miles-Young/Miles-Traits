@@ -60,13 +60,13 @@
 - 玩家拍板选择 `offset 0.3`（加算）而非 `postFactor 1.3`（乘算）：重伤导致基础意识下降时仍固定提供 +30 个百分点的抗昏迷收益，最贴合「身陷重伤依然清醒」的设定。
 - 缓存：`PawnCapacitiesHandler.GetLevel` 有缓存（`cachedCapacityLevels`），`HediffSet.AddDirect` 与 `Pawn_HealthTracker.RemoveHediff` 都会触发 `HediffSet.DirtyCache()`（内部调用 `pawn.health.capacities.Notify_CapacityLevelsDirty()` 清缓存）。因此**增删该 Hediff 后意识缓存立即失效并按需重算**，无需额外手动清缓存。
 
-### 隐藏被动 Hediff 的具体配置（均已对照 1.7 `HediffDef..ctor` / `HediffStage..ctor` / `Hediff.TickInterval` 默认值核实）
+### 被动 Hediff 的具体配置（均已对照 1.7 `HediffDef..ctor` / `HediffStage..ctor` / `Hediff.TickInterval` 默认值核实）
 
 - 不设 `<hediffClass>`（默认 `Verse.Hediff`），无 `comps`、无 `statFactors`/`statOffsets`、无 `thought`。
 - `<initialSeverity>1</initialSeverity>`、`<minSeverity>0</minSeverity>`、`<maxSeverity>1</maxSeverity>`：severity 恒定在 stage 0 区间，`capMods` 的 `offset` 不随 severity 缩放。
-- 显式关闭所有副作用开关（其中 `isBad`、`tendable`、`everCurableByItem`、stage 的 `becomeVisible` 在 1.7 默认均为 true）：
+- 显式关闭所有副作用开关（其中 `isBad`、`tendable`、`everCurableByItem` 在 1.7 默认均为 true）：
   - `<isBad>false</isBad>`、`<tendable>false</tendable>`、`<everCurableByItem>false</everCurableByItem>`、`<makesAlert>false</makesAlert>`、`<priceImpact>false</priceImpact>`、`<scenarioCanAdd>false</scenarioCanAdd>`、`<forceRemoveOnResurrection>false</forceRemoveOnResurrection>`；
-  - stage 0 `<becomeVisible>false</becomeVisible>`：`Hediff.get_Visible` 返回 `visible` 字段或 `CurStage.becomeVisible`；`visible` 字段默认 false，`TickInterval` 只在 `get_Visible()` 已为 true 时才回写 `visible=true`，`ExposeData` 按存档原样读写。因此该状态**永久隐藏**：不出现在健康面板状态列表、不触发警报、不可被治疗、不会被治愈机械血清等道具清除、不影响交易价值、不会被情景直接添加、不会在复活时被强制移除。
+  - **stage 0 不写 `becomeVisible`**（1.7 `HediffStage.becomeVisible` 默认 `true`）：`Hediff.get_Visible` 在私有 `visible` 字段为 false 时回落到 `CurStage.becomeVisible`，因此该 Hediff **在健康面板可见**，常驻显示于「病症 - 全身」（无身体部位，与「解语」一致），并由 `HediffStatsUtility.SpecialDisplayStats` 把 stage 的 `capMods` 转成 `StatCategoryDefOf.CapacityEffects` 的条目，行内文本为 `GenText.CapitalizeFirst(capacity.GetLabelFor()) + "+30%"`（中文「意识 +30%」，英文「Consciousness +30%」）。`TickInterval` 在 `get_Visible()` 已为 true 时回写 `visible=true`，`ExposeData` 按存档原样读写，故旧存档中 `visible=false` 的实例读档后同样立即可见。仍不可被治疗、不会被治愈机械血清等道具清除、不影响交易价值、不会被情景直接添加、不会在复活时被强制移除。
 - 健康面板悬停「意识」明细：原生 `HealthCardUtility.GetPawnCapacityTip` 用 `CalculateCapacityLevel`（非 null `impactors`）收集影响因素，过滤条件只按种族是否显示该能力（`PawnCapacityDef.CanShowOnPawn`），**不按 `hediff.Visible` 过滤**；本 Hediff 对应 `CapacityImpactorHediff.Readable` 输出其 `LabelCap`（「英雄气概」/ `Heroic mettle`）一行，顶部总百分比包含 `+0.3` 的加成。
 
 ### 另外两个 StatDef 口径
@@ -89,7 +89,7 @@
   - `SyncAllTraits(Pawn pawn)`：空值保护（`pawn`、`story`、`story.traits`、`health`、`hediffSet` 均非空才执行）。
   - `SyncPair`：
     - 判定用 `pawn.story.traits.HasTrait(traitDef)`：已核实 1.7 `TraitSet.HasTrait(TraitDef)` 内部排除 `Suppressed`（被压制）特性，与原版 `statOffsets` 对压制特性的处理口径一致。
-    - 持有特性且 `GetFirstHediffOfDef(hediffDef) == null`（默认 `mustBeVisible` 可选参数用默认 false，隐藏状态也能查到）→ `pawn.health.AddHediff(hediffDef)`。
+    - 持有特性且 `GetFirstHediffOfDef(hediffDef) == null`（默认 `mustBeVisible` 可选参数用默认 false，未标记可见的实例也能查到）→ `pawn.health.AddHediff(hediffDef)`。
     - 未持有特性 → 倒序遍历 `hediffSet.hediffs`，把所有 `def == hediffDef` 的实例经 `pawn.health.RemoveHediff` 移除（顺带清理外部工具可能造成的重复副本）。
 
 ### 挂载的现有钩子（全部在 `Source/Harmony_TraitAbilities.cs`）
@@ -105,7 +105,7 @@
 - **DLC 依赖**：无。不使用 Biotech 基因字段、不引用异象专属类型；无 `MayRequire`。
 - **互斥与叠加**：无 `conflictingTraits`。与原版「软弱」可叠加（见 3 节计算）；与其他 S 档（无影灯下、兰心蕙性）、EX 档、医师道途特性完全兼容（意识与 `statOffsets` 走不同原生管线，互不覆盖）。其他模组若也通过 `capMods` 加意识，原生公式自动加算。
 - **外部工具/边界说明**：
-  - Character Editor 的「Hediff/健康编辑」列表可以看到这条隐藏状态（健康主面板不可见）。若玩家在 CE 中手动删除它，下次特性变动或读档时会按「持有特性则必须有此被动」的规则自动恢复；若其他模组绕过特性系统直接清除它，在下一次 `RecacheTraits` 或读档时同样恢复。
+  - Character Editor 的「Hediff/健康编辑」列表与健康主面板均可看到这条被动状态（健康主面板中位于「病症 - 全身」，并列出「意识 +30%」）。若玩家在 CE 中手动删除它，下次特性变动或读档时会按「持有特性则必须有此被动」的规则自动恢复；若其他模组绕过特性系统直接清除它，在下一次 `RecacheTraits` 或读档时同样恢复。
   - 不会给无此特性的小人添加 Hediff；旧存档未持有 `Miles_S_HeroicMettle` 的小人不受影响，零迁移成本。
 - **玩家可见文本**：全部在 XML（中文内联 + 英文 DefInjected）中，无硬编码 C# 字符串，无需 Keyed 翻译。
 - **About.xml**：`supportedVersions` 维持 `1.7` 不变；新增 C# 编译设置沿用 `Source/MilesTraits.csproj`（`Assembly-CSharp` 等引用 `Private="false"`）。
@@ -121,13 +121,14 @@
 - [x] XML 字段 schema 校验：按 1.7 元数据逐字段比对 `Def`/`TraitDef`/`TraitDegreeData`/`HediffDef`/`HediffStage`/`PawnCapacityModifier`，新增与修改的 XML 节点字段名 **0 未知字段**；`statOffsets` 两个键均为 Core `StatDef`（`PainShockThreshold`、`MentalBreakThreshold`），`capMods` 的 `capacity` 为 Core `PawnCapacityDef`（`Consciousness`）。
 - [x] Def/翻译一致性：`defName` 带 `Miles_` 前缀；`TraitDef` 总数 22 → 23；`modExtensions` 类名 `MilesTraits.PassiveTraitHediffExtension` 与 `hediff` 引用 `Miles_HeroicMettleConsciousness` 匹配实际类型与 Def；中文内联 label/description 与英文 DefInjected label/description 均存在且 label 带 `#FFA030`；C# 无硬编码玩家可见字符串。
 - [x] 文档同步：`docs/TraitTiers.md`、`docs/TraitStatistics.md`（23 个）与本文档已同步。
+- [x] 「被动 Hediff 改为健康面板可见」（玩家拍板，2026-12-30，纯 XML 改动、无需重编 DLL）：移除 stage 的 `<becomeVisible>false</becomeVisible>`（1.7 `HediffStage.becomeVisible` 默认 `true`）。IL 实证：`Hediff.get_Visible` 在私有 `visible` 字段为 false 时回落到 `CurStage.becomeVisible`；`HealthCardUtility.VisibleHediffs` 按 `Hediff.Visible` 过滤（`<VisibleHediffs>b__0` 调用 `Hediff::get_Visible`）；`HediffStatsUtility.SpecialDisplayStats` 把 `capMods` 转为 `StatCategoryDefOf.CapacityEffects` 条目，文本为 `GenText.CapitalizeFirst(capacity.GetLabelFor()) + "+30%"`（中文「意识 +30%」/ 英文「Consciousness +30%」）。该 Hediff 无身体部位 → 落在「病症 - 全身」，与「解语」一致。副作用核查：整体健康度只统计 `Hediff_Injury`（本 Hediff 非伤病，不影响健康度百分比）；`tendable=false`、`everCurableByItem=false`、`priceImpact=false`、`makesAlert=false` 保持不变。
 
 待游戏内实测（尚未运行游戏验证，保持未勾选）：
 
 - [ ] RimWorld 1.7 游戏内验证（需开启 `Miles' Traits`，检查开发者控制台与 `%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log` 无报错/警告）：
   - 角色编辑器可搜索到「英雄气概」（英文模式 `Heroic mettle`），标签为橙色 `#FFA030`，描述不重复列出疼痛休克/崩溃临界绿字（原生属性列表自动显示两项 +15% / -15%）且末尾有「意识 +30%」说明；
   - 健康小人意识面板显示约 `130%`，基础疼痛休克阈值 `80% → 95%`，基础崩溃临界值 `35% → 20%`；
-  - 健康面板身体状态列表中**不出现**「英雄气概」Hediff，无警报图标、不可治疗；悬停「意识」明细总百分比正确；
+  - 健康面板「病症 - 全身」中出现「英雄气概」一行并列出「意识 +30%」，无警报图标、不可治疗；悬停「意识」明细总百分比正确；
   - 失血/疼痛使基础意识下降时，意识按加算提升（基础 60% → 90%）；角色编辑器添加/移除该特性后意识、疼痛休克阈值、崩溃临界值立即正确变化（不残留 +0.3、不重复叠加）；
   - 移除 pawn 的最后一个特性（清空 `allTraits`）时被动 Hediff 也能被移除；
   - 存档并读档后：持有特性者意识仍为 `130%`（不重复叠加、不丢失），未持有特性者不被错误添加；

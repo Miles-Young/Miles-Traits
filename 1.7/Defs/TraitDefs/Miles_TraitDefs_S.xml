@@ -42,7 +42,7 @@
 		</modExtensions>
 	</TraitDef>
 
-	<!-- 英雄气概：意识 +30%（由隐藏被动 Hediff 提供）、疼痛休克阈值 +15%、崩溃临界值 -15% -->
+	<!-- 英雄气概：意识 +30%（由被动 Hediff 提供，常驻显示在健康面板「病症 - 全身」）、疼痛休克阈值 +15%、崩溃临界值 -15% -->
 	<TraitDef>
 		<defName>Miles_S_HeroicMettle</defName>
 		<commonality>0.05</commonality>

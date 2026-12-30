@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 英雄气概：被动意识加成（由 Miles_S_HeroicMettle 特性自动挂载/移除，不在健康面板状态列表中显示） -->
+	<!-- 英雄气概：被动意识加成（由 Miles_S_HeroicMettle 特性自动挂载/移除；常驻显示在健康面板「病症 - 全身」中，并列出「意识 +30%」） -->
 	<HediffDef>
 		<defName>Miles_HeroicMettleConsciousness</defName>
 		<label>英雄气概</label>
@@ -18,7 +18,6 @@
 		<stages>
 			<li>
 				<minSeverity>0</minSeverity>
-				<becomeVisible>false</becomeVisible>
 				<capMods>
 					<li>
 						<capacity>Consciousness</capacity>
