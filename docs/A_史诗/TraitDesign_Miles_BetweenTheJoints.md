@@ -19,8 +19,8 @@
 
 ## 2. 玩家可见效果
 
-- 屠宰速度 `+50%`（`ButcheryFleshSpeed` `statOffsets` `+0.5`）
-- 屠宰效率 `+15%`（`ButcheryFleshEfficiency` `statOffsets` `+0.15`）
+- 屠宰速度 `+65%`（`ButcheryFleshSpeed` `statOffsets` `+0.65`）
+- 屠宰效率 `+13%`（`ButcheryFleshEfficiency` `statOffsets` `+0.13`）
 
 无负面效果，无主动能力，无 C# 行为。
 
@@ -29,7 +29,7 @@
 - `ButcheryFleshSpeed`（继承 `ButcherySpeedBase`：`defaultBaseValue=1`）：生物屠宰配方的 `<workSpeedStat>`。
 - `ButcheryFleshEfficiency`（继承 `ButcheryEfficiencyBase`：`defaultBaseValue=1`、`toStringStyle=PercentZero`）：生物屠宰配方的 `<efficiencyStat>`，决定产肉量（实际产量还与生物体型相关）。
 - **只作用于生物屠宰**（玩家明确确认）：不含机械族拆解速度 `ButcheryMechanoidSpeed` 与机械族拆解效率 `ButcheryMechanoidEfficiency`。
-- **原版 150% 硬上限**：`ButcheryEfficiencyBase` 设有 `<maxValue>1.5</maxValue>`。屠宰效率本身受烹饪技能加成（`0.75 + 0.025/级`：技能 10 级时系数为 1.0，技能 20 级时为 1.25），再叠加本特性的 `+0.15` offset 后，若最终值超过 `1.5`（150%）会被原版截断在 150%。例如烹饪 20 级小人（效率基础系数 1.25）获得 +15% 后约为 140%，不会被截断；若另有其他效率加成使其逼近 150%，超出部分不生效。此为原版属性上限，非本模组额外限制。
+- **原版 150% 硬上限**：`ButcheryEfficiencyBase` 设有 `<maxValue>1.5</maxValue>`。屠宰效率本身受烹饪技能加成（`0.75 + 0.025/级`：技能 10 级时系数为 1.0，技能 20 级时为 1.25），再叠加本特性的 `+0.13` offset 后，若最终值超过 `1.5`（150%）会被原版截断在 150%。例如烹饪 20 级小人（效率基础系数 1.25）获得 +13% 后约为 141%（1.13 × 1.25），不会被截断；若另有其他效率加成使其逼近 150%，超出部分不生效。此为原版属性上限，非本模组额外限制。
 
 ## 4. 实现方式
 
@@ -39,7 +39,7 @@
 ## 5. 兼容性与约束
 
 - 无 `conflictingTraits`、无 `MayRequire`（不依赖 DLC）。
-- 与「屠宰熟手」（`Miles_D_SkilledButcher`）及「灶台熟手」（`Miles_D_StoveHand`）**均不互斥、允许叠加**（玩家确认并存可叠加，灶台熟手保持原样不动）。若三者同时拥有，屠宰速度 offset 合计 `0.05 + 0.25 + 0.5 = 0.8`（+80%）。
+- 与「屠宰熟手」（`Miles_D_SkilledButcher`）及「灶台熟手」（`Miles_D_StoveHand`）**均不互斥、允许叠加**（玩家确认并存可叠加，灶台熟手保持原样不动）。若三者同时拥有，屠宰速度 offset 合计 `0.13 + 0.25 + 0.65 = 1.03`（+103%）。
 - 不做旧存档迁移（新 Def）。
 
 ## 6. 验证
@@ -47,5 +47,5 @@
 - [x] XML 语法解析通过；`<label>` 与 `<description>` 颜色标签配对且正确转义，`label` 内无 XML 子元素；`ButcheryFleshSpeed`、`ButcheryFleshEfficiency` 为 1.7 Core 原生 StatDef。
 - [ ] RimWorld 1.7 游戏内验证：
   - 角色编辑器可搜索到「游刃知节」，且标签显示为紫色（`#B388FF`）而非原样显示 `<color=…>` 字符；英文模式下显示 `Between the joints` 且为紫色；
-  - 属性面板屠宰速度（butchery speed）+50%、屠宰效率（butchery efficiency）+15% 生效，且不超过原版 150% 上限；
+  - 属性面板屠宰速度（butchery speed）+65%、屠宰效率（butchery efficiency）+13% 生效，且不超过原版 150% 上限；
   - 与屠宰熟手/灶台熟手同持时正常叠加。

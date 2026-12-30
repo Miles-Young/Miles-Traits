@@ -9,10 +9,10 @@
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#B388FF&gt;游刃知节&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}对生物的骨骼肌理烂熟于心，刀刃游走于骨节间隙之间，下刀从容不迫，每一刀都恰到好处。\n\n&lt;color=#00FF00&gt; - 屠宰速度 +50%\n - 屠宰效率 +15%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对生物的骨骼肌理烂熟于心，刀刃游走于骨节间隙之间，下刀从容不迫，每一刀都恰到好处。</description>
 				<statOffsets>
-					<ButcheryFleshSpeed>0.5</ButcheryFleshSpeed>
-					<ButcheryFleshEfficiency>0.15</ButcheryFleshEfficiency>
+					<ButcheryFleshSpeed>0.65</ButcheryFleshSpeed>
+					<ButcheryFleshEfficiency>0.13</ButcheryFleshEfficiency>
 				</statOffsets>
 			</li>
 		</degreeDatas>
