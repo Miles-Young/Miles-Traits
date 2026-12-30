@@ -23,27 +23,36 @@
 | 特性 Def | `1.7/Mugirl/Defs/TraitDefs/Miles_TraitDefs_Mugirl.xml` → `Miles_EX_MugirlRuminance` |
 | 被动载体 Hediff | `1.7/Mugirl/Defs/HediffDefs/Miles_HediffDefs_Mugirl.xml` → `Miles_CattleThought` |
 | 英文翻译 | `1.7/Mugirl/Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Mugirl.xml`、`1.7/Mugirl/Languages/English/DefInjected/HediffDefs/Miles_HediffDefs_Mugirl.xml` |
+| 联动基因（Biotech） | `1.7/MugirlBiotech/Defs/GeneDefs/Miles_GeneDefs_Mugirl.xml` → `Miles_MugirlGreatRuminance`（雪牛大寻思） |
+| 基因英文翻译 | `1.7/MugirlBiotech/Languages/English/DefInjected/GeneDef/Miles_GeneDefs_Mugirl.xml` |
+| 基因接入原模组异种型的补丁 | `1.7/MugirlBiotech/Patches/Miles_MugirlGreatRuminance.xml` |
 | 属性明细 Keyed | `Languages/ChineseSimplified/Keyed/Miles_MugirlRuminance.xml`、`Languages/English/Keyed/Miles_MugirlRuminance.xml`（键 `Miles_CattleThought_Companions`） |
 | C# | `Source/Hediff_MugirlRuminance.cs` → `MilesTraits.MilesHediff_CattleThought`、`MilesTraits.HediffComp_CattleThoughtSync`、`MilesTraits.MilesMugirlRuminanceUtility` |
-| 程序集 | `1.7/Assemblies/MilesTraits.dll`（已重编） |
+| 程序集 | `1.7/Assemblies/MilesTraits.dll`（已重编；本次新增基因**无需重编**） |
 
-- **条件加载**：上述 Def / 补丁 / 英文翻译全部位于 `1.7/Mugirl/` 目录，而 `LoadFolders.xml` 中为 `<li IfModActive="HAR.MugirlRace">1.7/Mugirl</li>` —— 雪牛娘模组未启用时这些文件**根本不会被加载**，不留任何报错或残留效果（C# 侧用 `DefDatabase<TraitDef>.GetNamedSilentFail` 兜底，取不到即无效果）。
-- `MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech"`：冥想效力 `MeditationFocusGain` 只在 Royalty/Biotech 存在，缺少这两个 DLC 时特性整体不加载（保证描述与实际行为一致）。
+- **条件加载（两段）**：
+  - `1.7/Mugirl/` —— `<li IfModActive="HAR.MugirlRace">1.7/Mugirl</li>`：特性、被动 Hediff、英文翻译。雪牛娘模组未启用时**根本不会被加载**（C# 侧用 `DefDatabase<TraitDef>.GetNamedSilentFail` 兜底，取不到即无效果）。
+  - `1.7/MugirlBiotech/` —— `<li IfModActiveAll="HAR.MugirlRace,ludeon.rimworld.biotech">1.7/MugirlBiotech</li>`：联动基因、基因英文翻译、接入原模组异种型的补丁。**两个前提都满足时才会加载**，因此补丁执行时 `Mugirl_Xenotype` 必然存在（不会产生 "Patch operation failed" 噪音）。
+- `MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech"`（**Def 元素上的属性形式**）：冥想效力 `MeditationFocusGain` 只在 Royalty/Biotech 存在，缺少这两个 DLC 时特性整体不加载（保证描述与实际行为一致）。
 - 无 `conflictingTraits`、无 `statOffsets`、无 `abilities`、无 Thought/Hediff 载体、无 `skillGains`、无心情副作用。
 
 ## 2. 玩家可见效果
 
 ```xml
-<TraitDef>
+<TraitDef MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">
   <defName>Miles_EX_MugirlRuminance</defName>
   <commonality>0</commonality>
-  <MayRequireAnyOf>Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech</MayRequireAnyOf>
   <degreeDatas>
     <li>
       <label>&lt;color=#FFD700&gt;牛寻思之力&lt;/color&gt;</label>
       <description>（纯背景文案 + 金色【牛寻思】块，见下）</description>
     </li>
   </degreeDatas>
+  <modExtensions>
+    <li Class="MilesTraits.PassiveTraitHediffExtension">
+      <hediff>Miles_CattleThought</hediff>
+    </li>
+  </modExtensions>
 </TraitDef>
 ```
 
@@ -103,8 +112,17 @@
 | 2 | 300% | 1.5 /天 |
 | 3 | 400% | 2.0 /天 |
 
-## 4. 兼容性与风险
+### 3.6 联动基因「雪牛大寻思」（`Miles_MugirlGreatRuminance`）
 
+- **背景（玩家指定）**：雪牛娘的专属特性在原模组里就是**由基因提供**的（对照 `Mugirl_Shooting` → `ShootingAccuracy`、`Mugirl_NobelPrize` → `GreatMemory`），因此本模组的联动也按同一模式补一条基因。
+- **机制**：`Verse.GeneDef` 有 `forcedTraits`（`List<GeneticTraitData>{ TraitDef def; int degree; }`）→ 基因可**强制授予特性**。本基因的 `forcedTraits` 指向 `Miles_EX_MugirlRuminance`，因此携带该基因者**天生带有「牛寻思之力」**特性。
+- **零新增 C#**：`Pawn_GeneTracker` 授予基因时执行 `pawn.story.traits.GainTrait(new Trait(def, degree), suppressConflicts: true)`（并置 `trait.sourceGene = gene`）→ 走 `TraitSet.GainTrait` → `RecacheTraits` → 本模组既有的 `PassiveTraitHediff` 同步器自动挂载被动 Hediff「牛寻思」✓。
+- **接入方式（玩家拍板：所有雪牛娘天生自带）**：用 `PatchOperationAdd` 给原模组的 `Mugirl_Xenotype`（定义在原模组 `1.7/Mods/Biotech/Defs/GoldenRaceBioTitle.xml`）的 `<genes>` 列表**追加**一条 `Miles_MugirlGreatRuminance`（12 → 13 条），原模组文件本身不被修改。补丁只在两个前提都满足（雪牛娘模组 + Biotech）时才加载（`IfModActiveAll` 条件目录），因此执行时 `Mugirl_Xenotype` 必然存在。
+- **基因参数**：`displayCategory = Psychic`、`displayOrderInCategory = 10`、`biostatMet = -2`（相当于好处）、`biostatCpx = 4`（复杂度）；`iconPath = UI/Mugirl_NobelPrize`（复用原模组「雪牛大葱鸣（记忆）」基因的图标；原模组未启用时本基因不加载，因此不会出现坏图）。
+- **玩家拍板**：不另加代价（代价即原生机制——心灵敏感度越高，负面精神效果越痛）；英文名 `mugirl great ruminance`。
+- **兼容性**：需要 Biotech DLC（`MayRequire="Ludeon.RimWorld.Biotech"`，写在 **Def 元素属性**上）；未装 Biotech 时整段 `1.7/MugirlBiotech/` 不加载，雪牛娘仍可由事件/角色编辑器手动获得「牛寻思之力」特性。
+
+## 4. 兼容性与风险
 - **模组依赖**：硬依赖为零 —— `HAR.MugirlRace` 未安装时相关文件不加载；`Royalty`/`Biotech` 缺失时特性不加载。`About.xml` 无需新增 `modDependencies`。
 - **存档兼容**：纯新增 Def（`commonality=0`，不会出现在随机池），旧存档不受影响；被动 Hediff 的 severity 每次由 comp 重算，读档后不会残留旧数值；特性被移除时该 Hediff 会被同步器清除。
 - **叠加**：`PsychicSensitivity` / `MeditationFocusGain` 的加算与其他来源（服装、基因、种族）线性叠加，`PsychicSensitivity` 无上限；`MeditationFocusGain` 无上限（`minValue=0`）。

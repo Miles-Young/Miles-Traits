@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 让所有雪牛娘天生携带「雪牛大寻思」基因：给原模组的 Mugirl_Xenotype 基因表追加一条。
+	     只追加、不改动原模组已有基因；原模组的 Def 文件本身不被修改。
+	     本文件位于 IfModActiveAll="HAR.MugirlRace,ludeon.rimworld.biotech" 条件目录下，
+	     因此只有在两个前提都满足（雪牛娘模组 + Biotech）时才会执行，此时 Mugirl_Xenotype 必然存在。 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/XenotypeDef[defName="Mugirl_Xenotype"]/genes</xpath>
+		<value>
+			<li>Miles_MugirlGreatRuminance</li>
+		</value>
+	</Operation>
+</Patch>

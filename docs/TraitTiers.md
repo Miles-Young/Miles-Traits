@@ -67,6 +67,7 @@
 
 - `1.7/Defs/TraitDefs/`：按档位合并为 `Miles_TraitDefs_D.xml`、`Miles_TraitDefs_C.xml`、`Miles_TraitDefs_B.xml`、`Miles_TraitDefs_A.xml`、`Miles_TraitDefs_S.xml`、`Miles_TraitDefs_EX.xml`、`Miles_TraitDefs_Path.xml`、`Miles_TraitDefs_Anomaly.xml`；每个文件一个 `<Defs>` 根，内含该档位全部 `<TraitDef>`。
 - `1.7/Mugirl/`：**雪牛娘模组（`HAR.MugirlRace`）专属的条件加载目录**（`LoadFolders.xml` → `IfModActive`），内含 `Defs/TraitDefs/Miles_TraitDefs_Mugirl.xml`（牛寻思之力）、`Defs/HediffDefs/Miles_HediffDefs_Mugirl.xml`（被动 Hediff「牛寻思」）、`Languages/English/DefInjected/`（TraitDefs + HediffDefs）；该目录下的文件仅在雪牛娘模组启用时加载。
+- `1.7/MugirlBiotech/`：**雪牛娘模组 + Biotech 双条件**目录（`LoadFolders.xml` → `IfModActiveAll`），内含联动基因「雪牛大寻思」（`Defs/GeneDefs/Miles_GeneDefs_Mugirl.xml`）、基因英文翻译、以及给原模组 `Mugirl_Xenotype` 追加该基因的补丁（`Patches/Miles_MugirlGreatRuminance.xml`）；两个前提都满足时才加载。
 - `Languages/English/DefInjected/TraitDefs/`：同名按档位合并为 8 个文件，键名不变；其他语言目录如有对应文件可按同样方式扩充。
 
 ### 4.2 设计文档目录

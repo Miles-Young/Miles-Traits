@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 雪牛大寻思：雪牛娘专属基因（Biotech）。沿用原模组「基因强制授予特性」的写法
+	     （对照 Mugirl_Shooting → ShootingAccuracy、Mugirl_NobelPrize → GreatMemory），
+	     本基因强制授予「牛寻思之力」特性；特性被授予时，本模组既有的 PassiveTraitHediff
+	     同步器会自动挂载被动 Hediff「牛寻思」，无需额外 C#。
+	     本文件位于 IfModActiveAll="HAR.MugirlRace,ludeon.rimworld.biotech" 条件目录下。 -->
+	<GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Miles_MugirlGreatRuminance</defName>
+		<label>雪牛大寻思</label>
+		<description>雪牛娘的祖辈把「俺寻思」写进了基因：想，便要成真。同伴越多，这份念头叠得越厚，连现实都要顺着拧过去。携带此基因者天生带有「牛寻思之力」特性：同一张地图上每有 1 名同样拥有「牛寻思之力」的殖民者（不含自身），心灵敏感度 +100%、冥想效力 +50%。</description>
+		<iconPath>UI/Mugirl_NobelPrize</iconPath>
+		<displayCategory>Psychic</displayCategory>
+		<displayOrderInCategory>10</displayOrderInCategory>
+		<forcedTraits>
+			<li>
+				<def>Miles_EX_MugirlRuminance</def>
+			</li>
+		</forcedTraits>
+		<biostatMet>-2</biostatMet>
+		<biostatCpx>4</biostatCpx>
+	</GeneDef>
+</Defs>
