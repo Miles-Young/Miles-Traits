@@ -48,10 +48,11 @@
 ```
 
 - 中文描述：
-  `{PAWN_nameDef}生来便有一副善于沉思的心肠：同伴在旁低头寻思时，自己的心绪也会随之共振。同伴越多，那份澄明而玄妙的状态便越发深厚。\n\n<color=#FFD700>【牛寻思】\n同一张地图上每有 1 名同样拥有「牛寻思之力」的殖民者（不含自身），心灵敏感度 +100%、冥想效力 +50%。</color>`
+  `{PAWN_nameDef}生来便有一副善于沉思的心肠：身边的牛寻思越多，这份「俺寻思」便越容易成真。念头叠成信念，信念一足，现实自会顺着这份念头拧过去——别问原理，问就是寻思到位了。\n\n<color=#FFD700>【牛寻思】\n同一张地图上每有 1 名同样拥有「牛寻思之力」的殖民者（不含自身），心灵敏感度 +100%、冥想效力 +50%。</color>`
 - 英文 label：`&lt;color=#FFD700&gt;mugirl ruminance&lt;/color&gt;`
 - 英文描述（`Miles_EX_MugirlRuminance.degreeDatas.0.description`）：
-  `{PAWN_nameDef} has a mind that readily turns to musing: when kindred spirits nearby ponder in their own way, {PAWN_possessive} thoughts resonate with theirs. The more of them share the map, the deeper that strange clarity settles in.\n\n<color=#FFD700>Mugirl ruminance:\nFor each colonist on the same map who also carries "mugirl ruminance" (not counting {PAWN_pronoun}), psychic sensitivity +100% and meditation psyfocus gain +50%.</color>`
+  `{PAWN_nameDef} has a mind that readily turns to musing: the more kindred spirits share the map, the more their shared conviction bends reality. Don't ask how it works — think it hard enough, and it holds.\n\n<color=#FFD700>Mugirl ruminance:\nFor each colonist on the same map who also carries "mugirl ruminance" (not counting {PAWN_pronoun}), psychic sensitivity +100% and meditation psyfocus gain +50%.</color>`
+- **文案梗来源（玩家指定）**：借用中文互联网「俺寻思之力」梗（源自《战锤40K》兽人 WAAAGH! 集体灵能场：兽人集体相信某事能成，现实就向那个方向扭曲）。设定气质为「别问原理，问就是信念到位了」，与机制「同伴越多 → 念越强 → 现实越让路」完全对应；机制描述与数值一字未改。
 - **描述约定**：EX 档沿用「背景叙事 + 金色被动说明块」写法；本特性没有任何 `statOffsets`，因此特性提示中不会出现任何绿字（加成全部来自 `StatPart`，在属性面板的「心灵敏感度 / 冥想效力」条目中体现，并在属性明细里附「牛寻思（N 名同伴）」说明行）。
 - 属性明细 Keyed：中文 `牛寻思 ({0} 名同伴): {1}`、英文 `Mugirl ruminance ({0} companions): {1}`。
 

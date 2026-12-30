@@ -11,7 +11,7 @@
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#FFD700&gt;牛寻思之力&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}生来便有一副善于沉思的心肠：同伴在旁低头寻思时，自己的心绪也会随之共振。同伴越多，那份澄明而玄妙的状态便越发深厚。\n\n&lt;color=#FFD700&gt;【牛寻思】\n同一张地图上每有 1 名同样拥有「牛寻思之力」的殖民者（不含自身），心灵敏感度 +100%、冥想效力 +50%。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}生来便有一副善于沉思的心肠：身边的牛寻思越多，这份「俺寻思」便越容易成真。念头叠成信念，信念一足，现实自会顺着这份念头拧过去——别问原理，问就是寻思到位了。\n\n&lt;color=#FFD700&gt;【牛寻思】\n同一张地图上每有 1 名同样拥有「牛寻思之力」的殖民者（不含自身），心灵敏感度 +100%、冥想效力 +50%。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>

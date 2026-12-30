@@ -7,7 +7,7 @@
 	<HediffDef MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">
 		<defName>Miles_CattleThought</defName>
 		<label>牛寻思</label>
-		<description>与同图持有「牛寻思之力」的同伴心意相连：每 1 名同伴使心灵敏感度 +100%、冥想效力 +50%。</description>
+		<description>牛寻思的念头彼此叠加：同图每有 1 名同样持有「牛寻思之力」的同伴，便使心灵敏感度 +100%、冥想效力 +50%。</description>
 		<hediffClass>MilesTraits.MilesHediff_CattleThought</hediffClass>
 		<initialSeverity>0</initialSeverity>
 		<minSeverity>0</minSeverity>
