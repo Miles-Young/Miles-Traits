@@ -44,6 +44,17 @@ namespace MilesTraits
 	{
 		private static readonly Color MoteColor = new Color(1f, 0.84f, 0f);
 
+		// Job defs that can produce items through the shared plant-work yield branch:
+		//   - Harvest / HarvestDesignated    : harvesting crops and wild plants
+		//   - CutPlant / CutPlantDesignated  : felling trees (cutting grass yields nothing, so it never triggers)
+		private static bool IsHarvestOrCutJob(JobDef def)
+		{
+			return def == JobDefOf.Harvest
+				|| def == JobDefOf.HarvestDesignated
+				|| def == JobDefOf.CutPlant
+				|| def == JobDefOf.CutPlantDesignated;
+		}
+
 		// Positional binding (__0 = pawn, __1 = harvested thing) avoids coupling to parameter names.
 		private static void Postfix(Pawn __0, Thing __1)
 		{
@@ -52,9 +63,10 @@ namespace MilesTraits
 			if (pawn == null || harvestThing == null || pawn.Dead || pawn.story == null || pawn.story.traits == null)
 				return;
 
-			// Only Harvest / HarvestDesignated jobs; CutPlant (wood cutting / grass cutting) never triggers.
+			// Harvest and cut jobs both run through the shared plant-work yield branch, so a felled
+			// tree reaches Notify_PlantHarvested exactly like a harvested crop does.
 			Job job = pawn.CurJob;
-			if (job == null || (job.def != JobDefOf.Harvest && job.def != JobDefOf.HarvestDesignated))
+			if (job == null || !IsHarvestOrCutJob(job.def))
 				return;
 
 			TraitDef traitDef = MilesBountifulHandDefs.Trait;

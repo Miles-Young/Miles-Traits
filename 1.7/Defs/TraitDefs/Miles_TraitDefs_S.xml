@@ -82,14 +82,14 @@
 		</degreeDatas>
 	</TraitDef>
 
-	<!-- 丰饶之手：植物收获效率 +35%（原生 DrugHarvestYield 与木材产量亦原生乘算此属性，150% 封顶）、种植速度 +27%（原生乘算全局工作速度，亦加速收获/砍伐工时）、全局工作速度 +10%；被动「丰饶」仅收获工作成功产出时 13% 概率额外掉 1 个同款物品 -->
+	<!-- 丰饶之手：植物收获效率 +35%（原生 DrugHarvestYield 与木材产量亦原生乘算此属性，150% 封顶）、种植速度 +27%（原生乘算全局工作速度，亦加速收获/砍伐工时）、全局工作速度 +10%；被动「丰饶」在收获（Harvest/HarvestDesignated）与砍伐（CutPlant/CutPlantDesignated）工作成功产出时 13% 概率额外掉 1 个同款物品 -->
 	<TraitDef>
 		<defName>Miles_S_BountifulHand</defName>
 		<commonality>0.05</commonality>
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#FFA030&gt;丰饶之手&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}的双手仿佛蒙受大地的赐福，指尖拂过之处禾苗茁壮，做起农活来干净利落、事半功倍。田垄之间总是硕果累累，收获时节更是常常能捧出意想不到的额外惊喜。\n\n&lt;color=#FFD700&gt;【丰饶】\n每次收获作物成功产出时，有 13% 概率额外产出 1 份同款作物。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的双手仿佛蒙受大地的赐福，指尖拂过之处禾苗茁壮，做起农活来干净利落、事半功倍。田垄之间总是硕果累累，收获时节更是常常能捧出意想不到的额外惊喜。\n\n&lt;color=#FFD700&gt;【丰饶】\n每次收获作物或砍伐树木成功产出时，有 13% 概率额外产出 1 份同款产物。&lt;/color&gt;</description>
 				<statOffsets>
 					<PlantHarvestYield>0.35</PlantHarvestYield>
 					<PlantWorkSpeed>0.27</PlantWorkSpeed>

@@ -50,10 +50,10 @@
 ```
 
 - 中文描述（XML 内换行写作字面 `\n`，`<color>` 转义为 `&lt;color=...&gt;`）：
-  `{PAWN_nameDef}的双手仿佛蒙受大地的赐福，指尖拂过之处禾苗茁壮，做起农活来干净利落、事半功倍。田垄之间总是硕果累累，收获时节更是常常能捧出意想不到的额外惊喜。\n\n<color=#FFD700>【丰饶】\n每次收获作物成功产出时，有 13% 概率额外产出 1 份同款作物。</color>`
+  `{PAWN_nameDef}的双手仿佛蒙受大地的赐福，指尖拂过之处禾苗茁壮，做起农活来干净利落、事半功倍。田垄之间总是硕果累累，收获时节更是常常能捧出意想不到的额外惊喜。\n\n<color=#FFD700>【丰饶】\n每次收获作物或砍伐树木成功产出时，有 13% 概率额外产出 1 份同款产物。</color>`
 - 英文 label：`&lt;color=#FFA030&gt;bountiful hand&lt;/color&gt;`
 - 英文描述（`Miles_S_BountifulHand.degreeDatas.0.description`）：
-  `{PAWN_nameDef}'s hands seem blessed by the land itself: seedlings thrive wherever {PAWN_possessive} fingers brush past, and farm work flows swift and sure. {PAWN_possessive} fields always seem heavy with bounty, and come harvest time {PAWN_pronoun} often unearths an unexpected extra share.\n\n<color=#FFD700>Bounty:\nEach successful crop harvest has a 13% chance to yield 1 extra unit of the same crop.</color>`
+  `{PAWN_nameDef}'s hands seem blessed by the land itself: seedlings thrive wherever {PAWN_possessive} fingers brush past, and farm work flows swift and sure. {PAWN_possessive} fields always seem heavy with bounty, and come harvest time {PAWN_pronoun} often unearths an unexpected extra share.\n\n<color=#FFD700>Bounty:\nEach successful harvest or tree felling has a 13% chance to yield 1 extra unit of the same product.</color>`
 - **描述约定**：遵循 S 档惯例（`docs/TraitTiers.md`），3 项 `statOffsets` 只写背景文案、不手写绿字（由特性提示原生属性列表自动列出）；「丰饶」作为金色 `#FFD700` 被动说明块保留（中文标题 `【丰饶】`，英文块标题 `Bounty:`）。
 - **飘字 Keyed**：键 `Miles_BountifulHand_ExtraYield`（中文 `丰饶 +{0}`、英文 `Bounty +{0}`），文件位于 `Languages/ChineseSimplified/Keyed/Miles_BountifulHand.xml` 与 `Languages/English/Keyed/Miles_BountifulHand.xml`。
 
@@ -100,9 +100,12 @@
   - `Plant.YieldNow()`（无参）：虽只在成功分支（`IL_0152`）被调用，但拿不到收获者 `pawn`（且 `MinifiedTree.Destroy` 也调用它）；排除。
   - `<MakeNewToils>b__1` / `<MakeNewToils>d__11`：编译器生成的闭包/迭代器状态机名称，跨版本/编译器变动脆弱；排除。
   - **`QuestManager.Notify_PlantHarvested(Pawn, Thing)`（选用）**：`RimWorld.QuestManager` 的非静态实例 `void` 方法，参数为 `(Verse.Pawn, Verse.Thing)`；全 `Assembly-CSharp.dll` 扫描确认唯一外部调用点就是上述收获成功且 `num > 0` 分支（原版方法内部遍历任务调 `Quest.Notify_PlantHarvested` → `QuestPart_PlantsHarvested`）。Postfix 在 `TryPlaceThing` 前后均不干涉原物品 `__1`（原物品 `__1` 的生成与放置完全由原版完成）。
+- **为什么挂载点同时覆盖砍树（2026-12-30 玩家要求新增）**：1.7 的 `JobDriver_PlantWork`（`JobDriver_PlantHarvest` / `JobDriver_PlantCut` 共同继承）把**产出结算放在同一个工作完成委托**里（`<>c__DisplayClass11_0`）：`plant.def.plant.harvestedThingDef == null` → 直接跳过产出；否则按 `PlantHarvestYield`（药物作物走 `DrugHarvestYield`）结算 → `YieldNow()` → `num > 0` → `MakeThing` → `Find.QuestManager.Notify_PlantHarvested(pawn, stack)`。树木（Core `TreeBase`：`harvestedThingDef = WoodLog`、`harvestFailable = false`、`harvestYield` 25~60、`harvestMinGrowth = 0.40`）**走的是同一条分支**，所以砍倒一棵树时原版同样会调用 `Notify_PlantHarvested` —— 只需把 Postfix 的 job 过滤从"仅 Harvest/HarvestDesignated"放宽到"Harvest/HarvestDesignated/CutPlant/CutPlantDesignated"即可，无需新补丁点。
+  - 边界：割草等 `harvestedThingDef` 为 null 的植物不产出 → 原版不会调用 notify → 【丰饶】天然不触发；烧毁的树（`BurnedTree`，WoodLog×4）会触发；**压缩树（MinifiedTree）拆解走 `MinifiedTree.Destroy` 自己掉木头、不经过 notify → 不触发**（要支持需另加补丁点，未做）；砍树时额外掉落的是 1 份 `WoodLog`（与"额外 1 份同款物品"规则一致）。
+
 - **触发过滤顺序（Postfix 内部）**：
   1. `pawn` / `harvestThing` 非空，`!pawn.Dead`，`pawn.story?.traits` 非空；
-  2. 当前工作 `pawn.CurJob` 非空，且 `job.def == JobDefOf.Harvest || job.def == JobDefOf.HarvestDesignated`（Core `JobDefOf` 字段已核实存在；排除 `CutPlant` / `CutPlantDesignated`）；
+  2. 当前工作 `pawn.CurJob` 非空，且 `job.def` 属于 **收获或砍伐**：`JobDefOf.Harvest` / `JobDefOf.HarvestDesignated`（收获作物与野生植物）/ `JobDefOf.CutPlant` / `JobDefOf.CutPlantDesignated`（砍伐树木、割草）；
   3. `pawn.story.traits.HasTrait(traitDef)`：1.7 `TraitSet.HasTrait(TraitDef)` IL 已核实内部检查 `Trait.get_Suppressed`（被压制特性返回 `false`），故特性被压制时【丰饶】与三项 `statOffsets` 同步失效；
   4. 读取 `ext = traitDef.GetModExtension<BountifulHandExtension>()`，要求 `ext != null && ext.chance > 0f && ext.extraCount > 0`；`pawn.Map` 非空；
   5. `Rand.Chance(ext.chance)`（13%）判定通过；
@@ -137,6 +140,7 @@
   - 种植 8 级、满操作视觉、全亮处角色（无其他修正时）：植物收获效率 `135%`、种植速度约 `139.7%`（`1.27 × 1.1`）、全局工作速度 `110%`；种植 20 级时收获效率封顶 `150%`；
   - 种植水稻/玉米/土豆，观察收获速度、产量约为原来的 1.35 倍（随机取整）；烟叶/精神叶等药物作物产量同步提升，砍树木材产量亦受 `PlantHarvestYield` 提升；
   - 开发者模式触发「收获」工作（含标记野生植物收获 `HarvestDesignated`）：多次收获可观察到偶发额外掉落 `1` 个同款作物（`stackCount=1`）并跳出金色 `丰饶 +1` 飘字；英文语言下显示 `Bounty +1`；
-  - 收获失败（低种植技能或开发者强制）、枯病/零产量植株、`CutPlant` 砍树/割草工作时确认【丰饶】不触发；
+  - 收获失败（低种植技能或开发者强制）、枯病/零产量植株时确认【丰饶】不触发；
+  - `CutPlant` 砍倒树木时确认【丰饶】**会**触发（13% 概率额外掉 1 份 `WoodLog` 并显示「丰饶 +1」）；割草等无产出作业确认【丰饶】不触发；
   - 用特性压制手段（如相关 DLC/工具）压制「丰饶之手」后，确认三项属性修正与【丰饶】额外产出同时失效；
   - 确认「收获作物」任务计数与角色收获统计不会因额外 1 个物品而重复增加。
