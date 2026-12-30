@@ -153,11 +153,18 @@
   - 连带后果：HediffDef 被跳过 → `Miles_CattleThought` 不存在 → 特性里 `<hediff>Miles_CattleThought</hediff>` 交叉引用失败（`Could not resolve cross-reference`）→ `PassiveTraitHediffExtension.hediff` 为 null → `PassiveTraitHediff.cs` 的 `EnsureCache()` 跳过该配对 → **被动 Hediff 从未挂载**（健康面板没有「牛寻思」行、加成完全不生效）。修复后三处均正常。
   - 附带：新增 `HediffComp.Notify_Spawned` 覆写，小人落地地图时立刻重算同伴数，不必等下一个同步 tick。
 
-### 待游戏内实测（按玩家要求本次未运行游戏，保持未勾选）
+### 游戏内实测结果（2026-12-30，玩家确认）
+
+- [x] **Def 加载零报错**：最新 `Player.log`（22:37 那次运行）里没有任何本模组的报错 —— 无 `doesn't correspond to any field`、无 `Could not resolve cross-reference`、无 `Patch operation failed`（日志里剩余 58 条 ERROR 全部来自其他模组：`wowgag.wpp` 的 `StatWorker.GetValue` 缓存补丁与门/job 冲突、`Could not find player faction`）。
+- [x] **联动基因「雪牛大寻思」出现在基因列表中**（玩家确认）。
+- [x] **雪牛娘天生自带「牛寻思之力」特性**（玩家确认）。
+- [x] **健康面板「病症 - 全身」中出现「牛寻思」这一行**（玩家确认）—— 证明基因强制授予特性后，`TraitSet.GainTrait` → `RecacheTraits` → 本模组 `PassiveTraitHediff` 同步器确实挂上了被动 Hediff。
+
+### 待游戏内实测（其余项，玩家确认后逐条勾选）
 
 - [ ] 启用雪牛娘模组 + `Miles' Traits`，检查开发者控制台与 `Player.log` 无报错/警告（尤其无补丁失败、无未知 StatDef、无 DefInjected 报错）：
-  - 角色编辑器可搜索到金色「牛寻思之力」（英文 `mugirl ruminance`），描述含金色【牛寻思】块；
-  - 健康面板「病症 - 全身」中出现「牛寻思」一行，行内绿字显示当前实际加成（如 1 名同伴时「心灵敏感度 +200%」「冥想效力 +100% /天」），悬停该行显示「同图同伴：N 名」；
+  - [x] 角色编辑器可搜索到金色「牛寻思之力」（英文 `mugirl ruminance`），描述含金色【牛寻思】块；
+  - [ ] 健康面板「病症 - 全身」中出现「牛寻思」一行（**已确认出现**），行内绿字显示当前实际加成（如 1 名同伴时「心灵敏感度 +200%」「冥想效力 +100% /天」），悬停该行显示「同图同伴：N 名」；
   - 只有 1 名持有者时：其心灵敏感度 200%、冥想效力 1.0 /天；再加入第 2 名持有者后，双方在 0.5 s 内变为 300%、1.5 /天；
   - 持有者离开该地图（或死亡）后，另一人的加成立即回到 200%、1.0 /天；
   - 没有同伴时该行仍在但无绿字（severity 0）；
