@@ -21,10 +21,10 @@
 | 用途 | 路径 |
 |---|---|
 | 特性 Def | `1.7/Mugirl/Defs/TraitDefs/Miles_TraitDefs_Mugirl.xml` → `Miles_EX_MugirlRuminance` |
-| Core 补丁（追加 `StatPart`） | `1.7/Mugirl/Patches/Miles_MugirlRuminance.xml` |
-| 英文翻译 | `1.7/Mugirl/Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Mugirl.xml` |
-| 属性明细 Keyed | `Languages/ChineseSimplified/Keyed/Miles_MugirlRuminance.xml`、`Languages/English/Keyed/Miles_MugirlRuminance.xml`（键 `Miles_StatsReport_MugirlRuminance`） |
-| C# | `Source/StatPart_MugirlRuminance.cs` → `MilesTraits.StatPart_MugirlRuminance` |
+| 被动载体 Hediff | `1.7/Mugirl/Defs/HediffDefs/Miles_HediffDefs_Mugirl.xml` → `Miles_CattleThought` |
+| 英文翻译 | `1.7/Mugirl/Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Mugirl.xml`、`1.7/Mugirl/Languages/English/DefInjected/HediffDefs/Miles_HediffDefs_Mugirl.xml` |
+| 属性明细 Keyed | `Languages/ChineseSimplified/Keyed/Miles_MugirlRuminance.xml`、`Languages/English/Keyed/Miles_MugirlRuminance.xml`（键 `Miles_CattleThought_Companions`） |
+| C# | `Source/Hediff_MugirlRuminance.cs` → `MilesTraits.MilesHediff_CattleThought`、`MilesTraits.HediffComp_CattleThoughtSync`、`MilesTraits.MilesMugirlRuminanceUtility` |
 | 程序集 | `1.7/Assemblies/MilesTraits.dll`（已重编） |
 
 - **条件加载**：上述 Def / 补丁 / 英文翻译全部位于 `1.7/Mugirl/` 目录，而 `LoadFolders.xml` 中为 `<li IfModActive="HAR.MugirlRace">1.7/Mugirl</li>` —— 雪牛娘模组未启用时这些文件**根本不会被加载**，不留任何报错或残留效果（C# 侧用 `DefDatabase<TraitDef>.GetNamedSilentFail` 兜底，取不到即无效果）。
@@ -69,22 +69,29 @@
 
 ### 3.2 加成为什么不能写 `statOffsets`
 
-人数是动态的（同伴会增减、会跨地图），`TraitDef.statOffsets` / `TraitDegreeData.statOffsets` 是静态值，无法表达「每有一名同伴就多一份」。因此采用本模组「血战·浴血」已验证过的同款做法：**自定义 `StatPart` + XML 补丁把 `StatPart` 挂到 Core StatDef 的 `parts` 上**。
+人数是动态的（同伴会增减、会跨地图），`TraitDef.statOffsets` / `TraitDegreeData.statOffsets` 是静态值，无法表达「每有一名同伴就多一份」。
 
-### 3.3 挂载点与结算顺序
+**最终采用「可见被动 Hediff」承载（玩家要求像「解语」一样常驻显示在健康面板）**：Hediff 的 `severity` 就是同伴人数，stage 的 `statOffsets` 由原生 `multiplyStatChangesBySeverity` 按 severity 线性缩放 —— 这样**数值与显示只有一个来源**，不需要再向 Core StatDef 挂 `StatPart`，也不用打补丁。
 
-- 补丁 `1.7/Mugirl/Patches/Miles_MugirlRuminance.xml` 用两条 `PatchOperationAdd` 把 `MilesTraits.StatPart_MugirlRuminance` 分别挂到 `PsychicSensitivity` 与 `MeditationFocusGain` 上，参数 `perUnitOffset` 分别为 `1` 与 `0.5`：
-  - `PsychicSensitivity`：Core 定义中**已有** `<parts>`（`StatPart_GearStatOffset` / `StatPart_GearStatFactor` / `StatPart_SightPsychicSensitivityOffset` / `StatPart_BlindPsychicSensitivityOffset`），故 xpath 为 `/Defs/StatDef[defName="PsychicSensitivity"]/parts`，`<value>` 直接是一条 `<li>`（追加到列表末尾）。
-  - `MeditationFocusGain`：Core 定义中**没有** `<parts>` 元素（子节点只有 defName/label/description/category/defaultBaseValue/minValue/showOn*/displayPriorityInCategory/showIfModsLoadedAny），若仍以 `.../parts` 为 xpath 会匹配不到节点并导致 `PatchOperation failed` 报错；因此该条改为 xpath `/Defs/StatDef[defName="MeditationFocusGain"]`，`<value>` 为整段 `<parts><li …/></parts>`，整段挂到 StatDef 下。
-  - `PatchOperationAdd.ApplyWorker` 用 `xml.SelectNodes(xpath)` 在 **XmlDocument** 上求值（故 `/Defs/...` 与 `//...` 两种写法均可），匹配不到任何节点时该次操作返回 false，只有在**所有文件都没匹配上**时 `PatchOperation.Complete` 才会打出失败日志。已用离线脚本对 `Data/Core/Defs/Stats/Stats_Pawns_General.xml` 模拟执行本补丁：两条 xpath 各命中 1 个节点，结果为 `PsychicSensitivity.parts` 5 条（含本 `StatPart`）、`MeditationFocusGain` 新增 `parts` 且含本 `StatPart`。
-- 1.7 `StatWorker.FinalizeValue` 顺序（IL 实证）：先遍历 `stat.parts` 调用 `part.TransformValue(req, ref val)` → 再走 `postProcessCurve` / `postProcessStatFactors` → 最后 `Mathf.Clamp(val, stat.minValue, stat.maxValue)`。因此**加算发生在数值钳制之前**，不会被 `minValue` 截断；两个目标 StatDef 都没有 `postProcessStatFactors`，不存在二次乘算。
-- 缓存：`StatWorker.GetValue(thing, applyPostProcess, cacheStaleAfterTicks = -1)` 在 `cacheStaleAfterTicks == -1` 时**不读也不写**临时缓存，而小人属性面板与 `GetStatValue` 默认走的正是这条路径，因此同伴增减会**即时**反映到属性值与说明行（与「浴血」同一结论）。
+### 3.3 载体 Hediff 与结算路径（1.7 IL 实证）
+
+- `HediffDef` `Miles_CattleThought`：`hediffClass = MilesTraits.MilesHediff_CattleThought`（继承 `HediffWithComps`），`initialSeverity=0`、`minSeverity=0`、`maxSeverity=100`；stage 0：`statOffsets` = `PsychicSensitivity 1` + `MeditationFocusGain 0.5`，`multiplyStatChangesBySeverity=true`。
+- **实际属性加成走 Hediff 通路**：`StatWorker.GetValueUnfinalized` 中遍历 `pawn.health.hediffSet.hediffs`，对每个 hediff 取 `CurStage` 并累加 `HediffStatsUtility.GetStatOffsetForSeverity(stat, curStage, pawn, hediff.Severity)`；该函数在 `stage.multiplyStatChangesBySeverity` 为真时把 offset 乘以 severity —— 因此最终加成 = `1.0 × N` / `0.5 × N` ✓。
+- **显示同理**：健康面板该行的绿字来自 `HediffStatsUtility.SpecialDisplayStats(stage, instance)`，同样按当前 severity 缩放，所以面板上直接显示「心灵敏感度 +200%」「冥想效力 +100% /天」这类**当前实际值**，而不是每单位数值。
+- **severity 的维护**（`HediffComp_CattleThoughtSync`）：
+  - `CompPostMake()`：Hediff 刚创建时 `pawn` 已就绪（`HediffMaker.MakeHediff` 先赋 `obj.pawn` 再 `PostMake()`），此��立即把 severity 设为当前同伴数，**首次即正确**；
+  - `CompPostTick(ref float severityAdjustment)`：每 30 tick（0.5 s）重算一次同伴数，若与当前 severity 不同则通过 `severityAdjustment` 调整 —— 1.7 `HediffWithComps.PostTick()` 在所有 comp 跑完后统一 `Severity += severityAdjustment`（IL 实证），故加减只走原生通道，属性缓存随之失效；
+  - `CompTipStringExtra`：悬停该行时追加「同图同伴：N 名同样拥有「牛寻思之力」的殖民者」（Keyed `Miles_CattleThought_Companions`）。
+- **severity 为 0 时不被移除**：`Hediff.ShouldRemove` 在 1.7 是 `virtual`（`Severity <= 0f`），本 Hediff 覆写为 `false`；`Pawn_HealthTracker.HealthTick()` 每 tick 清理 `ShouldRemove` 的 hediff，覆写后本 Hediff 可在 0 名同伴时保留（面板仍显示该行，无绿字），等同伴出现后再由 comp 拉高 severity。特性被移除时由本模组既有的 `PassiveTraitHediff.cs` 同步器摘除该 Hediff。
+- **挂载与移除**：特性用 `modExtensions` 的 `PassiveTraitHediffExtension` 声明 `<hediff>Miles_CattleThought</hediff>`，复用既有的「有特性则挂载、无特性则移除」同步器（`TraitSet.RecacheTraits` / `Pawn.ExposeData` / Character Editor 三处钩子），无需新增 Harmony Patch 类。
+- `initialSeverity=0` 不影响挂载：`Hediff.PostMake()` 只是 `Severity = Mathf.Max(Severity, def.initialSeverity)`，`HediffSet.AddDirect` 不检查 severity 是否为 0。
 
 ### 3.4 计数口径
 
 - 计数源：1.7 的 `Map` 已把小人列表收进 `Map.mapPawns`（`MapPawns.FreeColonists` = `FreeHumanlikesOfFaction(Faction.OfPlayer)`），1.7 不再有 `Map.listerColonists`。
 - 口径：取 `map.mapPawns.FreeColonists`（该地图上的玩家派系**自由殖民者**），过滤掉死亡者与**自身**，再按 `HasTrait(Miles_EX_MugirlRuminance)` 计数。囚犯与访客不计入。
 - 自身不算（玩家原始设定），故 1 人持有时加成来自「另外的持有者」。
+- 特性被压制时 `TraitSet.HasTrait` 返回 false，被动即时失效（同时该 Hediff 会被同步器摘除）。
 
 ### 3.5 数值示例（雪牛娘自身种族加成之外）
 
@@ -98,10 +105,10 @@
 ## 4. 兼容性与风险
 
 - **模组依赖**：硬依赖为零 —— `HAR.MugirlRace` 未安装时相关文件不加载；`Royalty`/`Biotech` 缺失时特性不加载。`About.xml` 无需新增 `modDependencies`。
-- **存档兼容**：纯新增 Def（`commonality=0`，不会出现在随机池），旧存档不受影响；`StatPart` 无自身存档状态（每次读属性时按当前人数重算），不会出现「读档后残留旧数值」。
-- **叠加**：`PsychicSensitivity` / `MeditationFocusGain` 的加算与其他来源（服装、基因、种族）线性叠加，`PsychicSensitivity` 无上限；`MeditationFocusGain` 无上限（`minValue=0`）。其他模组若也 patch 同一 `parts` 列表，双方 `StatPart` 依次执行，互不干扰。
-- **性能**：`StatPart` 对**不持有本特性**的小人是一次空引用判断后立即返回；只有持有者才会遍历同图殖民者列表（通常个位数到十几人），且默认路径不走缓存。
-- **压制**：特性被压制（`Trait.Suppressed`）时 `TraitSet.HasTrait` 返回 false，被动立即失效。
+- **存档兼容**：纯新增 Def（`commonality=0`，不会出现在随机池），旧存档不受影响；被动 Hediff 的 severity 每次由 comp 重算，读档后不会残留旧数值；特性被移除时该 Hediff 会被同步器清除。
+- **叠加**：`PsychicSensitivity` / `MeditationFocusGain` 的加算与其他来源（服装、基因、种族）线性叠加，`PsychicSensitivity` 无上限；`MeditationFocusGain` 无上限（`minValue=0`）。
+- **性能**：只有持有本特性的少数小人才有该 Hediff；comp 每 30 tick 重算一次同伴数，遍历同图自由殖民者列表（通常个位数到十几人）。
+- **压制**：特性被压制（`Trait.Suppressed`）时 `TraitSet.HasTrait` 返回 false，被动即时失效（同步器同时摘除该 Hediff）。
 - **文件保护**：未触碰既有 `Miles_TraitDefs_EX.xml`、`LoadFolders.xml` 既有条目、雪牛娘模组本身任何文件；雪牛娘模组的 Def 一律只读参考，不做修改。
 
 ## 5. 验证计划与结果
@@ -109,19 +116,27 @@
 ### 已完成的离线验证（2026-12-30）
 
 - [x] 雪牛娘模组核查（`D:\SteamLibrary\steamapps\workshop\content\294100\3578882219`）：`About.xml` 的 `packageId = HAR.MugirlRace`；种族 Def `defName = Mugirl`，`<statBases>` 含 `PsychicSensitivity 1`（注释「心灵敏感度」）；`LoadFolders.xml` 使用 `IfModActive` 条件目录机制。
-- [x] 1.7 `Assembly-CSharp.dll` IL/元数据核查：`Verse.Hediff`/`StatWorker` 的 `FinalizeValue` 中 `parts` → `TransformValue` → 钳制的先后顺序；`StatWorker.GetValue` 的 `cacheStaleAfterTicks == -1` 不缓存分支；`Verse.MapPawns.FreeColonists` / `Map.mapPawns` 成员；`StatPart.TransformValue(StatRequest, ref float)` 与 `ExplanationPart(StatRequest)` 签名；`TraitSet.HasTrait` 对 `Suppressed` 的处理。
-- [x] Core XML 核查：`PsychicSensitivity`（base 1、无上限、`PercentZero`）、`MeditationFocusGain`（base 0.5/天、`MayRequireAnyOf` Royalty/Biotech、`showIfModsLoadedAny` Biotech）。
-- [x] C# 离线编译通过：NuGet `Microsoft.NETCore.App.Ref` 10.0.0（`ref\net10.0`，167 个引用程序集）+ RimWorld 根目录 `Assembly-CSharp.dll`/`UnityStubs.dll`/`Waylith.dll`/`Waylith.UnityCompat.dll` + workshop `2009463077/1.7/Assemblies/0Harmony.dll`，SDK 6.0.424 的 `csc.dll`（`/nostdlib+ /target:library /optimize+ /langversion:10.0 /nullable:disable`），退出码 `0`，仅 `CS1701`（0Harmony 的 `System.Runtime` 8.0→10.0）警告；输出部署到 `1.7/Assemblies/MilesTraits.dll`（30208 字节）。
-- [x] 新 DLL 元数据核验：`MilesTraits.StatPart_MugirlRuminance` 存在，且既有类型（`StatPart_BathInBlood`、`PassiveTraitHediffExtension`、`Patch_BountifulHand`、`CompAbilityEffect_*` 等）全部保留，无类型丢失。
+- [x] 1.7 `Assembly-CSharp.dll` IL/元数据核查：
+  - `StatWorker.GetValueUnfinalized` 遍历 `pawn.health.hediffSet.hediffs` 并累加 `HediffStatsUtility.GetStatOffsetForSeverity(stat, curStage, pawn, hediff.Severity)`（即 Hediff 的 `statOffsets` 走原生属性管线，且受 `multiplyStatChangesBySeverity` 影响）；
+  - `HediffStatsUtility.GetStatOffsetForSeverity` / `SpecialDisplayStats` 的 severity 缩放与绿字生成；
+  - `Verse.Hediff`：`ShouldRemove` 为 `virtual`（`Severity <= 0f`）、`Severity` setter 只做 `Mathf.Clamp(value, def.minSeverity, def.maxSeverity)`、`PostMake()` 执行 `Severity = Mathf.Max(Severity, def.initialSeverity)`；
+  - `Verse.HediffWithComps`：`PostTick()` 调用各 comp 的 `CompPostTick(ref severityAdjustment)` 并在最后统一应用 `severityAdjustment`；`Notify_Spawned()` → comp 的 `Notify_Spawned()`；`PostMake()` → comp 的 `CompPostMake()`；
+  - `Verse.Pawn_HealthTracker`：`HealthTick()` 每 tick 调 `Tick()`/`PostTick()` 并清理 `ShouldRemove` 的 hediff；`HealthTickInterval(delta)` → `PostTickInterval` → comp 的 `CompPostTickInterval`；
+  - `Verse.HediffSet.AddDirect` 不检查 severity 是否为 0，可正常挂载 `initialSeverity=0` 的 Hediff；
+  - `Verse.MapPawns.FreeColonists` / `Map.mapPawns` 成员；`TraitSet.HasTrait` 对 `Suppressed` 的处理。
+- [x] Core XML 核查：`PsychicSensitivity`（base 1、无上限、`PercentZero`）、`MeditationFocusGain`（base 0.5/天、`MayRequireAnyOf` Royalty/Biotech、`showIfModsLoadedAny` Biotech）；`HediffStage.multiplyStatChangesBySeverity` 字段存在。
+- [x] C# 离线编译通过：NuGet `Microsoft.NETCore.App.Ref` 10.0.0（`ref\net10.0`，167 个引用程序集）+ RimWorld 根目录 `Assembly-CSharp.dll`/`UnityStubs.dll`/`Waylith.dll`/`Waylith.UnityCompat.dll` + workshop `2009463077/1.7/Assemblies/0Harmony.dll`，SDK 6.0.424 的 `csc.dll`（`/nostdlib+ /target:library /optimize+ /langversion:10.0 /nullable:disable`），退出码 `0`，仅 `CS1701`（0Harmony 的 `System.Runtime` 8.0→10.0）警告；输出部署到 `1.7/Assemblies/MilesTraits.dll`（30720 字节）。
+- [x] 新 DLL 元数据核验：`MilesTraits.MilesHediff_CattleThought`、`MilesTraits.HediffComp_CattleThoughtSync`、`MilesTraits.MilesMugirlRuminanceUtility` 存在；既有类型（`StatPart_BathInBlood`、`PassiveTraitHediffExtension`、`Patch_BountifulHand`、`CompAbilityEffect_*` 等）全部保留，无类型丢失；旧的 `StatPart_MugirlRuminance` 已按新方案移除。
 - [x] XML 语法校验：全工作区 XML 解析 0 错误。
-- [x] 补丁离线模拟执行：对 `Data/Core/Defs/Stats/Stats_Pawns_General.xml` 按 `PatchOperationAdd` 的实现（`xml.SelectNodes(xpath)` + `AppendChild(ImportNode)`）逐条模拟，两条 xpath 各命中 1 个节点，`PsychicSensitivity` 的 `parts` 由 4 条变 5 条、`MeditationFocusGain` 新增 `parts` 且各含 1 条 `StatPart_MugirlRuminance`（`perUnitOffset` 分别为 1 / 0.5）。
 
 ### 待游戏内实测（按玩家要求本次未运行游戏，保持未勾选）
 
 - [ ] 启用雪牛娘模组 + `Miles' Traits`，检查开发者控制台与 `Player.log` 无报错/警告（尤其无补丁失败、无未知 StatDef、无 DefInjected 报错）：
-  - 角色编辑器可搜索到金色「牛寻思之力」（英文 `mugirl ruminance`），描述含金色【牛寻思】块，特性提示无绿字；
-  - 只有 1 名持有者时：其心灵敏感度 200%、冥想效力 1.0 /天；再加入第 2 名持有者后，双方立即变为 300%、1.5 /天（属性面板与明细说明同步）；
+  - 角色编辑器可搜索到金色「牛寻思之力」（英文 `mugirl ruminance`），描述含金色【牛寻思】块；
+  - 健康面板「病症 - 全身」中出现「牛寻思」一行，行内绿字显示当前实际加成（如 1 名同伴时「心灵敏感度 +200%」「冥想效力 +100% /天」），悬停该行显示「同图同伴：N 名」；
+  - 只有 1 名持有者时：其心灵敏感度 200%、冥想效力 1.0 /天；再加入第 2 名持有者后，双方在 0.5 s 内变为 300%、1.5 /天；
   - 持有者离开该地图（或死亡）后，另一人的加成立即回到 200%、1.0 /天；
-  - 压制该特性后加成立即消失；
-  - 卸载雪牛娘模组后：本特性不出现在角色编辑器，无补丁报错，核心属性恢复原值；
+  - 没有同伴时该行仍在但无绿字（severity 0）；
+  - 压制该特性后：该行消失、加成立即消失；
+  - 卸载雪牛娘模组后：本特性不出现在角色编辑器，无报错，核心属性恢复原值；
   - 未安装 Royalty/Biotech 时：角色编辑器中不出现本特性，且无 XML 报错。

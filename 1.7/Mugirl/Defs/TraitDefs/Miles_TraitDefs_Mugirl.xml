@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- 牛寻思之力：雪牛娘专属超凡（EX）档特性。常驻被动「牛寻思」：同一张地图上每有 1 名同样拥有本特性的殖民者（不含自身），
-	     心灵敏感度 +100%（PsychicSensitivity +1.0）、冥想效力 +50%（MeditationFocusGain +0.5），由 StatPart 按人数实时结算。
+	     心灵敏感度 +100%（PsychicSensitivity +1.0）、冥想效力 +50%（MeditationFocusGain +0.5），
+	     由可见被动 Hediff「牛寻思」（Miles_CattleThought，severity = 同伴人数）实时结算，并常驻显示在健康面板「病症 - 全身」。
 	     本文件位于 IfModActive="HAR.MugirlRace" 条件目录下，雪牛娘模组未启用时不加载。
 	     MayRequireAnyOf：冥想效力（MeditationFocusGain）只在 Royalty/Biotech 存在，缺少这两个 DLC 时整个特性不加载。 -->
 	<TraitDef>
@@ -14,5 +15,10 @@
 				<description>{PAWN_nameDef}生来便有一副善于沉思的心肠：同伴在旁低头寻思时，自己的心绪也会随之共振。同伴越多，那份澄明而玄妙的状态便越发深厚。\n\n&lt;color=#FFD700&gt;【牛寻思】\n同一张地图上每有 1 名同样拥有「牛寻思之力」的殖民者（不含自身），心灵敏感度 +100%、冥想效力 +50%。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="MilesTraits.PassiveTraitHediffExtension">
+				<hediff>Miles_CattleThought</hediff>
+			</li>
+		</modExtensions>
 	</TraitDef>
 </Defs>

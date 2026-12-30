@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-	<Miles_StatsReport_MugirlRuminance>Mugirl ruminance ({0} companions): {1}</Miles_StatsReport_MugirlRuminance>
+	<Miles_CattleThought_Companions>Companions on this map: {0} other colonists with "mugirl ruminance"</Miles_CattleThought_Companions>
 </LanguageData>

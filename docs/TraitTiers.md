@@ -66,7 +66,7 @@
 ### 4.1 Def 与翻译 XML
 
 - `1.7/Defs/TraitDefs/`：按档位合并为 `Miles_TraitDefs_D.xml`、`Miles_TraitDefs_C.xml`、`Miles_TraitDefs_B.xml`、`Miles_TraitDefs_A.xml`、`Miles_TraitDefs_S.xml`、`Miles_TraitDefs_EX.xml`、`Miles_TraitDefs_Path.xml`、`Miles_TraitDefs_Anomaly.xml`；每个文件一个 `<Defs>` 根，内含该档位全部 `<TraitDef>`。
-- `1.7/Mugirl/`：**雪牛娘模组（`HAR.MugirlRace`）专属的条件加载目录**（`LoadFolders.xml` → `IfModActive`），内含 `Defs/TraitDefs/Miles_TraitDefs_Mugirl.xml`（牛寻思之力）、`Patches/Miles_MugirlRuminance.xml`（追加 `StatPart`）、`Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_Mugirl.xml`；该目录下的文件仅在雪牛娘模组启用时加载。
+- `1.7/Mugirl/`：**雪牛娘模组（`HAR.MugirlRace`）专属的条件加载目录**（`LoadFolders.xml` → `IfModActive`），内含 `Defs/TraitDefs/Miles_TraitDefs_Mugirl.xml`（牛寻思之力）、`Defs/HediffDefs/Miles_HediffDefs_Mugirl.xml`（被动 Hediff「牛寻思」）、`Languages/English/DefInjected/`（TraitDefs + HediffDefs）；该目录下的文件仅在雪牛娘模组启用时加载。
 - `Languages/English/DefInjected/TraitDefs/`：同名按档位合并为 8 个文件，键名不变；其他语言目录如有对应文件可按同样方式扩充。
 
 ### 4.2 设计文档目录

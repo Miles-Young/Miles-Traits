@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 牛寻思：牛寻思之力（雪牛娘专属超凡特性）的常驻被动载体 Hediff。
+	     severity = 同图同样持有该特性的殖民者人数（自身不算），stage 的 statOffsets 按 severity 线性缩放，
+	     因此心灵敏感度 +1.0/同伴、冥想效力 +0.5/同伴。常驻显示在健康面板「病症 - 全身」。
+	     MayRequireAnyOf：冥想效力（MeditationFocusGain）只在 Royalty/Biotech 存在。 -->
+	<HediffDef>
+		<defName>Miles_CattleThought</defName>
+		<label>牛寻思</label>
+		<description>与同图持有「牛寻思之力」的同伴心意相连：每 1 名同伴使心灵敏感度 +100%、冥想效力 +50%。</description>
+		<hediffClass>MilesTraits.MilesHediff_CattleThought</hediffClass>
+		<initialSeverity>0</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>100</maxSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<priceImpact>false</priceImpact>
+		<makesAlert>false</makesAlert>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<MayRequireAnyOf>Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech</MayRequireAnyOf>
+		<comps>
+			<li Class="MilesTraits.HediffComp_CattleThoughtSync" />
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<multiplyStatChangesBySeverity>true</multiplyStatChangesBySeverity>
+				<statOffsets>
+					<PsychicSensitivity>1</PsychicSensitivity>
+					<MeditationFocusGain>0.5</MeditationFocusGain>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>
