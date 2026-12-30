@@ -5,10 +5,9 @@
 	     由可见被动 Hediff「牛寻思」（Miles_CattleThought，severity = 同伴人数）实时结算，并常驻显示在健康面板「病症 - 全身」。
 	     本文件位于 IfModActive="HAR.MugirlRace" 条件目录下，雪牛娘模组未启用时不加载。
 	     MayRequireAnyOf：冥想效力（MeditationFocusGain）只在 Royalty/Biotech 存在，缺少这两个 DLC 时整个特性不加载。 -->
-	<TraitDef>
+	<TraitDef MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">
 		<defName>Miles_EX_MugirlRuminance</defName>
 		<commonality>0</commonality>
-		<MayRequireAnyOf>Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech</MayRequireAnyOf>
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#FFD700&gt;牛寻思之力&lt;/color&gt;</label>

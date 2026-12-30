@@ -82,10 +82,19 @@ namespace MilesTraits
 		public override bool ShouldRemove => false;
 	}
 
+	// Comp properties for HediffComp_CattleThoughtSync. RimWorld needs a HediffCompProperties
+	// subclass in the hediff def's <comps> list, not the comp class itself.
+	public class HediffCompProperties_CattleThoughtSync : HediffCompProperties
+	{
+		public HediffCompProperties_CattleThoughtSync()
+		{
+			compClass = typeof(HediffComp_CattleThoughtSync);
+		}
+	}
+
 	// Keeps the hediff severity in sync with the current companion count.
 	public class HediffComp_CattleThoughtSync : HediffComp
-	{
-		private const int SyncIntervalTicks = 30;
+	{		private const int SyncIntervalTicks = 30;
 
 		private int ticksUntilSync;
 
@@ -95,6 +104,17 @@ namespace MilesTraits
 
 			// The pawn is already known here, so the severity can be correct from the first tick.
 			Pawn pawn = parent?.pawn;
+			if (pawn != null)
+				parent.Severity = MilesMugirlRuminanceUtility.CountCompanions(pawn);
+		}
+
+		public override void Notify_Spawned()
+		{
+			base.Notify_Spawned();
+
+			// A pawn that walks onto a map (or is dropped there) should pick up its companions
+			// right away instead of waiting for the next sync tick.
+			Pawn pawn = Pawn;
 			if (pawn != null)
 				parent.Severity = MilesMugirlRuminanceUtility.CountCompanions(pawn);
 		}

@@ -4,7 +4,7 @@
 	     severity = 同图同样持有该特性的殖民者人数（自身不算），stage 的 statOffsets 按 severity 线性缩放，
 	     因此心灵敏感度 +1.0/同伴、冥想效力 +0.5/同伴。常驻显示在健康面板「病症 - 全身」。
 	     MayRequireAnyOf：冥想效力（MeditationFocusGain）只在 Royalty/Biotech 存在。 -->
-	<HediffDef>
+	<HediffDef MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">
 		<defName>Miles_CattleThought</defName>
 		<label>牛寻思</label>
 		<description>与同图持有「牛寻思之力」的同伴心意相连：每 1 名同伴使心灵敏感度 +100%、冥想效力 +50%。</description>
@@ -18,9 +18,8 @@
 		<priceImpact>false</priceImpact>
 		<makesAlert>false</makesAlert>
 		<scenarioCanAdd>false</scenarioCanAdd>
-		<MayRequireAnyOf>Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech</MayRequireAnyOf>
 		<comps>
-			<li Class="MilesTraits.HediffComp_CattleThoughtSync" />
+			<li Class="MilesTraits.HediffCompProperties_CattleThoughtSync" />
 		</comps>
 		<stages>
 			<li>

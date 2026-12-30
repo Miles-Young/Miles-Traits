@@ -128,6 +128,11 @@
 - [x] C# 离线编译通过：NuGet `Microsoft.NETCore.App.Ref` 10.0.0（`ref\net10.0`，167 个引用程序集）+ RimWorld 根目录 `Assembly-CSharp.dll`/`UnityStubs.dll`/`Waylith.dll`/`Waylith.UnityCompat.dll` + workshop `2009463077/1.7/Assemblies/0Harmony.dll`，SDK 6.0.424 的 `csc.dll`（`/nostdlib+ /target:library /optimize+ /langversion:10.0 /nullable:disable`），退出码 `0`，仅 `CS1701`（0Harmony 的 `System.Runtime` 8.0→10.0）警告；输出部署到 `1.7/Assemblies/MilesTraits.dll`（30720 字节）。
 - [x] 新 DLL 元数据核验：`MilesTraits.MilesHediff_CattleThought`、`MilesTraits.HediffComp_CattleThoughtSync`、`MilesTraits.MilesMugirlRuminanceUtility` 存在；既有类型（`StatPart_BathInBlood`、`PassiveTraitHediffExtension`、`Patch_BountifulHand`、`CompAbilityEffect_*` 等）全部保留，无类型丢失；旧的 `StatPart_MugirlRuminance` 已按新方案移除。
 - [x] XML 语法校验：全工作区 XML 解析 0 错误。
+- [x] **游戏内实测发现并修复 2 个 Def 加载错误**（2026-12-30，依据 `Player.log`）：
+  1. `<MayRequireAnyOf>` 被误写成 **子元素**（`<MayRequireAnyOf>…</MayRequireAnyOf>`）。1.7 的 `Def` 类**没有**该字段（`Verse.Def` 只有 `defName/label/description/modExtensions` 等），DLC 限制只能写在 **Def 元素的属性**上（`<TraitDef MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">`）；子元素形式会触发 `XML error: … doesn't correspond to any field in type TraitDef/HediffDef`，且限制完全不生效。已改为属性形式（与仓库里 `Miles_TraitDefs_Anomaly.xml` 的 `<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">` 写法一致）。
+  2. `<comps><li Class="MilesTraits.HediffComp_CattleThoughtSync" /></comps>` 写成了 **comp 类**而不是 **comp 属性类**：`HediffDef.comps` 是 `List<HediffCompProperties>`，1.7 报 `The value "MilesTraits.HediffComp_CattleThoughtSync" is not of type "Verse.HediffCompProperties"` 并**直接跳过整个 HediffDef**。已新增 `HediffCompProperties_CattleThoughtSync : HediffCompProperties`（在构造函数里设 `compClass = typeof(HediffComp_CattleThoughtSync)`），XML 改用 `Class="MilesTraits.HediffCompProperties_CattleThoughtSync"`。
+  - 连带后果：HediffDef 被跳过 → `Miles_CattleThought` 不存在 → 特性里 `<hediff>Miles_CattleThought</hediff>` 交叉引用失败（`Could not resolve cross-reference`）→ `PassiveTraitHediffExtension.hediff` 为 null → `PassiveTraitHediff.cs` 的 `EnsureCache()` 跳过该配对 → **被动 Hediff 从未挂载**（健康面板没有「牛寻思」行、加成完全不生效）。修复后三处均正常。
+  - 附带：新增 `HediffComp.Notify_Spawned` 覆写，小人落地地图时立刻重算同伴数，不必等下一个同步 tick。
 
 ### 待游戏内实测（按玩家要求本次未运行游戏，保持未勾选）
 
