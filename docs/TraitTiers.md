@@ -1,4 +1,4 @@
-# 特性档位与 defName 分类（Miles' Traits）
+﻿# 特性档位与 defName 分类（Miles' Traits）
 
 > 目标版本：**RimWorld 1.7**  
 > 最后整理：2026-12-30
@@ -14,11 +14,11 @@
 | 档位 | 代码 | 基准权重 commonality | 标签颜色（玩家指定） | 当前特性 |
 |---|---|---:|---|---|
 | 普通 | `D` | 2 | 不设颜色（默认） | 包扎熟手、速建者、耐寒体质、耐热体质、播种熟手、灶台熟手、烹饪熟手、屠宰熟手 |
-| 优良 | `C` | 1 | 绿色 `#6BCB77` | 早起鸟（1.3） |
+| 优良 | `C` | 1 | 绿色 `#6BCB77` | 早起鸟（1.3）、求生意志（1.0） |
 | 卓越 | `B` | 0.5 | 蓝色 `#4D96FF` | 裹身主义（0.7）、领袖气质（0.4） |
-| 史诗 | `A` | 0.2 | 紫色 `#B388FF` | 游刃知节 |
+| 史诗 | `A` | 0.2 | 紫色 `#B388FF` | 游刃知节、连珠 |
 | 传奇 | `S` | 0.05 | 橙色 `#FFA030` | 无影灯下、兰心蕙性、英雄气概、血战、丰饶之手 |
-| 超凡 | `EX` | 0.01 | 金色 `#FFD700` | 奇迹医师、编制血肉、死境阻截、牛寻思之力（雪牛娘联动，commonality 0） |
+| 超凡 | `EX` | 0.01 | 金色 `#FFD700` | 奇迹医师、编织血肉、死境阻截、牛寻思之力（雪牛娘联动，commonality 0） |
 | 道途（独立分类） | `Path` | 0（不随机抽取） | `#8FE8FF` | 医师（阶级9 / 阶级8 / 阶级7，label 统一为「医师」） |
 | 异象（独立分类） | `Anomaly` | 0（不随机抽取） | 红色 `#FF4D4D` | 厄兆胃口、迷雾之主 |
 
@@ -43,11 +43,13 @@
 | 烹饪熟手 | 普通 (D) | — | `Miles_D_SkilledCook` | 2.0 |
 | 屠宰熟手 | 普通 (D) | — | `Miles_D_SkilledButcher` | 2.0 |
 | 早起鸟 | 优良 (C) | `Miles_EarlyBird` | `Miles_C_EarlyBird` | 1.3 |
+| 求生意志 | 优良 (C) | — | `Miles_C_WillToSurvive` | 1.0 |
 | 裹身主义 | 卓越 (B) | `Miles_CoveringDoctrine` | `Miles_B_CoveringDoctrine` | 0.7 |
 | 领袖气质 | 卓越 (B) | `Miles_NaturalLeader` | `Miles_B_NaturalLeader` | 0.4 |
 | 游刃知节 | 史诗 (A) | — | `Miles_A_BetweenTheJoints` | 0.2 |
+| 连珠 | 史诗 (A) | — | `Miles_A_ChainShot` | 0.2 |
 | 奇迹医师 | 超凡 (EX) | `Miles_MiracleDoctor` | `Miles_EX_MiracleDoctor` | 0.01 |
-| 编制血肉 | 超凡 (EX) | `Miles_WovenFlesh` | `Miles_EX_WovenFlesh` | 0.01 |
+| 编织血肉 | 超凡 (EX) | `Miles_WovenFlesh` | `Miles_EX_WovenFlesh` | 0.01 |
 | 死境阻截 | 超凡 (EX) | `Miles_DeathrealmIntercept` | `Miles_EX_DeathrealmIntercept` | 0.01 |
 | 牛寻思之力 | 超凡 (EX) | — | `Miles_EX_MugirlRuminance` | 0（雪牛娘联动，仅手动给予） |
 | 无影灯下 | 传奇 (S) | — | `Miles_S_ShadowlessLamp` | 0.05 |
@@ -78,9 +80,9 @@
 | 档位目录 | 对应档位合并 XML | 包含的设计文档 |
 |---|---|---|
 | `docs/D_普通/` | `Miles_TraitDefs_D.xml` | `TraitDesign_Miles_TemperatureConstitution.md`（耐寒/耐热）、`TraitDesign_Miles_QuickBuilder.md`、`TraitDesign_Miles_SkilledBandager.md`、`TraitDesign_Miles_SkilledSower.md`、`TraitDesign_Miles_StoveHand.md`、`TraitDesign_Miles_SkilledCook.md`（烹饪熟手）、`TraitDesign_Miles_SkilledButcher.md`（屠宰熟手） |
-| `docs/C_优良/` | `Miles_TraitDefs_C.xml` | `TraitDesign_Miles_EarlyBird.md` |
+| `docs/C_优良/` | `Miles_TraitDefs_C.xml` | `TraitDesign_Miles_EarlyBird.md`、`TraitDesign_Miles_WillToSurvive.md`（求生意志） |
 | `docs/B_卓越/` | `Miles_TraitDefs_B.xml` | `TraitDesign_Miles_CoveringDoctrine.md`、`TraitDesign_Miles_NaturalLeader.md` |
-| `docs/A_史诗/` | `Miles_TraitDefs_A.xml` | `TraitDesign_Miles_BetweenTheJoints.md`（游刃知节） |
+| `docs/A_史诗/` | `Miles_TraitDefs_A.xml` | `TraitDesign_Miles_BetweenTheJoints.md`（游刃知节）、`TraitDesign_Miles_ChainShot.md`（连珠） |
 | `docs/S_传奇/` | `Miles_TraitDefs_S.xml` | `TraitDesign_Miles_ShadowlessLamp.md`（无影灯下）、`TraitDesign_Miles_OrchidHeart.md`（兰心蕙性）、`TraitDesign_Miles_HeroicMettle.md`（英雄气概）、`TraitDesign_Miles_BloodFight.md`（血战）、`TraitDesign_Miles_BountifulHand.md`（丰饶之手） |
 | `docs/EX_超凡/` | `Miles_TraitDefs_EX.xml`（牛寻思之力的 Def 位于条件目录 `1.7/Mugirl/Defs/TraitDefs/Miles_TraitDefs_Mugirl.xml`） | `TraitDesign_Miles_MiracleDoctor.md`、`TraitDesign_Miles_WovenFlesh.md`、`TraitDesign_Miles_DeathrealmIntercept.md`、`TraitDesign_Miles_MugirlRuminance.md`（牛寻思之力） |
 | `docs/Path_道途/` | `Miles_TraitDefs_Path.xml` | `TraitDesign_Miles_Physician.md`（医师阶级9/8/7 系列合并文档） |
@@ -91,3 +93,4 @@
 - **存档兼容**：不做旧 defName 兼容；旧存档中带有旧特性 defName 的角色会丢失这些特性，需开新档或在角色编辑器中重新添加。
 - 新增特性时，按目标 `commonality` 选择档位代码，并按 `Miles_<档位代码>_<特性名>` 命名，追加到对应档位 XML 文件；设计文档放入对应 `docs/<档位目录>/`，同时更新本文档与 `docs/TraitStatistics.md`。
 - 设计文档 `TraitDesign_*.md` 正文中的特性 `defName` 与 TraitDef XML 路径已同步为当前值；关联 Thought/Hediff/Ability/Keyed 的名称保持原样。
+

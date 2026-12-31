@@ -1,6 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 	<!-- 史诗（A）档位特性英文翻译 -->
-	<Miles_A_BetweenTheJoints.degreeDatas.0.description>{PAWN_nameDef} knows every bone and seam of a creature by heart. {PAWN_possessive} blade glides effortlessly between the joints, calm and exact, never wasting a cut.\n\n&lt;color=#00FF00&gt; - +50% butchery speed\n - +15% butchery efficiency&lt;/color&gt;</Miles_A_BetweenTheJoints.degreeDatas.0.description>
+	<Miles_A_BetweenTheJoints.degreeDatas.0.description>{PAWN_nameDef} knows every bone and seam of a creature by heart. {PAWN_possessive} blade glides effortlessly between the joints, calm and exact, never wasting a cut; that same read on every tendon and bone carries straight into the blade work of close combat.\n\n&lt;color=#00FF00&gt; - +60% butchery speed\n - +10% butchery efficiency\n - +21% melee damage factor&lt;/color&gt;</Miles_A_BetweenTheJoints.degreeDatas.0.description>
 	<Miles_A_BetweenTheJoints.degreeDatas.0.label>&lt;color=#B388FF&gt;between the joints&lt;/color&gt;</Miles_A_BetweenTheJoints.degreeDatas.0.label>
+
+	<!-- Chain Shot: +6 ShootingAccuracyPawn (same stat/value as vanilla Careful Shooter); passive 13% to skip aim and fire again, can chain. -->
+	<Miles_A_ChainShot.degreeDatas.0.description>{PAWN_nameDef} pulls the trigger with startling rhythm, barely pausing to aim between shots as round after round is sent downrange.\n\n&lt;color=#FFD700&gt;[Chain Shot]\nEach time {PAWN_pronoun} fires, there is a 13% chance to ignore aiming time and fire again immediately (can trigger repeatedly).&lt;/color&gt;</Miles_A_ChainShot.degreeDatas.0.description>
+	<Miles_A_ChainShot.degreeDatas.0.label>&lt;color=#B388FF&gt;chain shot&lt;/color&gt;</Miles_A_ChainShot.degreeDatas.0.label>
 </LanguageData>

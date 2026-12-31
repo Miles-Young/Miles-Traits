@@ -31,7 +31,7 @@ namespace MilesTraits
 		new[] { typeof(Pawn), typeof(Pawn), typeof(Medicine) })]
 	internal static class Patch_MiracleDoctor
 	{
-		private const float MiracleChance = 0.25f;
+		private const float MiracleChance = 0.21f;
 
 		// Parameter names must match RimWorld 1.7 TendUtility.DoTend(doctor, patient, medicine):
 		// Harmony 3 binds patch arguments by name, not by position.

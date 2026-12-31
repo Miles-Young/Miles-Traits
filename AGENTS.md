@@ -1,123 +1,129 @@
-# AGENTS.md — RimWorld Trait Expansion Mod
+# AGENTS.md — RimWorld Trait Expansion
 
-## 1. Project scope and target version
+## 1. Mission and authority
 
-This project primarily adds and extends RimWorld traits. Keep changes focused on trait content, trait behavior, translations, and the minimum supporting code required.
+- Target **RimWorld 1.7 only**. Verify XML schemas, C# APIs, Harmony targets, assemblies, and dependencies against the project's actual 1.7 references before use. Never assume compatibility from another game version.
+- Scope: traits, trait behavior, translations, and strictly necessary supporting code.
+- Do not invent requirements or make player-visible gameplay, balance, architecture, dependency, compatibility, or scope decisions for the player.
+- Never claim a build, test, or compatibility check passed unless it was actually performed.
 
-- **Target game version: RimWorld 1.7.** Treat 1.7 as the authoritative version for XML Def schemas, C# APIs, Harmony targets, assemblies, and testing.
-- Before using a field, class, method, or patch target, verify that it exists and behaves as expected in the project's RimWorld 1.7 references/source. Do not assume APIs or XML structures from 1.6, 1.5, or later versions are compatible.
-- Build and validate against the RimWorld 1.7 assemblies and the project's actual dependency versions. Do not silently add compatibility code for other game versions.
-- Keep `About.xml` version declarations truthful: declare 1.7 as supported only after it has actually been tested; do not claim other versions without testing them.
+## 2. Mandatory gated workflow
 
-## 2. Player approval workflow — mandatory
+Follow these stages in order. Do not skip a gate.
 
-Do not make product, gameplay, balance, architecture, compatibility, or scope decisions on the player's behalf.
+**A. Inspect**
+1. Read only the files relevant to the request; inspect project structure or broader files only when needed.
+2. Identify existing conventions, affected Defs/files, dependencies, and relevant 1.7 APIs.
+3. If essential requirements or source facts are missing, ask one concise, specific question. Do not guess.
 
-For every decision that has more than one reasonable option or changes player-visible behavior:
-1. Explain the options and their practical consequences.
-2. Recommend one option with a brief reason, if appropriate.
-3. Ask the player to choose or approve it.
-4. Do not proceed with that decision until approval is explicit.
+**B. Propose**
+Before changing files, present a compact design proposal containing:
+- Goal and intended in-game behavior.
+- Files/Defs expected to change.
+- Proposed implementation and why it is the least invasive valid option.
+- Compatibility assumptions, risks, unresolved questions, and validation steps.
+- Any meaningful alternatives and their consequences.
 
-Before implementation, write a concise design proposal and ask the player to approve it. The proposal must state:
-- Goal and intended player-facing behavior.
-- Traits/Defs/files expected to change.
-- Proposed XML, PatchOperation, C#, or Harmony approach, and why.
-- Compatibility assumptions and possible conflicts.
-- Risks, unresolved questions, and a validation plan.
+Ask the player to approve the proposal. **No implementation before explicit approval.**
 
-**No implementation before design approval.** Approval of a design is not approval for later, materially different decisions. If implementation reveals a new consequential decision, stop, explain it, and ask again. Do not silently expand scope.
+**C. Implement**
+- Implement only the approved scope.
+- Routine choices explicitly determined by this document or the approved design do not need another approval.
+- If implementation reveals a new material decision, risk, dependency, or scope change, stop and ask before proceeding.
+- Approval of one design does not authorize materially different later changes.
 
-Routine mechanical choices that are fully determined by this document or an already approved design may be made without interruption. Never invent missing gameplay requirements; ask concise, specific questions instead.
+**D. Verify and report**
+- Run checks relevant to the changed files; build when C# changes; test in RimWorld 1.7 when the environment permits.
+- Report exact files changed, checks actually run and their results, plus any untested risks. Never imply an unavailable test was performed.
 
-## 3. Implementation decision order
+## 3. Implementation priority
 
-Try the least invasive supported solution first:
+Choose the least invasive solution that fully satisfies the approved behavior:
 
-1. Native XML fields such as `statOffsets` and `statFactors`.
-2. References to existing Defs from `TraitDef` (for example `ThoughtDef`, `HediffDef`, or `AbilityDef`), when their semantics match the approved design.
-3. `PatchOperation` under `Patches/` to modify existing Defs.
-4. `DefModExtension` with a small C# reader/worker for data-driven behavior.
-5. Harmony, only when the required behavior cannot be implemented reliably by the options above.
+1. Native XML fields (e.g. `statOffsets`, `statFactors`).
+2. Existing Def references from `TraitDef` (e.g. `ThoughtDef`, `HediffDef`, `AbilityDef`) when semantics match.
+3. `PatchOperation` under `Patches/` for modifying other Defs.
+4. `DefModExtension` plus a small C# reader/worker for data-driven runtime behavior.
+5. Harmony only when the above cannot implement the behavior reliably.
 
-XML-capable behavior must not be reimplemented in C#. Do not subclass `TraitDef` merely to add data; prefer `DefModExtension`.
+XML-capable behavior must stay in XML. Do not subclass `TraitDef` just to add data.
 
-## 4. TraitDef and XML rules
+## 4. XML and Def rules
 
-- Put per-degree properties inside the relevant `degreeDatas/li`, not directly on the `TraitDef` root.
-- Keep each trait degree's data in the correct `TraitDegreeData` structure for the target RimWorld version.
-- Prefix every new `defName` with the mod's unique prefix (for example `MyMod_`); never reuse another Def's name.
-- Put new trait definitions under `Defs/TraitDefs/` and XML patches under `Patches/`.
-- Do not assume inherited list fields merge. For fields such as `comps` or `thoughts`, verify the game's merge behavior; use an explicit replacement or a deliberate patch operation.
-- Match XML element names, types, and nesting to the actual Def schema. Do not guess field names or copy structures from unrelated Def types.
+- Put per-degree data inside the appropriate `degreeDatas/li`, using the actual RimWorld 1.7 `TraitDegreeData` schema.
+- New trait Defs: `Defs/TraitDefs/`; XML patches: `Patches/`.
+- Prefix every new `defName` with the mod's unique prefix (e.g. `MyMod_`). Never reuse another Def's identifier.
+- Verify field names, types, nesting, and list merge behavior against the actual schema. Do not assume inherited lists (`comps`, `thoughts`, etc.) merge; use explicit replacement or a deliberate patch when required.
+- Do not copy XML structures from unrelated Def types or guess unsupported fields.
 
-Example shape (illustrative; fill fields supported by the target version):
-
+Illustrative structure only; verify every field against 1.7:
 ```xml
 <TraitDef>
   <defName>MyMod_TraitName</defName>
   <degreeDatas>
     <li>
       <degree>0</degree>
-      <statOffsets>
-        <!-- supported StatModifier entries -->
-      </statOffsets>
-      <statFactors>
-        <!-- supported StatModifier entries -->
-      </statFactors>
+      <statOffsets />
+      <statFactors />
     </li>
   </degreeDatas>
 </TraitDef>
 ```
 
-## 5. C# boundaries
+## 5. C# and Harmony rules
 
-Use C# only for behavior that genuinely requires runtime logic, such as checks involving map state, nearby pawns, or changing game state, or where vanilla hard-coded behavior cannot be expressed through Defs and patches.
-
-- Prefer a `DefModExtension` for configurable data; keep code focused on reading and applying that data.
+**C#**
+- Use C# only for runtime logic that Defs/patches cannot express (e.g. map state, nearby pawns, or game-state changes).
+- Prefer `DefModExtension` for configurable data; keep code small and focused.
 - Avoid unnecessary subclasses, duplicated vanilla logic, reflection, and global state.
-- Do not query `DefDatabase` from a `Def` constructor, static initializer, or other Def-loading path. Resolve Def references at a safe lifecycle point after Def loading.
-- Handle absent optional Defs and null data safely.
-- Compile against the project's intended RimWorld/Unity assemblies. Set `Assembly-CSharp` reference `Private=False`; output the built DLL to `Assemblies/`. Never hand-edit compiled DLLs.
+- Never query `DefDatabase` from a Def constructor, static initializer, or Def-loading path. Resolve references after Def loading at a safe lifecycle point.
+- Handle missing optional Defs and null data safely.
+- Build against the project's intended RimWorld/Unity assemblies. Set `Assembly-CSharp` reference `Private=False`; place built DLLs in `Assemblies/`. Never hand-edit DLLs.
+- **User-provided .NET SDK:** SDK version `10.0.405`; SDK root: `C:\\Users\\86138\\.dotnet\\sdk`. On Windows, check for the version under `C:\\Users\\86138\\.dotnet\\sdk\\10.0.405` and verify availability with `dotnet --list-sdks` before building. Prefer the already installed SDK; do not download, install, or reinstall another SDK just because the `dotnet` command is not found on `PATH`. If command discovery fails, inspect the provided installation location and locate its `dotnet.exe` before considering any installation. Ask the player before installing or changing SDKs, environment variables, or global tooling. Use the project's `global.json` and target-framework requirements when selecting the SDK; do not force SDK 10.0.405 if the project specifies another compatible version.
 
-## 6. Harmony and compatibility
+**Harmony and integrations**
+- Confirm the target method exists and is patchable in RimWorld 1.7 before patching.
+- Use the narrowest patch; prefer postfix when sufficient. Preserve vanilla behavior unless the approved design explicitly requires otherwise.
+- Keep patches fast, null-safe, and idempotent; avoid frequently called methods unless necessary.
+- Never edit vanilla or other mods' source Defs directly; use `Patches/`.
+- Guard cross-mod patches with `PatchOperationFindMod` or the appropriate `LoadFolders.xml` conditional mechanism. Treat external Defs and integrations as optional unless the project explicitly requires them.
+- Do not change existing public `defName`s, delete existing Defs, change `packageId`, add dependencies, or add compatibility workarounds without explicit approval and a migration/compatibility plan where applicable.
 
-- Use Harmony only after confirming the target method exists and is patchable in the target game version.
-- Prefer the narrowest patch; use a postfix where sufficient. Use a prefix only when necessary and preserve vanilla execution unless the approved design explicitly requires otherwise.
-- Avoid patching frequently called methods unless necessary; keep patch logic fast and null-safe.
-- Make patches idempotent and avoid changing shared state unexpectedly.
-- Never edit vanilla or another mod's source Def files directly. Modify them through `Patches/`.
-- Guard cross-mod patches with `PatchOperationFindMod` or the appropriate `LoadFolders.xml` conditional mechanism.
-- Do not assume another mod is installed. Guard optional integrations and external Def references; missing optional content must not prevent the mod from loading.
-- Do not change existing public `defName` values, delete existing Defs, or change `packageId` without explicit player approval and a compatibility/migration plan.
+## 6. Player-facing content
 
-## 7. Translations and player-facing content
+- Store translatable text in the appropriate `Languages/` files, never hard-code it in C#.
+- Keep keys unique and follow project naming conventions.
+- Labels, descriptions, degree text, and explanations must accurately describe the approved behavior.
+- Do not add unapproved effects, hidden penalties, or extra interactions.
 
-- Put player-facing text in the appropriate `Languages/` files; do not hard-code translatable text in C#.
-- Keep keys unique and consistent with the project's naming convention.
-- Ensure trait labels, descriptions, degree labels, and explanations accurately match the approved gameplay behavior.
-- Do not add balance effects, hidden penalties, or extra interactions that were not included in the approved design.
+## 7. Validation checklist
 
-## 8. Validation and completion
+Run only checks relevant to the change, and state which were actually completed:
 
-After approved changes, perform the checks available in the project. The required target is RimWorld 1.7:
-- Validate XML syntax and Def references; check patch conditions and load order assumptions.
-- Build the C# project when code changes.
-- Test in RimWorld 1.7 with the mod enabled; test relevant optional-mod combinations when integrations were changed.
-- Check the in-game developer console and `Player.log` for errors and warnings. Typical log location on Windows:
+- XML syntax, Def references, schema/nesting, patch conditions, and load-order assumptions.
+- C# compilation when code changes.
+- RimWorld 1.7 in-game test with the mod enabled when available.
+- Relevant optional-mod combinations when integrations change.
+- Developer console and `Player.log` review when an in-game test is performed. Typical Windows log:
   `%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Player.log`
-- List the exact checks performed. Never claim a test passed if it was not run.
-- Keep `About.xml` `supportedVersions` limited to versions actually tested.
+- Keep `About.xml` `supportedVersions` limited to versions actually tested. Do not declare 1.7 support until tested.
 
-## 9. Agent permissions and stop conditions
+## 8. Token and context efficiency
 
-Allowed only within the approved design: add or edit trait XML, XML patches, `DefModExtension` classes, narrowly scoped Harmony patches, translations, and related tests/build configuration.
+- Use a **need-to-read** approach: inspect the smallest relevant set of files; expand only when evidence or dependencies require it. Do not repeatedly reread unchanged files.
+- Reuse verified findings from the current task. Do not repeat searches, explanations, or analysis unless new evidence or a change makes them necessary.
+- Prefer targeted searches and diffs over dumping entire files, directories, logs, or project contents.
+- Do not generate speculative alternatives, unnecessary abstractions, redundant comments, or unrelated refactors.
+- Ask only questions that block a correct decision; combine closely related blockers into one concise question.
+- Keep proposals and reports concise but complete. Use tables or lists only when they improve clarity.
+- Optimize for **correctness per token**, not minimum token count. Never omit a required approval gate, version check, safety check, or validation merely to save tokens.
 
-Stop and ask the player before:
-- Choosing between materially different gameplay or balance outcomes.
-- Adding dependencies or optional integrations.
-- Introducing a new C# subsystem, broad Harmony patch, or compatibility workaround.
-- Changing public Def identifiers, package metadata, supported-version claims, or existing behavior.
-- Expanding the task beyond the approved design.
+## 9. Hard stop conditions
 
-Never edit files under `Assemblies/` directly. When requirements are ambiguous, ask before coding.
+Stop and obtain explicit player approval before:
+- Any material gameplay, balance, player-facing behavior, architecture, or scope decision not already approved.
+- Adding dependencies, optional integrations, a new C# subsystem, broad Harmony patches, or compatibility workarounds.
+- Changing public Def identifiers, deleting existing Defs, changing package metadata, or changing supported-version claims.
+- Proceeding when requirements, relevant API behavior, or compatibility assumptions cannot be verified.
+
+When blocked, state the specific missing decision or evidence and ask only for what is needed. Do not silently guess or continue.

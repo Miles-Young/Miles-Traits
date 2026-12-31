@@ -1,20 +1,42 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- 史诗（A）档位特性 -->
 
-	<!-- 游刃知节：生物屠宰速度与屠宰效率；史诗档专属标签色 #B388FF（紫）写在 label 中 -->
+	<!-- 游刃知节：生物屠宰速度与屠宰效率、近战伤害系数；史诗档专属标签色 #B388FF（紫）写在 label 中 -->
 	<TraitDef>
 		<defName>Miles_A_BetweenTheJoints</defName>
 		<commonality>0.2</commonality>
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#B388FF&gt;游刃知节&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}对生物的骨骼肌理烂熟于心，刀刃游走于骨节间隙之间，下刀从容不迫，每一刀都恰到好处。</description>
+				<description>{PAWN_nameDef}对生物的骨骼肌理烂熟于心，刀刃游走于骨节间隙之间，下刀从容不迫，每一刀都恰到好处；这份对筋骨分寸的把握，在近身相搏的刃锋上同样不曾生疏。</description>
 				<statOffsets>
-					<ButcheryFleshSpeed>0.65</ButcheryFleshSpeed>
-					<ButcheryFleshEfficiency>0.13</ButcheryFleshEfficiency>
+					<ButcheryFleshSpeed>0.6</ButcheryFleshSpeed>
+					<ButcheryFleshEfficiency>0.1</ButcheryFleshEfficiency>
+					<MeleeDamageFactor>0.21</MeleeDamageFactor>
 				</statOffsets>
 			</li>
 		</degreeDatas>
 	</TraitDef>
+
+	<!-- 连珠：射击精度 +6（同原版冷枪手 ShootingAccuracyPawn）；被动【连珠】13% 概率跳过瞄准直接再次开火，可连锁 -->
+	<TraitDef>
+		<defName>Miles_A_ChainShot</defName>
+		<commonality>0.2</commonality>
+		<degreeDatas>
+			<li>
+				<label>&lt;color=#B388FF&gt;连珠&lt;/color&gt;</label>
+				<description>{PAWN_nameDef}扣动扳机的节奏快得惊人，两次射击之间几乎没有瞄准的停顿，子弹一枚接一枚地送向目标。\n\n&lt;color=#B388FF&gt;【连珠】\n每次开火时有 13% 概率无视瞄准时间，立刻再次开火（可连续触发）。&lt;/color&gt;</description>
+				<statOffsets>
+					<ShootingAccuracyPawn>6</ShootingAccuracyPawn>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="MilesTraits.ChainShotExtension">
+				<chance>0.13</chance>
+			</li>
+		</modExtensions>
+	</TraitDef>
 </Defs>
+

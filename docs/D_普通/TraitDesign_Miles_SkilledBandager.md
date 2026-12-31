@@ -55,7 +55,7 @@ docs/TraitStatistics.md                                          (同步更新�
 ## 6. 兼容性 / 风险
 
 - **兼容性**：纯 XML 新增单个 TraitDef，无外部依赖、无 Harmony、无 Patch，冲突面极小。
-- **版本风险**：`MedicalTendSpeed` 为本模组现有特性（奇迹医师、编制血肉）已使用的 StatDef；目标版本 1.7 语义一致性仍建议在游戏内实测确认。
+- **版本风险**：`MedicalTendSpeed` 为本模组现有特性（奇迹医师、编织血肉）已使用的 StatDef；目标版本 1.7 语义一致性仍建议在游戏内实测确认。
 - **平衡风险**：+25% 治疗速度、commonality 2.0 由玩家指定。
 
 ## 7. 验证计划（按实际执行汇报）

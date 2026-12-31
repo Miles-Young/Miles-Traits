@@ -70,7 +70,7 @@
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#FFA030&gt;血战&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}骨子里嗜血好战，一旦踏入近身搏杀的泥潭便再无半分退缩之意。刀光血影越浓，攻势便越发凶狠凌厉，宁可硬扛伤痛也要将对手置于死地；只是这般以命搏命的打法全然不顾章法与身法，步伐愈发沉重，周身破绽也随之大开。\n\n&lt;color=#FFD700&gt;【浴血】\n每有一处未愈合的外伤（含包扎中的伤口，不含永久伤疤），近战伤害系数 +5%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}骨子里嗜血好战，一旦踏入近身搏杀的泥潭便再无半分退缩之意。刀光血影越浓，攻势便越发凶狠凌厉，宁可硬扛伤痛也要将对手置于死地；只是这般以命搏命的打法全然不顾章法与身法，步伐愈发沉重，周身破绽也随之大开。\n\n&lt;color=#FFA030&gt;【浴血】\n每有一处未愈合的外伤（含包扎中的伤口，不含永久伤疤），近战伤害系数 +5%&lt;/color&gt;</description>
 				<statOffsets>
 					<MeleeDamageFactor>0.71</MeleeDamageFactor>
 					<MeleeHitChance>30</MeleeHitChance>
@@ -82,25 +82,24 @@
 		</degreeDatas>
 	</TraitDef>
 
-	<!-- 丰饶之手：植物收获效率 +35%（原生 DrugHarvestYield 与木材产量亦原生乘算此属性，150% 封顶）、种植速度 +27%（原生乘算全局工作速度，亦加速收获/砍伐工时）、全局工作速度 +10%；被动「丰饶」在收获（Harvest/HarvestDesignated）与砍伐（CutPlant/CutPlantDesignated）工作成功产出时 13% 概率额外掉 1 个同款物品 -->
+	<!-- 丰饶之手：植物收获效率 +28%（原生 DrugHarvestYield 与木材产量亦原生乘算此属性，150% 封顶）、移动速度 +0.3；被动「丰饶」在收获（Harvest/HarvestDesignated）与砍伐（CutPlant/CutPlantDesignated）工作成功产出时 13% 概率额外产出当前收获数量 50% 的同款物品（小数四舍五入） -->
 	<TraitDef>
 		<defName>Miles_S_BountifulHand</defName>
 		<commonality>0.05</commonality>
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#FFA030&gt;丰饶之手&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}的双手仿佛蒙受大地的赐福，指尖拂过之处禾苗茁壮，做起农活来干净利落、事半功倍。田垄之间总是硕果累累，收获时节更是常常能捧出意想不到的额外惊喜。\n\n&lt;color=#FFD700&gt;【丰饶】\n每次收获作物或砍伐树木成功产出时，有 13% 概率额外产出 1 份同款产物。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的双手仿佛蒙受大地的赐福，指尖拂过之处禾苗茁壮；步履轻快，穿行田垄之间格外利落。田垄之间总是硕果累累，收获时节更是常常能捧出意想不到的额外惊喜。\n\n&lt;color=#FFA030&gt;【丰饶】\n每次收获作物或砍伐树木成功产出时，有 13% 概率额外产出当前收获数量 50% 的同款产物。&lt;/color&gt;</description>
 				<statOffsets>
-					<PlantHarvestYield>0.35</PlantHarvestYield>
-					<PlantWorkSpeed>0.27</PlantWorkSpeed>
-					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+					<PlantHarvestYield>0.28</PlantHarvestYield>
+					<MoveSpeed>0.3</MoveSpeed>
 				</statOffsets>
 			</li>
 		</degreeDatas>
 		<modExtensions>
 			<li Class="MilesTraits.BountifulHandExtension">
 				<chance>0.13</chance>
-				<extraCount>1</extraCount>
+				<bonusFraction>0.5</bonusFraction>
 			</li>
 		</modExtensions>
 	</TraitDef>

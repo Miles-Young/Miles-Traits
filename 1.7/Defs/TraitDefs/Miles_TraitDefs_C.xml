@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- 优良（C）档位特性 -->
 
@@ -16,4 +16,21 @@
 			<li>NightOwl</li>
 		</conflictingTraits>
 	</TraitDef>
+
+	<!-- 求生意志：疼痛休克阈值提高，倒地后爬行更快 -->
+	<TraitDef>
+		<defName>Miles_C_WillToSurvive</defName>
+		<commonality>1.0</commonality>
+		<degreeDatas>
+			<li>
+				<label>&lt;color=#6BCB77&gt;求生意志&lt;/color&gt;</label>
+				<description>{PAWN_nameDef}求生的执念格外坚韧。哪怕身负重伤、濒临倒地，也会咬牙撑住意识，一寸寸向安全处爬去。</description>
+				<statOffsets>
+					<PainShockThreshold>0.08</PainShockThreshold>
+					<CrawlSpeed>0.3</CrawlSpeed>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
 </Defs>
+

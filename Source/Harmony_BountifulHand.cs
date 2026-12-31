@@ -10,7 +10,7 @@ namespace MilesTraits
 	public class BountifulHandExtension : DefModExtension
 	{
 		public float chance = 0.13f;
-		public int extraCount = 1;
+		public float bonusFraction = 0.5f;
 	}
 
 	// Resolve Def references lazily, only after Def loading has completed.
@@ -37,6 +37,7 @@ namespace MilesTraits
 
 	// RimWorld 1.7: QuestManager.Notify_PlantHarvested(Pawn, Thing) has a single call site in plant work completion,
 	// reached only when harvestedThingDef != null, the harvest did not fail, and the vanilla stack count is > 0.
+	// __1.stackCount is the final vanilla harvest quantity (YieldNow * PlantHarvestYield/DrugHarvestYield, rounded).
 	// Postfix leaves vanilla flow untouched and spawns the bonus stack separately (just like ThingComp.GetAdditionalHarvestYield),
 	// so quest progress (QuestPart_PlantsHarvested) and PlantsHarvested records are never double-counted and this patch cannot recurse.
 	[HarmonyPatch(typeof(QuestManager), nameof(QuestManager.Notify_PlantHarvested))]
@@ -75,22 +76,27 @@ namespace MilesTraits
 				return;
 
 			BountifulHandExtension ext = traitDef.GetModExtension<BountifulHandExtension>();
-			if (ext == null || ext.chance <= 0f || ext.extraCount <= 0)
+			if (ext == null || ext.chance <= 0f || ext.bonusFraction <= 0f)
 				return;
 
 			Map map = pawn.Map;
 			if (map == null)
 				return;
 
-			if (!Rand.Chance(ext.chance))
-				return;
-
 			ThingDef harvestedDef = harvestThing.def;
 			if (harvestedDef == null)
 				return;
 
+			// Round half up: 1 harvested item * 0.5 -> 1 bonus item; 3 * 0.5 -> 2.
+			int extraCount = Mathf.FloorToInt(harvestThing.stackCount * ext.bonusFraction + 0.5f);
+			if (extraCount <= 0)
+				return;
+
+			if (!Rand.Chance(ext.chance))
+				return;
+
 			Thing extra = ThingMaker.MakeThing(harvestedDef, null);
-			extra.stackCount = ext.extraCount;
+			extra.stackCount = extraCount;
 
 			// Match vanilla harvest item placement rules (same placement mode defaults as vanilla).
 			if (pawn.Faction != Faction.OfPlayer)
@@ -98,7 +104,7 @@ namespace MilesTraits
 
 			GenPlace.TryPlaceThing(extra, pawn.Position, map, ThingPlaceMode.Near);
 
-			string text = "Miles_BountifulHand_ExtraYield".Translate(ext.extraCount).Resolve();
+			string text = "Miles_BountifulHand_ExtraYield".Translate(extraCount).Resolve();
 			MoteMaker.ThrowText(pawn.DrawPos, map, text, MoteColor, 3.65f);
 		}
 	}

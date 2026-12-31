@@ -30,7 +30,7 @@
 | 阶级7 | +60%（`0.6`） | +30%（`0.3`） | +42%（`0.42`） | +21%（`0.21`） |
 
 - 四个字段均为 RimWorld 1.7 Core `StatDef`（`Data/Core/Defs/Stats/Stats_Pawns_WorkMedical.xml`），`defaultBaseValue=1`、`PercentZero` 显示，`statOffsets` 加值直接叠加到基础倍率上。
-- 关于「手术质量」：1.7 没有单独名为「手术质量」的 StatDef，按本模组既有写法（「编制血肉」`+0.10`、「死境阻截」`+0.25`）使用 `MedicalSurgerySuccessChance`（手术成功率系数，1.7 手术配方的 `successChanceFactorFromSkill` 之外的品质/成功率乘区属性）。已在提案中向玩家说明并获批。
+- 关于「手术质量」：1.7 没有单独名为「手术质量」的 StatDef，按本模组既有写法（「编织血肉」`+0.31`、「死境阻截」`+0.25`）使用 `MedicalSurgerySuccessChance`（手术成功率系数，1.7 手术配方的 `successChanceFactorFromSkill` 之外的品质/成功率乘区属性）。已在提案中向玩家说明并获批。
 - 无负面效果。每个阶位的 `degreeDatas/li` 中均配置 `<abilities><li>Miles_PathUpgrade</li></abilities>`，授予「道途晋阶」按钮。
 
 ### 描述文案（纯道途背景叙事，玩家指定格式）
