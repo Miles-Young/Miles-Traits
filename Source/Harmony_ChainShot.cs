@@ -1,34 +1,40 @@
 ﻿using HarmonyLib;
 using RimWorld;
 using System;
+using System.Collections.Generic;
 using Verse;
 
 namespace MilesTraits
 {
-	// Data-driven config for Chain Shot passive, declared on Miles_A_ChainShot.modExtensions.
+	// Data-driven config for the "fire again immediately" passive (Chain Shot / Torrent etc.).
+	// Declared on TraitDef.modExtensions. Defaults preserve the original Chain Shot behavior.
 	public class ChainShotExtension : DefModExtension
 	{
 		public float chance = 0.13f;
+		public string messageKey = "Miles_ChainShot_Triggered";
+		public float moteR = 0.702f;
+		public float moteG = 0.533f;
+		public float moteB = 1f;
 	}
 
-	internal static class MilesChainShotDefs
+	internal static class MilesChainShotUtility
 	{
-		private const string TraitName = "Miles_A_ChainShot";
+		private static List<TraitDef> cached;
 
-		private static TraitDef trait;
-		private static bool traitResolved;
-
-		internal static TraitDef Trait
+		internal static List<TraitDef> GetTraits()
 		{
-			get
+			if (cached == null)
 			{
-				if (!traitResolved)
+				cached = new List<TraitDef>();
+				List<TraitDef> defs = DefDatabase<TraitDef>.AllDefsListForReading;
+				for (int i = 0; i < defs.Count; i++)
 				{
-					trait = DefDatabase<TraitDef>.GetNamedSilentFail(TraitName);
-					traitResolved = true;
+					TraitDef def = defs[i];
+					if (def != null && def.GetModExtension<ChainShotExtension>() != null)
+						cached.Add(def);
 				}
-				return trait;
 			}
+			return cached;
 		}
 	}
 
@@ -71,12 +77,23 @@ namespace MilesTraits
 			if (props == null || !props.Ranged)
 				return;
 
-			TraitDef traitDef = MilesChainShotDefs.Trait;
-			if (traitDef == null || !pawn.story.traits.HasTrait(traitDef))
-				return;
+			List<TraitDef> traits = MilesChainShotUtility.GetTraits();
+			ChainShotExtension ext = null;
+			for (int i = 0; i < traits.Count; i++)
+			{
+				TraitDef traitDef = traits[i];
+				if (traitDef == null || !pawn.story.traits.HasTrait(traitDef))
+					continue;
 
-			ChainShotExtension ext = traitDef.GetModExtension<ChainShotExtension>();
-			if (ext == null || ext.chance <= 0f)
+				ChainShotExtension candidate = traitDef.GetModExtension<ChainShotExtension>();
+				if (candidate == null || candidate.chance <= 0f)
+					continue;
+
+				ext = candidate;
+				break;
+			}
+
+			if (ext == null)
 				return;
 
 			if (!Rand.Chance(ext.chance))
@@ -91,8 +108,8 @@ namespace MilesTraits
 				if (pawn.Spawned && pawn.Map != null)
 				{
 					MoteMaker.ThrowText(pawn.DrawPos, pawn.Map,
-						"Miles_ChainShot_Triggered".Translate().ToString(),
-						new UnityEngine.Color(0.702f, 0.533f, 1f), 2f);
+						ext.messageKey.Translate().ToString(),
+						new UnityEngine.Color(ext.moteR, ext.moteG, ext.moteB), 2f);
 				}
 
 				// Immediate extra fire action: no warmup, normal shot resolution.

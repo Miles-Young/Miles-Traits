@@ -62,4 +62,28 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
+
+	<!-- 倾泻：射击精度 -6；被动【倾泻】36% 概率跳过瞄准直接再次开火，可连锁（参考连珠） -->
+	<TraitDef>
+		<defName>Miles_EX_Torrent</defName>
+		<commonality>0.01</commonality>
+		<degreeDatas>
+			<li>
+				<label>&lt;color=#FFD700&gt;倾泻&lt;/color&gt;</label>
+				<description>{PAWN_nameDef}扣动扳机后枪火如泻，射击节奏凶猛急促，几乎不给自己留下从容瞄准的间隙。\n\n&lt;color=#FFD700&gt;【倾泻】\n每次开火时有 36% 概率无视瞄准时间，立刻再次开火（可连续触发）。&lt;/color&gt;</description>
+				<statOffsets>
+					<ShootingAccuracyPawn>-6</ShootingAccuracyPawn>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="MilesTraits.ChainShotExtension">
+				<chance>0.36</chance>
+				<messageKey>Miles_Torrent_Triggered</messageKey>
+				<moteR>1</moteR>
+				<moteG>0.843</moteG>
+				<moteB>0</moteB>
+			</li>
+		</modExtensions>
+	</TraitDef>
 </Defs>

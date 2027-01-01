@@ -7,5 +7,9 @@
 	<Miles_EX_MiracleDoctor.degreeDatas.0.label>&lt;color=#FFD700&gt;miracle doctor&lt;/color&gt;</Miles_EX_MiracleDoctor.degreeDatas.0.label>
 	<Miles_EX_WovenFlesh.degreeDatas.0.description>{PAWN_nameDef} handles flesh and wounds with consummate skill, stitching and weaving damaged tissue back together with needle and blade. {PAWN_pronoun}'s own constitution is a little tougher than most.\n\n&lt;color=#00FF00&gt; - +31% surgery success chance\n - +18% medical tend quality\n - +17% injury healing factor\n - +10% immunity gain speed\n - Active ability: limb regeneration (randomly restore one missing limb or organ of the target; 15-day cooldown)\n - Caster gains overexertion for 5 days; the regenerated pawn gains newly grown tissue for 10 days&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - While newly grown tissue is present: -10% pain shock threshold, -25% move speed&lt;/color&gt;</Miles_EX_WovenFlesh.degreeDatas.0.description>
 	<Miles_EX_WovenFlesh.degreeDatas.0.label>&lt;color=#FFD700&gt;woven flesh&lt;/color&gt;</Miles_EX_WovenFlesh.degreeDatas.0.label>
+
+	<!-- Torrent: -6 ShootingAccuracyPawn; passive 36% to skip aim and fire again, can chain (reference: Chain Shot). -->
+	<Miles_EX_Torrent.degreeDatas.0.description>{PAWN_nameDef} lets fire pour out in a brutal rhythm, barely leaving any room to aim before the next shot is already on its way.\n\n&lt;color=#FFD700&gt;[Torrent]\nEach time {PAWN_pronoun} fires, there is a 36% chance to ignore aiming time and fire again immediately (can trigger repeatedly).&lt;/color&gt;</Miles_EX_Torrent.degreeDatas.0.description>
+	<Miles_EX_Torrent.degreeDatas.0.label>&lt;color=#FFD700&gt;torrent&lt;/color&gt;</Miles_EX_Torrent.degreeDatas.0.label>
 </LanguageData>
 

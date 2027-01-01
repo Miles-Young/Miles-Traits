@@ -6,7 +6,7 @@
 
 ## 1. 统计口径与说明
 
-- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 26 个）。
+- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 27 个）。
 - **档位命名**：TraitDef `defName` 已按 `Miles_<档位代码>_<特性名>` 分类（D/C/B/A/S/EX/Path/Anomaly），规则与对照见 `docs/TraitTiers.md`；关联的 Thought/Hediff/Ability Def 与 Keyed 键名不变。
 - **原版特性（C 方案）**：
   - 提供“与本模组直接相关的原版特性”准确对照（含本模组设计文档中已参照 1.7.5041 的信息）。
@@ -36,10 +36,11 @@
 | 传奇 (S) | 无影灯下 | `Miles_S_ShadowlessLamp` / under the shadowless lamp | 0.05 | 治疗速度 +50%（`MedicalTendSpeed +0.5`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；传奇档橙色标签 `#FFA030` | 无（允许与奇迹医师、医师叠加） |
 | 传奇 (S) | 英雄气概 | `Miles_S_HeroicMettle` / heroic mettle | 0.05 | 意识 +30%（被动 Hediff `Miles_HeroicMettleConsciousness` 的 `capMods` offset +0.3，常驻显示在健康面板「病症 - 全身」并列出「意识 +30%」）；疼痛休克阈值 +15%（`PainShockThreshold +0.15`）；崩溃临界值 -15%（`MentalBreakThreshold -0.15`）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（允许与原版软弱等叠加） |
 | 传奇 (S) | 血战 | `Miles_S_BloodFight` / blood fight | 0.05 | 近战伤害系数 +71%（`MeleeDamageFactor +0.71` statOffsets，基础 1→1.71）；近战命中率 +30 评级点（`MeleeHitChance +30` statOffsets，曲线前，如格斗 10 命中 80%→96%）；疼痛休克阈值 +27%（`PainShockThreshold +0.27` statOffsets，原生 99% 上限封顶，基础 80%→99%）；近战闪避 -25 评级点（`MeleeDodgeChance -25` statOffsets，曲线前，格斗 25 级以下闪避归零）；移动速度 -0.25（`MoveSpeed -0.25` statOffsets，基础 3.0→2.75）；被动「浴血」：每有一处未愈合外伤（含包扎中伤口，不含永久伤疤/断肢缺失/疾病等，不设上限）近战伤害系数 +5%（`StatPart` 加算 0.05/处，如 4 处伤系数 171%→191%）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（玩家确认不设互斥） |
-| 传奇 (S) | 丰饶之手 | `Miles_S_BountifulHand` / bountiful hand | 0.05 | 植物收获效率 +28%（`PlantHarvestYield +0.28` statOffsets，150% 封顶；原生亦乘入药物作物效率与木材产量）；移动速度 +0.3（`MoveSpeed +0.3` statOffsets）；被动「丰饶」：收获工作（Harvest / HarvestDesignated）**与砍伐工作**（CutPlant / CutPlantDesignated）成功产出时 13% 概率额外产出当前收获数量 50% 的同款物品（小数四舍五入，1 份→1 份）并显示「丰饶 +{数量}」飘字（特性压制时失效，割草等无产出作业天然不触发，不重复计任务/统计）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（玩家确认不设互斥） |
+| 传奇 (S) | 丰饶之手 | `Miles_S_BountifulHand` / bountiful hand | 0.05 | 植物收获效率 +28%（`PlantHarvestYield +0.28` statOffsets，150% 封顶；原生亦乘入药物作物效率与木材产量）；种植工作速度 +21%（`PlantWorkSpeed +0.21` statOffsets）；移动速度 +0.3（`MoveSpeed +0.3` statOffsets）；被动「丰饶」：收获工作（Harvest / HarvestDesignated）**与砍伐工作**（CutPlant / CutPlantDesignated）成功产出时 13% 概率额外产出当前收获数量 50% 的同款物品（小数四舍五入，1 份→1 份）并显示「丰饶 +{数量}」飘字（特性压制时失效，割草等无产出作业天然不触发，不重复计任务/统计）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（玩家确认不设互斥） |
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +72%（`MedicalTendSpeed +0.72`）；治疗质量 +16%（`MedicalTendQuality +0.16`）；手术成功率 +13%（`MedicalSurgerySuccessChance +0.13`）；社交效果 +21%（`SocialImpact +0.21`）；每个治疗完的伤口有 21% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编织血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +31%（`MedicalSurgerySuccessChance +0.31`）；治疗质量 +18%（`MedicalTendQuality +0.18`）；愈合速度 +17%（`InjuryHealingFactor +0.17`）；免疫速度 +10%（`ImmunityGainSpeed +0.10`）；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
 | 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +36%（`MedicalSurgerySuccessChance +0.36`）；手术速度 -17%（`MedicalOperationSpeed -0.17`）；治疗质量 +30%（`MedicalTendQuality +0.30`）；治疗速度 -17%（`MedicalTendSpeed -0.17`）；精神崩溃阈值 +15%（`MentalBreakThreshold +0.15`，更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
+| 超凡 (EX) | 倾泻 | `Miles_EX_Torrent` / torrent | 0.01 | 射击精度 -6（`ShootingAccuracyPawn -6`）；被动【倾泻】：每次开火动作判定 1 次，36% 概率无视瞄准时间立刻再次开火（可连续触发；仅持枪小人远程武器 verb）；超凡档金色标签 `#FFD700` | 无 `conflictingTraits` |
 | 超凡 (EX) | 牛寻思之力 | `Miles_EX_MugirlRuminance` / mugirl ruminance | 0 | 被动「牛寻思」：同一张地图上每有 1 名同样拥有本特性的殖民者（不含自身），心灵敏感度 +100%（`PsychicSensitivity +1.0`/同伴）、冥想效力 +50%（`MeditationFocusGain +0.5`/同伴），由可见被动 Hediff `Miles_CattleThought`（severity = 同伴人数，statOffsets 按 severity 缩放）实时结算，常驻显示在健康面板「病症 - 全身」；**雪牛娘天生携带联动基因「雪牛大寻思」（`Miles_MugirlGreatRuminance`，Biotech）即自带本特性**；不参与随机抽取；仅在雪牛娘模组（`HAR.MugirlRace`）启用时存在 | 无 `conflictingTraits`；需 Royalty/Biotech（`MeditationFocusGain` StatDef 依赖，缺少则特性不加载）；雪牛娘专属，手动/事件给予 |
 | 道途 (Path) | 医师（阶级9，label 为「医师」） | `Miles_Path_Physician` / physician | 0 | 治疗速度 +42%（`MedicalTendSpeed +0.42`）；治疗质量 +21%（`MedicalTendQuality +0.21`）；授予「道途晋阶」按钮（`Miles_PathUpgrade`，无消耗/冷却，确认后晋阶至 8）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与奇迹医师、无影灯下叠加） |
 | 道途 (Path) | 医师（阶级8，label 为「医师」） | `Miles_Path_Physician8` / physician | 0 | 治疗速度 +53%（`MedicalTendSpeed +0.53`）；治疗质量 +26%（`MedicalTendQuality +0.26`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；手术质量/成功率 +13%（`MedicalSurgerySuccessChance +0.13`）；授予「道途晋阶」按钮（确认后晋阶至 7）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与其他医疗特性叠加） |
@@ -282,19 +283,35 @@
 - **机制备注**：常驻 5 项为 XML `statOffsets`（`1.7/Defs/TraitDefs/Miles_TraitDefs_S.xml` 及英文 DefInjected）；「浴血」为自定义 `RimWorld.StatPart` 子类 `MilesTraits.StatPart_BathInBlood`（`Source/StatPart_BathInBlood.cs`，参数 `factorPerInjury = 0.05`），通过 1.7 格式 XML 补丁 `Patches/Miles_BloodFight.xml`（`<Patch>` 根节点 + `PatchOperationAdd`）追加到 Core `MeleeDamageFactor.parts`（保留原版 Anomaly `StatPart_ShamblerCrawling` 不动），属性详情解释走 `Languages/*/Keyed/Miles_BloodFight.xml`；**已重编 `1.7/Assemblies/MilesTraits.dll`**。详见 `docs/S_传奇/TraitDesign_Miles_BloodFight.md`。
 
 ### 3.26 丰饶之手（`Miles_S_BountifulHand` / bountiful hand）
-- **定位**：传奇（S）档高收获效率与机动性增益特性（高植物收获效率、移动轻快，偶发额外收获惊喜）；`commonality=0.05`（S 档基准权重，可随机抽取）；橙色标签 `#FFA030`。
+- **定位**：传奇（S）档高种植/收获效率与机动性增益特性（高植物收获效率、种植工作轻快、移动敏捷，偶发额外收获惊喜）；`commonality=0.05`（S 档基准权重，可随机抽取）；橙色标签 `#FFA030`。
 - **常驻属性效果**（XML `statOffsets`）：
   - 植物收获效率 +28%（`PlantHarvestYield +0.28`：base 1 加算后乘种植技能与身体能力系数，最终 `maxValue=1.5` 封顶。原生 `DrugHarvestYield` 以 `PlantHarvestYield` 为 `statFactors` 乘数，故药物作物同步受益；原生木材结算亦用此属性，木材产量同步受益）。
-  - 移动速度 +0.3（`MoveSpeed +0.3`：基础 3.0 c/s 加算 0.3，基础值变为 3.3 c/s，再按原版移动速度相关因素结算；不再提供种植速度/全局工作速度加成）。
+  - 种植工作速度 +21%（`PlantWorkSpeed +0.21`：base 1 加算后乘 `WorkSpeedGlobal`、种植技能与身体能力系数，作用于播种与收获工作速度；不提供全局工作速度加成）。
+  - 移动速度 +0.3（`MoveSpeed +0.3`：基础 3.0 c/s 加算 0.3，基础值变为 3.3 c/s，再按原版移动速度相关因素结算）。
 - **被动「丰饶」**（中文 `#FFA030` 块 `【丰饶】`，英文 `#FFD700` 块标题 `Bounty:`，飘字键 `Miles_BountifulHand_ExtraYield`）：
   - **触发条件（玩家拍板，2026-12-31 更新）**：收获工作（`Harvest` / `HarvestDesignated`）**与砍伐工作**（`CutPlant` / `CutPlantDesignated`）——"收获作物"和"砍倒树木"都算；且该次作业实际成功产出了物品（`harvestedThingDef != null`、未收获失败、结算产量 `num > 0`，由 `QuestManager.Notify_PlantHarvested` 的唯一调用点天然保证）。割草等无产出作业天然不触发（`harvestedThingDef` 为 null → 原版不产出 → 不会调用 notify）。触发后 13% 概率（`Rand.Chance`）额外生成数量 = `Mathf.FloorToInt(harvestThing.stackCount * 0.5f + 0.5f)` 的同款物品（即当前原版最终收获数量的 50%，小数四舍五入：1 份→1 份、2 份→1 份、3 份→2 份），`ThingMaker.MakeThing(thing.def, null)` 放在收获者附近（`ThingPlaceMode.Near`），并弹出金色飘字「丰饶 +{额外数量}」（英文 `Bounty +{额外数量}`）。
   - **作物范围（玩家拍板）**：收获工作产出的全部作物物品均参与判定（含种植/野生收获作物、草药、烟叶、啤酒花等，不按 `IsDrug` 过滤）。
   - **压制与计数**：`TraitSet.HasTrait` 在 1.7 原生检查 `Trait.Suppressed`，特性被压制时被动失效；额外物品生成与放置完全独立于原版物品，不重复调用 `Notify_PlantHarvested`、不额外增加 `PlantsHarvested` 记录，不污染收获任务计数且不会递归触发自身。
 - **标签与描述**：S 档惯例纯背景叙事 + 「【丰饶】」被动说明块；不手写 `statOffsets` 绿字（由原生特性提示自动列出）。
 - **冲突/叠加**：无 `conflictingTraits`（玩家确认不设互斥），可与播种熟手（`PlantWorkSpeed`/`PlantHarvestYield`）、兰心蕙性（`WorkSpeedGlobal`）等任意叠加。
-- **机制备注**：2 项常驻为 XML `statOffsets`（`1.7/Defs/TraitDefs/Miles_TraitDefs_S.xml` 及英文 DefInjected）；被动「丰饶」由 `TraitDef.modExtensions` 的 `BountifulHandExtension`（`chance=0.13`、`bonusFraction=0.5`）配置参数，配合 `Source/Harmony_BountifulHand.cs` 的 `QuestManager.Notify_PlantHarvested` Postfix 实现，飘字走 `Languages/*/Keyed/Miles_BountifulHand.xml`；**已重编 `1.7/Assemblies/MilesTraits.dll`**。详见 `docs/S_传奇/TraitDesign_Miles_BountifulHand.md`。
+- **机制备注**：3 项常驻为 XML `statOffsets`（`1.7/Defs/TraitDefs/Miles_TraitDefs_S.xml` 及英文 DefInjected）；被动「丰饶」由 `TraitDef.modExtensions` 的 `BountifulHandExtension`（`chance=0.13`、`bonusFraction=0.5`）配置参数，配合 `Source/Harmony_BountifulHand.cs` 的 `QuestManager.Notify_PlantHarvested` Postfix 实现，飘字走 `Languages/*/Keyed/Miles_BountifulHand.xml`；**已重编 `1.7/Assemblies/MilesTraits.dll`**。详见 `docs/S_传奇/TraitDesign_Miles_BountifulHand.md`。
 
-### 3.27 牛寻思之力（`Miles_EX_MugirlRuminance` / mugirl ruminance）
+### 3.27 倾泻（`Miles_EX_Torrent` / torrent）
+- **定位**：超凡（EX）档远程射手被动特性（参考「连珠」机制）；`commonality=0.01`（EX 档基准权重，可随机抽取）；金色标签 `#FFD700`。
+- **常驻属性效果**（XML `statOffsets`）：
+  - 射击精度 -6（`ShootingAccuracyPawn -6`，同原版冷枪手/连珠使用的 StatDef，负值表示命中惩罚）。
+- **被动「倾泻」**（金色 `#FFD700` 块 `【倾泻】`，英文块标题 `[Torrent]`，飘字键 `Miles_Torrent_Triggered`）：
+  - **触发**：每次开火动作判定 1 次（连发武器按一次开火动作判定，不按每发子弹判定）。
+  - **概率**：36%（`modExtensions` → `MilesTraits.ChainShotExtension.chance`）。
+  - **效果**：无视瞄准/预热时间，立即再次开火（走原版 `Verb.WarmupComplete()` 正常射击结算；不是凭空额外结算一发）。
+  - **连锁**：可连续触发（额外开火动作结束后再次按 36% 判定）；代码内置硬上限（MaxChain=20）防止极端递归。
+  - **反馈**：每次触发时对持枪小人弹出金色飘字「倾泻！」（EN `Torrent!`）；连锁触发时每次都会弹字。
+  - **范围/安全**：仅持枪小人的远程武器 verb 生效（`EquipmentSource != null`、非近战、`verbProps.Ranged`）；不含炮塔/动物/非远程投射 verb。目标失效/不可命中/动作者死亡或未生成/verb 不可用时不触发；异常捕获后仅记录日志，不移除特性。
+- **标签与描述**：背景叙事 + 金色「【倾泻】」被动说明块（中英一致）；不手写 `statOffsets` 绿字（由原生特性提示自动列出）。
+- **冲突/叠加**：无 `conflictingTraits`；与连珠/其他射击特性按原生规则叠加（同时持有时各自 trait 的扩展都会参与判定，但本补丁按 pawn 持有的第一个匹配 trait 触发一次）。
+- **机制备注**：属性为 XML `statOffsets`（`1.7/Defs/TraitDefs/Miles_TraitDefs_EX.xml` 及英文 DefInjected）；被动复用 `Source/Harmony_ChainShot.cs` 的数据驱动 `ChainShotExtension` + `Patch_ChainShot`（Postfix `Verb.TryCastNextBurstShot`，`state==Idle` 时判定），Keyed 文案在 `Languages/*/Keyed/Miles_ChainShot.xml`。详见 `docs/EX_超凡/TraitDesign_Miles_Torrent.md`。
+
+### 3.28 牛寻思之力（`Miles_EX_MugirlRuminance` / mugirl ruminance）
 - **定位**：雪牛娘（Mugirl）专属的超凡（EX）档共鸣型增益特性；`commonality=0`（不参与随机抽取，只能由玩家/事件/模组手动给予）；金色标签 `#FFD700`；**仅在雪牛娘模组 `HAR.MugirlRace` 启用时存在**（Def 与补丁都放在 `IfModActive` 条件目录 `1.7/Mugirl/` 下）。
 - **常驻被动「牛寻思」**（金色 `#FFD700` 块 `【牛寻思】`，英文块标题 `Mugirl ruminance:`）：
   - **计数口径（玩家拍板）**：同一张地图上每有 1 名**同样拥有「牛寻思之力」的殖民者**（不含自身），自身即获得一份加成。计数口径为该地图 `Map.mapPawns.FreeColonists`（玩家派系自由殖民者）中持有该特性且未死亡的小人；囚犯、访客不计入。
