@@ -46,8 +46,8 @@
 | 道途 (Path) | 医师（阶级9，label 为「医师」） | `Miles_Path_Physician` / physician | 0 | 治疗速度 +42%（`MedicalTendSpeed +0.42`）；治疗质量 +21%（`MedicalTendQuality +0.21`）；授予「道途晋阶」按钮（`Miles_PathUpgrade`，无消耗/冷却，确认后晋阶至 8）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与奇迹医师、无影灯下叠加） |
 | 道途 (Path) | 医师（阶级8，label 为「医师」） | `Miles_Path_Physician8` / physician | 0 | 治疗速度 +53%（`MedicalTendSpeed +0.53`）；治疗质量 +26%（`MedicalTendQuality +0.26`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；手术质量/成功率 +13%（`MedicalSurgerySuccessChance +0.13`）；授予「道途晋阶」按钮（确认后晋阶至 7）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与其他医疗特性叠加） |
 | 道途 (Path) | 医师（阶级7，label 为「医师」） | `Miles_Path_Physician7` / physician | 0 | 治疗速度 +60%（`MedicalTendSpeed +0.6`）；治疗质量 +30%（`MedicalTendQuality +0.3`）；手术速度 +42%（`MedicalOperationSpeed +0.42`）；手术质量/成功率 +21%（`MedicalSurgerySuccessChance +0.21`）；授予「道途晋阶」按钮（链顶禁用并提示已臻至巅峰）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与其他医疗特性叠加） |
-| 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0 | 进食速度 -50%（`EatingSpeed -0.50`）；免疫食用尸体/人肉/腐烂尸体与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（XML Patch nullifyingTraits，尸体含人畜）；直接食用尸体（人畜皆可）后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`）；不参与随机抽取 | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
-| 异象 (Anomaly) | 迷雾之主 | `Miles_Anomaly_MistLord` / mist lord | 0 | 移动速度 +0.5（`MoveSpeed 0.5`）；社交影响力 -25%（`SocialImpact 0.75`）；免疫灰帷（`GrayPall`）与死灵尘（`DeadlifeDust`）造成的负面心情（XML Patch nullifyingTraits）；主动技能“唤起迷雾”（`Miles_SummonMist`，冷却 5 天）：自身周围释放半径 5 格死灵尘，可唤醒尸体；**名称颜色动画**（`TraitLabelColorExtension`，pulse：红色亮度呼吸、周期 3 秒、幅度 25%，暂停即静止；作用于所有显示特性名的界面）；不参与随机抽取 | 需异象 DLC（`MayRequire="Ludeon.RimWorld.Anomaly"`，无异象时该特性不出现） |
+| 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0 | 进食速度 -50%（`EatingSpeed -0.50`）；社交效果 -50%（`SocialImpact 0.5`）；饥饿速率 +100%（`hungerRateFactor 2.0`）；血液循环 +37% / 消化能力 +27%（隐藏 Hediff `Miles_HarbingerFeralBody` 的 `capMods`）；免疫食用尸体/人肉/腐烂尸体与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（XML Patch nullifyingTraits，尸体含人畜）；直接食用尸体（人畜皆可）后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`）；不参与随机抽取 | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
+| 异象 (Anomaly) | 迷雾之主 | `Miles_Anomaly_MistLord` / mist lord | 0 | 移动速度 +0.5（`MoveSpeed 0.5`）；社交影响力 -25%（`SocialImpact 0.75`）；免疫灰帷（`GrayPall`）与死灵尘（`DeadlifeDust`）造成的负面心情（XML Patch nullifyingTraits）；主动技能“唤起迷雾”（`Miles_SummonMist`，冷却 5 天）：自身周围释放半径 5 格死灵尘，可唤醒尸体；**名称颜色动画**（`TraitLabelColorExtension`，pulse：红金 `#C55A2B` 亮度呼吸、周期 3 秒、幅度 35%，暂停即静止；作用于所有显示特性名的界面）；不参与随机抽取 | 需异象 DLC（`MayRequire="Ludeon.RimWorld.Anomaly"`，无异象时该特性不出现） |
 
 ## 3. 本模组特性明细
 
@@ -157,10 +157,14 @@
 - **定位**：异象风味特性（参考原版 Harbinger Tree 命名风格；无 Anomaly DLC 硬依赖；`commonality=0`，不参与随机抽取）。
 - **效果**：
   - 常驻：进食速度 -50%（`EatingSpeed -0.50`）。
+   - 常驻：社交效果 -50%（`SocialImpact` statFactor `0.5`）。
+   - 常驻：饥饿速率 +100%（`TraitDegreeData.hungerRateFactor` = `2.0`；`TraitSet.HungerRateFactor` 从 1.0 起对各特性的该值**相乘**，故 2.0 即 ×2）。
+   - 常驻：血液循环 +37%、消化能力 +27%（`PawnCapacityDef` `BloodPumping` / `Metabolism`，label 分别为 "blood pumping" / "digestion"）。PawnCapacity 无法由 `TraitDef` 直接改写，改由隐藏 Hediff `Miles_HarbingerFeralBody`（「非人体魄」）的 `stages.capMods` 提供，并通过 `PassiveTraitHediffExtension` 随特性自动挂载/移除。
   - 常驻免疫（负面心情）：食用尸体/人肉/腐烂尸体（`AteCorpse`、`AteHumanlikeMeatDirect`、`AteHumanlikeMeatAsIngredient`、`AteRawHumanlikeMeat`、`AteRottenFood`）以及观察尸体、屠宰人类、穿戴死者衣物/人皮衣物（`ObservedLayingCorpse`、`ObservedLayingRottingCorpse`、`ButcheredHumanlikeCorpse`、`KnowButcheredHumanlikeCorpse`、`ButcheredHumanlikeCorpseOpinion`、`DeadMansApparel`、`HumanLeatherApparelSad`）。
   - 尸体范围：人畜共用 `Verse.Corpse`，上述免疫对人与动物尸体一律生效；生吃屠宰后的动物肉/生鱼仍按原版给 `AteRawFood`（-7），不在免疫范围内。
   - 触发：仅直接食用尸体（Corpse）后，获得/刷新“厄兆饱足”（1天，60000 ticks，可刷新）；人畜尸体均触发。
   - 厄兆饱足：心情 +6（Thought `Miles_HarbingerSatietyMood`，`ThoughtWorker_Hediff`）；伤口愈合速度 x11.0（Hediff `Miles_HarbingerSatiety`，`InjuryHealingFactor` factor 11.0）。
+- **描述结构**：特殊机制小标题为 **【非人品味】**（红金 `#C55A2B`，与本模组其他档位的 `【…】` 小标题同规则）；「非人品味」即上面的免疫 + 厄兆饱足，**行为未改**，只是定名。
 - **机制备注**：常驻数值与免疫通过 XML/Patch 实现；尸体摄入触发通过 C# Harmony Postfix（`Thing.Ingested(Pawn ingester, float nutritionWanted)`，RimWorld 1.7 的进食主入口，调用方 `RimWorld.Toils_Ingest.FinalizeIngest`；`__instance is Corpse` 时判定为直接食用尸体）。未纳入正面食人思绪或未列出的其他思绪。
 
 ### 3.13 灶台熟手（`Miles_D_StoveHand` / stove hand）

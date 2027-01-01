@@ -4,6 +4,10 @@
 - 新增异象风味特性 `Miles_Anomaly_HarbingerAppetite`（厄兆胃口 / harbinger appetite），commonality `0`（不参与随机抽取，由事件/任务/角色编辑器给予）。
 - **名称颜色动画**：特性名（标签）颜色会**脉动**——以标签自带的红金 `#C55A2B`（异象档统一色）为基准，在「向黑变暗」与「向白变亮」之间呼吸，周期 3 秒、幅度 35%；**游戏暂停时动画随之静止**（时钟源为游戏 tick）。与「迷雾之主」共用同一套 `TraitLabelColorExtension` 声明，异象档两个特性观感统一。
 - 常驻：进食速度 `-50%`（`EatingSpeed -0.50`）。
+- 常驻：社交效果 `-50%`（`SocialImpact` statFactor `0.5`）。
+- 常驻：饥饿速率 `+100%`（`TraitDegreeData.hungerRateFactor` = `2.0`；`TraitSet.HungerRateFactor` 从 1.0 起相乘，2.0 即 ×2）。
+- 常驻：血液循环 `+37%`、消化能力 `+27%`（`PawnCapacityDef` `BloodPumping` / `Metabolism`）。PawnCapacity 无法由 `TraitDef` 直接改写，改由隐藏 Hediff `Miles_HarbingerFeralBody`（「非人体魄」）的 `stages.capMods` 提供，通过 `PassiveTraitHediffExtension` 随特性自动挂载/移除（复用「英雄气概」的同一套机制，不新增 C#）。
+- **特殊机制小标题**：描述里的 `【非人品味】`（红金 `#C55A2B`）即下面这条免疫 + 「厄兆饱足」；**行为未改**，只是定名。
 - 常驻免疫：免疫食用尸体/人肉相关负面进食心情（`AteCorpse`、`AteHumanlikeMeatDirect`、`AteHumanlikeMeatAsIngredient`、`AteRawHumanlikeMeat`、`AteRottenFood`），并免疫观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（`ObservedLayingCorpse`、`ObservedLayingRottingCorpse`、`ButcheredHumanlikeCorpse`、`KnowButcheredHumanlikeCorpse`、`ButcheredHumanlikeCorpseOpinion`、`DeadMansApparel`、`HumanLeatherApparelSad`）。
   - 尸体范围：1.7 的 `Verse.Corpse` 是人和动物共用的唯一尸体类（原版 `AteCorpse` 文案为 "a dead creature"），因此上述免疫对**人畜尸体一律生效**；吃动物尸体同样会触发「厄兆饱足」。
   - 生吃屠宰后的动物肉/生鱼仍按原版给 `AteRawFood`（-7），本次未纳入免疫范围。
@@ -26,4 +30,4 @@
 ## 验证计划（需实际执行）
 - 编译：通过（本机无 .NET 10 SDK，改用官方 Roslyn 编译器包 `Microsoft.Net.Compilers.Toolset 4.14.0` + `Microsoft.NETCore.App.Ref 10.0.16`，`/nostdlib+` + net10.0 引用程序集，0 错误）。
 - RimWorld 1.7 启动后检查日志无红错（1.7 日志路径：`%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log`）。
-- 游戏内：特性显示；进食速度下降；吃尸体/人肉无对应负面心情；观察尸体/屠宰/穿死者衣物或人皮无对应负面心情；直接吃尸体后获得 1 天“厄兆饱足”（心情+6、愈合明显加速）；重复吃尸体刷新时长；非尸体食物不触发。
+- 游戏内：特性显示；进食速度下降；社交效果减半；饥饿速率翻倍；健康面板「非人体魄」显示血液循环 137% / 消化能力 127%；吃尸体/人肉无对应负面心情；观察尸体/屠宰/穿死者衣物或人皮无对应负面心情；直接吃尸体后获得 1 天“厄兆饱足”（心情+6、愈合明显加速）；重复吃尸体刷新时长；非尸体食物不触发。

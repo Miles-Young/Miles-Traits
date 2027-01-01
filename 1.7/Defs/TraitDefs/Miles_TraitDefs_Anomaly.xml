@@ -9,10 +9,15 @@
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#C55A2B&gt;厄兆胃口&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}对尸骸与生肉怀有异象般的饥渴。{PAWN_pronoun}进食缓慢，却能从亵渎般的饱餐中获得可怖的愈合力。\n\n&lt;color=#00FF00&gt; - 不受食用尸体（人畜皆可）/人肉/腐烂尸体造成的进食负面心情影响\n - 不受观察尸体、屠宰人类、穿戴死者衣物/人皮衣物造成的相关负面心情影响\n - 直接食用尸体（人畜皆可）后获得“厄兆饱足”（1天，可刷新）：心情 +6，伤口愈合速度 x1100%&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - 进食速度 -50%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对尸骸与生肉怀有异象般的饥渴。{PAWN_pronoun}进食缓慢，却能从亵渎般的饱餐中获得可怖的愈合力。\n\n&lt;color=#C55A2B&gt;【非人品味】\n不受食用尸体（人畜皆可）/人肉/腐烂尸体造成的进食负面心情影响。\n不受观察尸体、屠宰人类、穿戴死者衣物/人皮衣物造成的相关负面心情影响。\n直接食用尸体（人畜皆可）后获得“厄兆饱足”（1天，可刷新）：心情 +6，伤口愈合速度 x1100%。&lt;/color&gt;\n\n&lt;color=#00FF00&gt; - 血液循环 +37%\n - 消化能力 +27%&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - 进食速度 -50%\n - 饥饿速率 +100%\n - 社交效果 -50%&lt;/color&gt;</description>
 				<statOffsets>
 					<EatingSpeed>-0.50</EatingSpeed>
 				</statOffsets>
+				<statFactors>
+					<SocialImpact>0.5</SocialImpact>
+				</statFactors>
+				<!-- 饥饿速率是乘数：TraitSet.HungerRateFactor 从 1.0 起对各特性的该值相乘，2.0 即饥饿速率 +100% -->
+				<hungerRateFactor>2.0</hungerRateFactor>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -22,6 +27,10 @@
 				<clock>game</clock>
 				<period>3</period>
 				<amplitude>0.35</amplitude>
+			</li>
+			<!-- 非人体魄：PawnCapacity（血液循环 / 消化能力）加成，由隐藏 Hediff 的 capMods 提供 -->
+			<li Class="MilesTraits.PassiveTraitHediffExtension">
+				<hediff>Miles_HarbingerFeralBody</hediff>
 			</li>
 		</modExtensions>
 	</TraitDef>
