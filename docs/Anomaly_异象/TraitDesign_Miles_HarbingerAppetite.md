@@ -2,7 +2,7 @@
 
 ## 目标与玩家可见行为
 - 新增异象风味特性 `Miles_Anomaly_HarbingerAppetite`（厄兆胃口 / harbinger appetite），commonality `0`（不参与随机抽取，由事件/任务/角色编辑器给予）。
-- **名称颜色动画**：特性名（标签）颜色会**脉动**——以标签自带的暗金 `#B8860B`（异象档统一色）为基准，在「向黑变暗」与「向白变亮」之间呼吸，周期 3 秒、幅度 35%；**游戏暂停时动画随之静止**（时钟源为游戏 tick）。与「迷雾之主」共用同一套 `TraitLabelColorExtension` 声明，异象档两个特性观感统一。
+- **名称颜色动画**：特性名（标签）颜色会**脉动**——以标签自带的红金 `#C55A2B`（异象档统一色）为基准，在「向黑变暗」与「向白变亮」之间呼吸，周期 3 秒、幅度 35%；**游戏暂停时动画随之静止**（时钟源为游戏 tick）。与「迷雾之主」共用同一套 `TraitLabelColorExtension` 声明，异象档两个特性观感统一。
 - 常驻：进食速度 `-50%`（`EatingSpeed -0.50`）。
 - 常驻免疫：免疫食用尸体/人肉相关负面进食心情（`AteCorpse`、`AteHumanlikeMeatDirect`、`AteHumanlikeMeatAsIngredient`、`AteRawHumanlikeMeat`、`AteRottenFood`），并免疫观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（`ObservedLayingCorpse`、`ObservedLayingRottingCorpse`、`ButcheredHumanlikeCorpse`、`KnowButcheredHumanlikeCorpse`、`ButcheredHumanlikeCorpseOpinion`、`DeadMansApparel`、`HumanLeatherApparelSad`）。
   - 尸体范围：1.7 的 `Verse.Corpse` 是人和动物共用的唯一尸体类（原版 `AteCorpse` 文案为 "a dead creature"），因此上述免疫对**人畜尸体一律生效**；吃动物尸体同样会触发「厄兆饱足」。
