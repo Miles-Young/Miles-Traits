@@ -34,7 +34,7 @@
   - S 传奇：橙色 `#FFA030`
   - EX 超凡：金色 `#FFD700`
   - Path 道途：`#8FE8FF`
-  - Anomaly 异象：红色 `#FF4D4D`
+  - Anomaly 异象：暗金 `#B8860B`
 - **实现方式（纯 XML，无 C#）**：
   - 经核对 RimWorld 1.7 `Assembly-CSharp.dll` IL：`TraitDef` 与 `TraitDegreeData` 均**无原生颜色字段**；但标签文本 `GetLabelCapFor` → `GenText.CapitalizeFirst` 内部调用 `GenText.FirstLetterBetweenTags`（专门跳过 `<…>` 标签处理首字母），因此 `label` 中的 `<color=…>` 会被完整保留；人物面板 `CharacterCardUtility.DoLeftSection` 通过 `Widgets.Label(rect, tr.LabelCap)` 绘制（富文本渲染），且全部 `Trait.Label` 调用方均不调用 `StripRichTextTags`。
   - 因此把各档位对应的 `<color=#RRGGBB>` 直接写进 `<label>`（中）与英文 DefInjected `label`（英）即可让特性名称显示专属色。

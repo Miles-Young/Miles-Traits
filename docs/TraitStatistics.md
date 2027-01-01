@@ -178,7 +178,7 @@
   - 常驻：社交影响力 -25%（`SocialImpact 0.75`）。
   - 免疫负面心情：灰帷 `GrayPall`（-3 / 暴露 -6）与死灵尘 `DeadlifeDust`（-4/-8/-12），通过 XML Patch 向两个原版 ThoughtDef 追加 `nullifyingTraits`。
   - 主动技能「唤起迷雾」`Miles_SummonMist`（冷却 5 天 = 300000 ticks）：自身周围释放半径 5 格死灵尘，被笼罩的尸体可能被唤醒为游荡者。
-  - 名称颜色动画：`TraitLabelColorExtension`（`mode=pulse`）——以标签自带红色 `#FF4D4D` 为基准，亮度在 ±25% 之间呼吸，周期 3 秒；时间源为游戏 tick（**暂停即静止**）；作用于角色卡、社会卡、成长时刻、属性说明、tooltip 等**所有**显示特性名的界面。
+  - 名称颜色动画：`TraitLabelColorExtension`（`mode=pulse`）——以标签自带暗金 `#B8860B` 为基准，在「向黑变暗」与「向白变亮」之间呼吸，幅度 ±35%，周期 3 秒；时间源为游戏 tick（**暂停即静止**）；作用于角色卡、社会卡、成长时刻、属性说明、tooltip 等**所有**显示特性名的界面。
 - **机制备注**：常驻数值与免疫用 XML 实现；技能用自定义 C# 组件（`Source/CompAbilityEffect_MilesSummonMist.cs`）：`GasUtility.AddGas(center, map, GasType.DeadlifeDust, radius)` 精确铺满半径 5 格（每格 2 点），`GasUtility.AddDeadifeGas` 保留原版「标记尸体以便唤醒为游荡者」的行为。特性与能力均以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
 
 ### 3.15 被异象触碰的怪奇盟友（`Miles_MistTouchedScholar` / `Miles_HarbingTouchedStranger`）

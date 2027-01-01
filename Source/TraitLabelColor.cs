@@ -393,7 +393,7 @@ namespace MilesTraits
 		}
 
 		// Scales the color between a dark and a bright version of itself. Scaling the channels
-		// directly barely changes a saturated color like #FF4D4D (the red channel is already at
+		// directly barely changes a saturated color like #FF0000 (the red channel is already at
 		// 255 and gets clamped), so the dark end mixes towards black and the bright end towards
 		// white instead. That keeps the whole swing visible.
 		private static Color ScaleBrightness(Color color, float amount)

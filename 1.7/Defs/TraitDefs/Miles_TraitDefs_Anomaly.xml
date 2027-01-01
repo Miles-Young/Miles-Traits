@@ -8,13 +8,22 @@
 		<commonality>0</commonality>
 		<degreeDatas>
 			<li>
-				<label>&lt;color=#FF4D4D&gt;厄兆胃口&lt;/color&gt;</label>
+				<label>&lt;color=#B8860B&gt;厄兆胃口&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}对尸骸与生肉怀有异象般的饥渴。{PAWN_pronoun}进食缓慢，却能从亵渎般的饱餐中获得可怖的愈合力。\n\n&lt;color=#00FF00&gt; - 不受食用尸体（人畜皆可）/人肉/腐烂尸体造成的进食负面心情影响\n - 不受观察尸体、屠宰人类、穿戴死者衣物/人皮衣物造成的相关负面心情影响\n - 直接食用尸体（人畜皆可）后获得“厄兆饱足”（1天，可刷新）：心情 +6，伤口愈合速度 x1100%&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - 进食速度 -50%&lt;/color&gt;</description>
 				<statOffsets>
 					<EatingSpeed>-0.50</EatingSpeed>
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 名称颜色动画：脉动（pulse），周期 3 秒、幅度 35%，以标签自带的 #B8860B 为基准；时钟=game 表示暂停时静止 -->
+			<li Class="MilesTraits.TraitLabelColorExtension">
+				<mode>pulse</mode>
+				<clock>game</clock>
+				<period>3</period>
+				<amplitude>0.35</amplitude>
+			</li>
+		</modExtensions>
 	</TraitDef>
 
 	<!-- 迷雾之主：异象风味特性，行动敏捷但社交影响力更低；对灰帷与死灵尘免疫，可主动唤起死灵迷雾 -->
@@ -23,7 +32,7 @@
 		<commonality>0</commonality>
 		<degreeDatas>
 			<li>
-				<label>&lt;color=#FF4D4D&gt;迷雾之主&lt;/color&gt;</label>
+				<label>&lt;color=#B8860B&gt;迷雾之主&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}行走于迷雾之间，如渊薮之主。{PAWN_pronoun}的步伐比常人更快，却也更难与他人建立联结；灰雾与死灵尘对{PAWN_objective}而言不过是寻常天气。\n\n&lt;color=#00FF00&gt; - 不受灰帷（gray pall）造成的负面心情影响\n - 不受死灵尘（deadlife dust）造成的负面心情影响\n - 主动技能“唤起迷雾”：在自身周围释放半径5格的死灵尘&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - 社交影响力 -25%&lt;/color&gt;</description>
 				<statOffsets>
 					<MoveSpeed>0.5</MoveSpeed>
@@ -37,7 +46,7 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<!-- 名称颜色动画：脉动（pulse），周期 3 秒、幅度 35%，以标签自带的 #FF4D4D 为基准；时钟=game 表示暂停时静止 -->
+			<!-- 名称颜色动画：脉动（pulse），周期 3 秒、幅度 35%，以标签自带的 #B8860B 为基准；时钟=game 表示暂停时静止 -->
 			<li Class="MilesTraits.TraitLabelColorExtension">
 				<mode>pulse</mode>
 				<clock>game</clock>
