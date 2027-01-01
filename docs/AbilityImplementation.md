@@ -18,7 +18,7 @@
 | **F. 概率被动（事件钩子）** | 某个**游戏事件**发生时按概率给效果 | `DefModExtension`（参数）+ Harmony `Postfix`/`Prefix` 挂在原版事件上 | XML + C# | 连珠 & 倾泻（共享 `ChainShotExtension`）、丰饶之手（`BountifulHandExtension`）、兰心蕙性·解语（`OrchidHeartJieyuExtension`）、奇迹医师（`TendUtility.DoTend`）、厄兆胃口（`Thing.Ingested`）、战祸心魔（`RecordsUtility.Notify_PawnKilled` + `Need_Rest.TickResting`） |
 | **G. 主动技能** | 玩家**主动点击**释放 | `AbilityDef` + `CompAbilityEffect`（或 `AbilityComp` + 自定义 `gizmoClass`） | XML + C# | 肢体再生、生体复生（继承原版 `CompAbilityEffect_Resurrect`）、唤起迷雾、道途晋阶（`Command_MilesPathUpgrade`，不走原版施法 Job） |
 | **H. StatPart 挂原版属性** | 加值是**按状态实时计算**的函数（不是常量） | `StatPart` 子类 + XML Patch 注入原版 `StatDef.parts` | C# + XML Patch | 血战·浴血（`StatPart_BathInBlood` 挂 `MeleeDamageFactor`） |
-| **I. XML Patch（纯数据改写）** | 只需改原版 Def 的数据，不需要运行时逻辑 | `Patches/*.xml` 的 `PatchOperation*` | XML | 厄兆胃口（`nullifyingTraits` 免疫负面心情）、迷雾之主（免疫灰帷/死灵尘） |
+| **I. XML Patch（纯数据改写）** | 只需改原版 Def 的数据，不需要运行时逻辑 | `Patches/*.xml` 的 `PatchOperation*` | XML | 血战的「浴血」StatPart 挂载、夜猫子/裸体主义的对位互斥 |
 | **J. 标签颜色动画** | 特性**名字的颜色**随时间变化 | `DefModExtension` + Harmony Postfix 改写 `Trait.Label`/`Trait.LabelCap` 返回串里的 `<color=#…>` | XML + C# | 迷雾之主（pulse 红色呼吸，暂停即静止） |
 
 ---
@@ -129,7 +129,7 @@ public class StatPart_X : StatPart
 **必须**用 `MilesTraitUtil.HasTrait` 判定（被压制特性不生效），并覆写 `ExplanationPart` 输出解释。
 
 ### I. XML Patch
-只改原版 Def 数据（如 `nullifyingTraits`、`<label>`、`<statFactors>`）时，用 `Patches/` 下的 `PatchOperation*`，
+只改原版 Def 数据（如 `<label>`、`<statFactors>`）时，用 `Patches/` 下的 `PatchOperation*`；**但如果目的是"用自己的特性屏蔽某个原版思绪"，要用特性自带的 `disallowedThoughts` / `disallowedThoughtsFromIngestion`**（见机制 A），不要去改原版 ThoughtDef 的 `nullifyingTraits`——原版 `FoodUtility.TryAddIngestThought` 根本不查它。
 不要直接改原版文件；跨模组补丁加 `PatchOperationFindMod` 或用 `LoadFolders.xml` 条件加载。
 
 ### J. 标签颜色动画

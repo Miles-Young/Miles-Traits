@@ -17,7 +17,10 @@
 
 ## 实现方式（最小侵入）
 1. XML：新增 TraitDef（`statOffsets` + `modExtensions` 里的 `TraitLabelColorExtension` 名称颜色动画声明），新增 HediffDef（`HediffWithComps` + `HediffComp_Disappears` + `InjuryHealingFactor` factor）与 ThoughtDef（`ThoughtWorker_Hediff`）。
-2. Patch：在 `Patches/` 中对原版 ThoughtDef 条件追加 `nullifyingTraits`（不修改原版 Def 源文件）。每个思绪分两支：`nullifyingTraits` 不存在时整体新增该元素；已存在时**只追加 `<li>` 子元素**（原版 `AteHumanlikeMeatDirect` 等 10 个思绪本身已带 `nullifyingTraits`，若在此分支再套一层同名元素，Verse 会静默忽略，免疫将完全不生效）。
+2. 思绪免疫：**用特性自带的原生字段**，不再改原版 ThoughtDef：
+   - 进食类：`TraitDegreeData.disallowedThoughtsFromIngestion`（`meatSource=Humanlike` → `AteRawFood` / `AteHumanlikeMeatDirect` / `AteHumanlikeMeatAsIngredient`），与原版 `Cannibal` 特性写法完全一致；只针对人肉，吃生肉/生鱼等非人肉仍照常给 `AteRawFood`。
+   - 其余（`AteCorpse`、`AteRottenFood`、`AteRawHumanlikeMeat`、`ObservedLayingCorpse`、`ObservedLayingRottingCorpse`、`ButcheredHumanlikeCorpse`、`KnowButcheredHumanlikeCorpse`、`ButcheredHumanlikeCorpseOpinion`、`DeadMansApparel`、`HumanLeatherApparelSad`）：`TraitDegreeData.disallowedThoughts`，由 `ThoughtUtility.CanGetThought` → `TraitSet.IsThoughtDisallowed` 统一拦截。
+   - **为什么不再改原版 ThoughtDef 的 `nullifyingTraits`**：该字段只在"思绪已存在后把心情归零"时被查（`Thought.MoodOffset` → `ThoughtUtility.ThoughtNullified`）；而进食类思绪走的是 `FoodUtility.TryAddIngestThought`，那里只查 `NullifyingGene` / `NullifyingHediff` / `NullifyingPrecept` 与 `TraitSet.IsThoughtFromIngestionDisallowed`，**根本不查 `nullifyingTraits`**——之前的 XML Patch 方案因此实测无效（吃人肉仍扣心情）。
 3. C#：新增小范围 Harmony Postfix（`Thing.Ingested`），仅在“被摄入物是 Corpse 且摄入者拥有该特性”时添加/刷新 buff；null-safe，无反射/DefDatabase 构造期查询。
 
 ## 兼容性与风险

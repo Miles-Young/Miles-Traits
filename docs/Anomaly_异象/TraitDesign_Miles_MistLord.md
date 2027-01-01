@@ -17,8 +17,9 @@
    - `TraitDef` 带 `MayRequire="Ludeon.RimWorld.Anomaly"` —— 无异象 DLC 时该特性整个不出现（`Verse.LoadedModManager.ParseAndProcessXML` 会读取 Def 元素上的 `MayRequire` 属性并用 `ModLister.AllModsActiveNoSuffix` 校验）。
    - `statOffsets` / `statFactors` 表达常驻数值；`abilities` 挂 `Miles_SummonMist`。
 2. XML（`1.7/Defs/AbilityDefs/Miles_AbilityDefs_SummonMist.xml`）：`AbilityDef` 同样带 `MayRequire`，`verbProperties` 参照原版 Anomaly 的 `ReleaseDeadlifeDust`（`targetRequired=false`、`targetable=false`、`canTargetSelf=true`、`drawAimPie=false`）。
-3. XML（`1.7/Patches/Miles_Patch_MistLordNullify.xml`）：对 `GrayPall` 与 `DeadlifeDust` 两个 `ThoughtDef` 追加 `nullifyingTraits`（`Miles_Anomaly_MistLord`），不修改原版 Def 源文件。
-   - 分支结构与厄兆胃口补丁一致：`nullifyingTraits` 不存在时整体新增该元素，已存在时**只追加 `<li>` 子元素**（若在已存在的列表里再塞一层同名元素，Verse 会静默忽略，免疫将完全不生效）。
+3. XML：直接在 `TraitDegreeData.disallowedThoughts` 里列出 `GrayPall` 与 `DeadlifeDust`（原生机制，由 `ThoughtUtility.CanGetThought` → `TraitSet.IsThoughtDisallowed` 统一拦截），不改原版 Def 源文件。
+   - 原先的做法是往原版 ThoughtDef 追加 `nullifyingTraits`（`Miles_Anomaly_MistLord`），**已废弃**：该字段只在"思绪已存在后把心情归零"时被查（`Thought.MoodOffset` → `ThoughtUtility.ThoughtNullified`），对进食类思绪完全无效；改用特性自带的原生字段更直接、也更可靠。
+
    - 无异象 DLC 时原版这两个 ThoughtDef 根本不存在，补丁的 xpath 匹配不到任何东西，自然成为空操作。
 4. C#（`Source/CompAbilityEffect_MilesSummonMist.cs`）：自定义 `CompAbilityEffect`，遵循本模组既有约定（类放在全局命名空间，XML 用 `Class="CompProperties_MilesSummonMist"` 引用）。
    - `GasUtility.AddGas(center, map, GasType.DeadlifeDust, radius)` —— 该重载按 `GenRadial.NumCellsInRadius(radius)` 给半径内**每一格**加 2 点气体，因此「半径 5 格」是精确的；原版 `CompProperties_AbilityReleaseGas` 只有 `cellsToFill`（气体量），没有半径参数，无法做到精确半径。

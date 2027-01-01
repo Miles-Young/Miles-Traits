@@ -46,8 +46,8 @@
 | 道途 (Path) | 医师（阶级9，label 为「医师」） | `Miles_Path_Physician` / physician | 0 | 治疗速度 +42%（`MedicalTendSpeed +0.42`）；治疗质量 +21%（`MedicalTendQuality +0.21`）；授予「道途晋阶」按钮（`Miles_PathUpgrade`，无消耗/冷却，确认后晋阶至 8）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与奇迹医师、无影灯下叠加） |
 | 道途 (Path) | 医师（阶级8，label 为「医师」） | `Miles_Path_Physician8` / physician | 0 | 治疗速度 +53%（`MedicalTendSpeed +0.53`）；治疗质量 +26%（`MedicalTendQuality +0.26`）；手术速度 +25%（`MedicalOperationSpeed +0.25`）；手术质量/成功率 +13%（`MedicalSurgerySuccessChance +0.13`）；授予「道途晋阶」按钮（确认后晋阶至 7）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与其他医疗特性叠加） |
 | 道途 (Path) | 医师（阶级7，label 为「医师」） | `Miles_Path_Physician7` / physician | 0 | 治疗速度 +60%（`MedicalTendSpeed +0.6`）；治疗质量 +30%（`MedicalTendQuality +0.3`）；手术速度 +42%（`MedicalOperationSpeed +0.42`）；手术质量/成功率 +21%（`MedicalSurgerySuccessChance +0.21`）；授予「道途晋阶」按钮（链顶禁用并提示已臻至巅峰）；不参与随机抽取 | 无 `conflictingTraits`（晋阶自动移除同链旧阶；与其他医疗特性叠加） |
-| 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0 | 进食速度 -50%（`EatingSpeed -0.50`）；社交效果 -50%（`SocialImpact 0.5`）；饥饿速率 +100%（`hungerRateFactor 2.0`）；血液循环 +37% / 消化能力 +27%（隐藏 Hediff `Miles_HarbingerFeralBody` 的 `capMods`）；免疫食用尸体/人肉/腐烂尸体与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（XML Patch nullifyingTraits，尸体含人畜）；直接食用尸体（人畜皆可）后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`）；不参与随机抽取 | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
-| 异象 (Anomaly) | 迷雾之主 | `Miles_Anomaly_MistLord` / mist lord | 0 | 移动速度 +0.5（`MoveSpeed 0.5`）；社交影响力 -25%（`SocialImpact 0.75`）；免疫灰帷（`GrayPall`）与死灵尘（`DeadlifeDust`）造成的负面心情（XML Patch nullifyingTraits）；主动技能“唤起迷雾”（`Miles_SummonMist`，冷却 5 天）：自身周围释放半径 5 格死灵尘，可唤醒尸体；**名称颜色动画**（`TraitLabelColorExtension`，pulse：红金 `#C55A2B` 亮度呼吸、周期 3 秒、幅度 35%，暂停即静止；作用于所有显示特性名的界面）；不参与随机抽取 | 需异象 DLC（`MayRequire="Ludeon.RimWorld.Anomaly"`，无异象时该特性不出现） |
+| 异象 (Anomaly) | 厄兆胃口 | `Miles_Anomaly_HarbingerAppetite` / harbinger appetite | 0 | 进食速度 -50%（`EatingSpeed -0.50`）；社交效果 -50%（`SocialImpact 0.5`）；饥饿速率 +100%（`hungerRateFactor 2.0`）；血液循环 +37% / 消化能力 +27%（隐藏 Hediff `Miles_HarbingerFeralBody` 的 `capMods`）；免疫食用尸体/人肉/腐烂尸体与观察尸体、屠宰人类、穿戴死者衣物/人皮衣物相关负面心情（原生 `disallowedThoughtsFromIngestion` + `disallowedThoughts`，尸体含人畜）；直接食用尸体（人畜皆可）后获得/刷新“厄兆饱足”（1天）：心情 +6，伤口愈合速度 x11.0（`InjuryHealingFactor x11.0`，C# Harmony `Thing.Ingested`）；不参与随机抽取 | 无（触发由 C# 实现；无 Anomaly 硬依赖） |
+| 异象 (Anomaly) | 迷雾之主 | `Miles_Anomaly_MistLord` / mist lord | 0 | 移动速度 +0.5（`MoveSpeed 0.5`）；社交影响力 -25%（`SocialImpact 0.75`）；免疫灰帷（`GrayPall`）与死灵尘（`DeadlifeDust`）造成的负面心情（原生 `disallowedThoughts`）；主动技能“唤起迷雾”（`Miles_SummonMist`，冷却 5 天）：自身周围释放半径 5 格死灵尘，可唤醒尸体；**名称颜色动画**（`TraitLabelColorExtension`，pulse：红金 `#C55A2B` 亮度呼吸、周期 3 秒、幅度 35%，暂停即静止；作用于所有显示特性名的界面）；不参与随机抽取 | 需异象 DLC（`MayRequire="Ludeon.RimWorld.Anomaly"`，无异象时该特性不出现） |
 
 ## 3. 本模组特性明细
 
@@ -180,7 +180,7 @@
 - **效果**：
   - 常驻：移动速度 +0.5（`MoveSpeed 0.5`；原版 `SpeedOffset` 特性最高 0.4）。
   - 常驻：社交影响力 -25%（`SocialImpact 0.75`）。
-  - 免疫负面心情：灰帷 `GrayPall`（-3 / 暴露 -6）与死灵尘 `DeadlifeDust`（-4/-8/-12），通过 XML Patch 向两个原版 ThoughtDef 追加 `nullifyingTraits`。
+  - 免疫负面心情：灰帷 `GrayPall`（-3 / 暴露 -6）与死灵尘 `DeadlifeDust`（-4/-8/-12），通过特性自带的原生 `disallowedThoughts`（由 `ThoughtUtility.CanGetThought` → `TraitSet.IsThoughtDisallowed` 统一拦截）。
   - 主动技能「唤起迷雾」`Miles_SummonMist`（冷却 5 天 = 300000 ticks）：自身周围释放半径 5 格死灵尘，被笼罩的尸体可能被唤醒为游荡者。
   - 名称颜色动画：`TraitLabelColorExtension`（`mode=pulse`）——以标签自带红金 `#C55A2B` 为基准，在「向黑变暗」与「向白变亮」之间呼吸，幅度 ±35%，周期 3 秒；时间源为游戏 tick（**暂停即静止**）；作用于角色卡、社会卡、成长时刻、属性说明、tooltip 等**所有**显示特性名的界面。
 - **机制备注**：常驻数值与免疫用 XML 实现；技能用自定义 C# 组件（`Source/CompAbilityEffect_MilesSummonMist.cs`）：`GasUtility.AddGas(center, map, GasType.DeadlifeDust, radius)` 精确铺满半径 5 格（每格 2 点），`GasUtility.AddDeadifeGas` 保留原版「标记尸体以便唤醒为游荡者」的行为。特性与能力均以 `MayRequire="Ludeon.RimWorld.Anomaly"` 限定，无异象 DLC 时不会出现。
