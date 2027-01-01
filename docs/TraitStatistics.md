@@ -6,7 +6,7 @@
 
 ## 1. 统计口径与说明
 
-- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 27 个）。
+- **本模组特性**：已按当前仓库 `1.7/Defs/TraitDefs/*.xml`（及关联 Thought/Hediff/Ability Def、中文描述）逐条核对整理（当前共 28 个）。
 - **档位命名**：TraitDef `defName` 已按 `Miles_<档位代码>_<特性名>` 分类（D/C/B/A/S/EX/Path/Anomaly），规则与对照见 `docs/TraitTiers.md`；关联的 Thought/Hediff/Ability Def 与 Keyed 键名不变。
 - **原版特性（C 方案）**：
   - 提供“与本模组直接相关的原版特性”准确对照（含本模组设计文档中已参照 1.7.5041 的信息）。
@@ -23,7 +23,7 @@
 | 普通 (D) | 耐寒体质 | `Miles_D_ColdTolerant` / cold tolerant | 2.0 | 最低舒适温度 -10°C（`ComfyTemperatureMin -10`） | 无 |
 | 普通 (D) | 耐热体质 | `Miles_D_HeatTolerant` / heat tolerant | 2.0 | 最高舒适温度 +10°C（`ComfyTemperatureMax +10`） | 无 |
 | 普通 (D) | 播种熟手 | `Miles_D_SkilledSower` / skilled sower | 2.0 | 种植工作速度 +25%（`PlantWorkSpeed +0.25`）；植物收获效率 +6%（`PlantHarvestYield +0.06`） | 无 |
-| 普通 (D) | 灶台熟手 | `Miles_D_StoveHand` / stove hand | 2.0 | 烹饪速度 +25%（`CookSpeed +0.25`）；屠宰速度 +13%（`ButcheryFleshSpeed +0.13`） | 无（与烹饪熟手/屠宰熟手/游刃知节并存可叠加） |
+| 普通 (D) | 灶台熟手 | `Miles_D_StoveHand` / stove hand | 2.0 | 烹饪速度 +25%（`CookSpeed +0.25`）；屠宰速度 +13%（`ButcheryFleshSpeed +0.13`）；普通工作速度 -5%（`GeneralLaborSpeed -0.05`） | 无（与烹饪熟手/屠宰熟手/游刃知节并存可叠加） |
 | 普通 (D) | 烹饪熟手 | `Miles_D_SkilledCook` / skilled cook | 2.0 | 烹饪速度 +25%（`CookSpeed +0.25`）；食物有毒率 -6%（`FoodPoisonChance -0.06`） | 无（与灶台熟手叠加） |
 | 普通 (D) | 屠宰熟手 | `Miles_D_SkilledButcher` / skilled butcher | 2.0 | 屠宰速度 +25%（`ButcheryFleshSpeed +0.25`，仅生物屠宰）；屠宰效率 +6%（`ButcheryFleshEfficiency +0.06`） | 无（与灶台熟手、游刃知节叠加） |
 | 优良 (C) | 早起鸟 | `Miles_C_EarlyBird` / early bird | 1.3 | 白天（11h-18h）清醒心情 +12；夜间（23h-6h）清醒心情 -8；复用原版 NightOwl 时间窗判定 | 与原版 `NightOwl` 互斥（对位） |
@@ -37,6 +37,7 @@
 | 传奇 (S) | 英雄气概 | `Miles_S_HeroicMettle` / heroic mettle | 0.05 | 意识 +30%（被动 Hediff `Miles_HeroicMettleConsciousness` 的 `capMods` offset +0.3，常驻显示在健康面板「病症 - 全身」并列出「意识 +30%」）；疼痛休克阈值 +15%（`PainShockThreshold +0.15`）；崩溃临界值 -15%（`MentalBreakThreshold -0.15`）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（允许与原版软弱等叠加） |
 | 传奇 (S) | 血战 | `Miles_S_BloodFight` / blood fight | 0.05 | 近战伤害系数 +71%（`MeleeDamageFactor +0.71` statOffsets，基础 1→1.71）；近战命中率 +30 评级点（`MeleeHitChance +30` statOffsets，曲线前，如格斗 10 命中 80%→96%）；疼痛休克阈值 +27%（`PainShockThreshold +0.27` statOffsets，原生 99% 上限封顶，基础 80%→99%）；近战闪避 -25 评级点（`MeleeDodgeChance -25` statOffsets，曲线前，格斗 25 级以下闪避归零）；移动速度 -0.25（`MoveSpeed -0.25` statOffsets，基础 3.0→2.75）；被动「浴血」：每有一处未愈合外伤（含包扎中伤口，不含永久伤疤/断肢缺失/疾病等，不设上限）近战伤害系数 +5%（`StatPart` 加算 0.05/处，如 4 处伤系数 171%→191%）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（玩家确认不设互斥） |
 | 传奇 (S) | 丰饶之手 | `Miles_S_BountifulHand` / bountiful hand | 0.05 | 植物收获效率 +28%（`PlantHarvestYield +0.28` statOffsets，150% 封顶；原生亦乘入药物作物效率与木材产量）；种植工作速度 +21%（`PlantWorkSpeed +0.21` statOffsets）；移动速度 +0.3（`MoveSpeed +0.3` statOffsets）；被动「丰饶」：收获工作（Harvest / HarvestDesignated）**与砍伐工作**（CutPlant / CutPlantDesignated）成功产出时 13% 概率额外产出当前收获数量 50% 的同款物品（小数四舍五入，1 份→1 份）并显示「丰饶 +{数量}」飘字（特性压制时失效，割草等无产出作业天然不触发，不重复计任务/统计）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits`（玩家确认不设互斥） |
+| 传奇 (S) | 战祸心魔 | `Miles_S_WarCalamityDemon` / war calamity demon | 0.05 | 承伤系数 x69%（`IncomingDamageFactor x0.69`，承受伤害 -31%）；疼痛休克阈值 +15%（`PainShockThreshold +0.15`）；心情 -4（`Miles_WarCalamityDemonMood`，常驻 Thought）；被动「战祸」：亲手击杀敌对目标（人类/动物/机械体，`HostileTo`）获得 1 层“战祸”（Hediff `Miles_WarCalamity`，上限 5 层，触发飘字“战祸”；睡觉/休息时清除）；每层近战冷却时间 -5%（`MeleeCooldownFactor -0.05`/层）、远程冷却时间 -5%（`RangedCooldownFactor -0.05`/层）、崩溃临界值 +5%（`MentalBreakThreshold +0.05`/层）；传奇档橙色标签 `#FFA030` | 无 `conflictingTraits` |
 | 超凡 (EX) | 奇迹医师 | `Miles_EX_MiracleDoctor` / miracle doctor | 0.01 | 治疗速度 +72%（`MedicalTendSpeed +0.72`）；治疗质量 +16%（`MedicalTendQuality +0.16`）；手术成功率 +13%（`MedicalSurgerySuccessChance +0.13`）；社交效果 +21%（`SocialImpact +0.21`）；每个治疗完的伤口有 21% 独立概率直接痊愈（仅非永久外伤） | 无（概率效果由 C# 实现） |
 | 超凡 (EX) | 编织血肉 | `Miles_EX_WovenFlesh` / woven flesh | 0.01 | 手术成功率 +31%（`MedicalSurgerySuccessChance +0.31`）；治疗质量 +18%（`MedicalTendQuality +0.18`）；愈合速度 +17%（`InjuryHealingFactor +0.17`）；免疫速度 +10%（`ImmunityGainSpeed +0.10`）；主动技能 `Miles_LimbRegeneration`（肢体再生，冷却 15 天）；施法者获 `Miles_Overexertion` 5 天，被再生者获 `Miles_NewlyGrownTissue` 10 天 | 无（主动技能） |
 | 超凡 (EX) | 死境阻截 | `Miles_EX_DeathrealmIntercept` / deathrealm interceptor | 0.01 | 手术成功率 +36%（`MedicalSurgerySuccessChance +0.36`）；手术速度 -17%（`MedicalOperationSpeed -0.17`）；治疗质量 +30%（`MedicalTendQuality +0.30`）；治疗速度 -17%（`MedicalTendSpeed -0.17`）；精神崩溃阈值 +15%（`MentalBreakThreshold +0.15`，更易崩溃）；主动技能 `Miles_BioResurrection`（生体复生，3 天内死亡人类尸体，冷却 40 天）；施法者获 `Miles_Overexertion` 5 天，被复活者获 `Miles_ResurrectionWeakness` 10 天 | 无（主动技能） |
@@ -163,10 +164,11 @@
 - **机制备注**：常驻数值与免疫通过 XML/Patch 实现；尸体摄入触发通过 C# Harmony Postfix（`Thing.Ingested(Pawn ingester, float nutritionWanted)`，RimWorld 1.7 的进食主入口，调用方 `RimWorld.Toils_Ingest.FinalizeIngest`；`__instance is Corpse` 时判定为直接食用尸体）。未纳入正面食人思绪或未列出的其他思绪。
 
 ### 3.13 灶台熟手（`Miles_D_StoveHand` / stove hand）
-- **定位**：烹饪/屠宰向正面特性（纯数值增益）。
+- **定位**：烹饪/屠宰向正面特性（纯数值增益，附带普通工作速度代价）。
 - **效果**：
   - 烹饪速度 +25%（`CookSpeed +0.25`）。
   - 屠宰速度 +13%（`ButcheryFleshSpeed +0.13`）。
+  - 普通工作速度 -5%（`GeneralLaborSpeed -0.05`）。
 - **机制备注**：纯 XML `statOffsets`，无额外机制；不包含制药速度（`DrugCookingSpeed`）与屠宰效率（`ButcheryFleshEfficiency`）。
 
 ### 3.14 迷雾之主（`Miles_Anomaly_MistLord` / mist lord）

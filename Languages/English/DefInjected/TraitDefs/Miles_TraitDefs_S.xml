@@ -11,4 +11,8 @@
 	<Miles_S_BloodFight.degreeDatas.0.label>&lt;color=#FFA030&gt;blood fight&lt;/color&gt;</Miles_S_BloodFight.degreeDatas.0.label>
 	<Miles_S_BountifulHand.degreeDatas.0.description>{PAWN_nameDef}'s hands seem blessed by the land itself: seedlings thrive wherever {PAWN_possessive} fingers brush past, and {PAWN_pronoun} moves lightly and swiftly among the rows. {PAWN_possessive} fields always seem heavy with bounty, and come harvest time {PAWN_pronoun} often unearths an unexpected extra share.\n\n&lt;color=#FFD700&gt;Bounty:\nEach successful harvest or tree felling has a 13% chance to yield extra product equal to 50% of the current harvest quantity (rounded half up).&lt;/color&gt;</Miles_S_BountifulHand.degreeDatas.0.description>
 	<Miles_S_BountifulHand.degreeDatas.0.label>&lt;color=#FFA030&gt;bountiful hand&lt;/color&gt;</Miles_S_BountifulHand.degreeDatas.0.label>
+
+	<!-- War calamity demon: incoming damage x69%, pain shock threshold +15%, mood -4; passive "War Calamity" gains a stack on hostile kills (max 5). -->
+	<Miles_S_WarCalamityDemon.degreeDatas.0.description>{PAWN_nameDef} harbors a battle-hungry demon within. Bloodshed and slaughter only stir it further. Each enemy {PAWN_pronoun} personally ends fans that inner calamity, making {PAWN_objective} fiercer in combat and ever more volatile.\n\n&lt;color=#FFD700&gt;[War Calamity]\nGain 1 stack of "War Calamity" when {PAWN_pronoun} personally kills a hostile target (max 5 stacks).\nEach stack: -5% melee cooldown, -5% ranged cooldown, +5% mental break threshold.&lt;/color&gt;</Miles_S_WarCalamityDemon.degreeDatas.0.description>
+	<Miles_S_WarCalamityDemon.degreeDatas.0.label>&lt;color=#FFA030&gt;war calamity demon&lt;/color&gt;</Miles_S_WarCalamityDemon.degreeDatas.0.label>
 </LanguageData>

@@ -15,7 +15,7 @@
 	<Miles_D_SkilledCook.degreeDatas.0.label>skilled cook</Miles_D_SkilledCook.degreeDatas.0.label>
 	<Miles_D_SkilledSower.degreeDatas.0.description>{PAWN_nameDef} has a deft hand for sowing and fieldwork, getting plant work done faster than most.\n\n&lt;color=#00FF00&gt; - +25% plant work speed\n - +6% plant harvest yield&lt;/color&gt;</Miles_D_SkilledSower.degreeDatas.0.description>
 	<Miles_D_SkilledSower.degreeDatas.0.label>skilled sower</Miles_D_SkilledSower.degreeDatas.0.label>
-	<Miles_D_StoveHand.degreeDatas.0.description>{PAWN_nameDef} works the stove with quick, practiced hands, and handles butchering a bit faster than most.\n\n&lt;color=#00FF00&gt; - +25% cooking speed\n - +13% butchery speed&lt;/color&gt;</Miles_D_StoveHand.degreeDatas.0.description>
+	<Miles_D_StoveHand.degreeDatas.0.description>{PAWN_nameDef} works the stove with quick, practiced hands, and handles butchering a bit faster than most.\n\n&lt;color=#00FF00&gt; - +25% cooking speed\n - +13% butchery speed\n - -5% general labor speed&lt;/color&gt;</Miles_D_StoveHand.degreeDatas.0.description>
 	<Miles_D_StoveHand.degreeDatas.0.label>stove hand</Miles_D_StoveHand.degreeDatas.0.label>
 </LanguageData>
 

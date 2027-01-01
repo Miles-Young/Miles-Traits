@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 战祸：战祸心魔击杀敌对目标后获得的叠层状态（severity = 层数，1~5）。每层 -5% 近战/远程冷却，+5% 崩溃临界值。 -->
+	<HediffDef>
+		<defName>Miles_WarCalamity</defName>
+		<label>战祸</label>
+		<description>亲手击杀敌人后燃起的战祸杀意。每层使近战冷却时间 -5%、远程冷却时间 -5%、崩溃临界值 +5%（上限 5 层）；睡觉休息时清除。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>5</maxSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<priceImpact>false</priceImpact>
+		<makesAlert>false</makesAlert>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<comps>
+			<li Class="MilesTraits.HediffCompProperties_WarCalamity" />
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<multiplyStatChangesBySeverity>true</multiplyStatChangesBySeverity>
+				<statOffsets>
+					<MeleeCooldownFactor>-0.05</MeleeCooldownFactor>
+					<RangedCooldownFactor>-0.05</RangedCooldownFactor>
+					<MentalBreakThreshold>0.05</MentalBreakThreshold>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

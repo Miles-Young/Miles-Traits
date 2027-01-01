@@ -4,7 +4,7 @@
 
 - **目标版本**：RimWorld 1.7（`Assembly-CSharp.dll` 文件版本 `1.7.9846.31964` 已核实）。
 - **档位**：传奇（S），基准权重 `commonality = 0.05`（参与随机抽取）。
-- **意象与玩法定位**：「丰饶之手」——受大地赐福的农耕巧手，作物收成丰厚、步履轻快，收获时偶有额外惊喜（S 档收获效率与机动性特性）。
+- **意象与玩法定位**：「丰饶之手」——受大地赐福的农耕巧手，播种与收获都得心应手、作物收成丰厚、步履轻快，收获时偶有额外惊喜（S 档种植/收获效率与机动性特性）。
 - **英文名**：`bountiful hand`（沿用 S 档小写 label 惯例，如 `blood fight`、`orchid heart`）。
 - **档位颜色**：传奇（S）专属橙色 `#FFA030`，写在 `label` 的 `<color>` 标签中（XML 转义为 `&lt;color=#FFA030&gt;`）。
 
@@ -13,10 +13,10 @@
 - 文件：`1.7/Defs/TraitDefs/Miles_TraitDefs_S.xml`（追加进 S 档合并文件末尾）。
 - 英文翻译：`Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_S.xml`（`.degreeDatas.0.label` / `.degreeDatas.0.description`）。
 - `defName`：`Miles_S_BountifulHand`；`commonality`：`0.05`；单阶（degree 0，与现有 S 档一致省略 `<degree>` 节点，默认 0）。
-- 常驻 2 项为**纯 XML `statOffsets`**；被动**「丰饶」**采用 **`DefModExtension`（`BountifulHandExtension`）+ Harmony Postfix（`QuestManager.Notify_PlantHarvested`）**，需重编 `1.7/Assemblies/MilesTraits.dll`。
+- 常驻 3 项为**纯 XML `statOffsets`**；被动**「丰饶」**采用 **`DefModExtension`（`BountifulHandExtension`）+ Harmony Postfix（`QuestManager.Notify_PlantHarvested`）**，需重编 `1.7/Assemblies/MilesTraits.dll`。
 - 无 `conflictingTraits`、无 `skillGains`、无 `requiredWorkTags`、无心情副作用、无 DLC / 外部 Mod 依赖。
-- **现行玩家拍板（含 2026-12-31 修订）**：
-  1. **属性行**：保留 `PlantHarvestYield +0.28`（原生联动药物作物与木材产量，150% 封顶）；移除 `PlantWorkSpeed` 与 `WorkSpeedGlobal`，改为 `MoveSpeed +0.3`。
+- **现行玩家拍板（含 2026-12-31、2027-01-01 修订）**：
+  1. **属性行**（含 2027-01-01 修订）：保留 `PlantHarvestYield +0.28`（原生联动药物作物与木材产量，150% 封顶）、`MoveSpeed +0.3`；恢复 `PlantWorkSpeed +0.21`（置于收获效率与移动速度之间），仍不提供 `WorkSpeedGlobal`。
   2. **「能力-丰饶」形态**：收获时自动触发的**被动【丰饶】**（中文 `#FFA030` 块、英文 `#FFD700` 块），不做主动 `Ability`、无冷却。
   3. **触发概率与数量**：保留 **13% 概率**（`chance = 0.13`）；触发时额外产出**当前原版最终收获数量的 50%**（`bonusFraction = 0.5`），小数四舍五入（`Mathf.FloorToInt(stackCount * 0.5f + 0.5f)`，故 1 份→1 份、2 份→1 份、3 份→2 份）。
   4. **触发范围**：收获工作（`Harvest` / `HarvestDesignated`）**与**砍伐工作（`CutPlant` / `CutPlantDesignated`）成功产出时触发；收获失败、产量为 0、无 `harvestedThingDef` 时不触发；割草等无产出作业天然不触发；压缩树拆解不经过 notify、不触发。
@@ -35,6 +35,7 @@
       <description>（纯背景文案 + 【丰饶】块，见下）</description>
       <statOffsets>
         <PlantHarvestYield>0.28</PlantHarvestYield>
+        <PlantWorkSpeed>0.21</PlantWorkSpeed>
         <MoveSpeed>0.3</MoveSpeed>
       </statOffsets>
     </li>
@@ -72,13 +73,19 @@
   - `DrugHarvestYield`（`defaultBaseValue=1`、`maxValue=1.5`）的 XML `<statFactors><li>PlantHarvestYield</li></statFactors>` 原生引用 `PlantHarvestYield`，自身无 `skillNeedFactors`（技能系数经由 `PlantHarvestYield` 继承）。因此只加 `PlantHarvestYield +0.28` 会使 `DrugHarvestYield` 同步从 `1.0` 变为 `1.28`（上限同为 1.5）。若再给 `DrugHarvestYield` 加 offset 会双重叠乘，故本设计刻意只写 `PlantHarvestYield`。
   - `TreeBase` 定义了 `<harvestedThingDef>WoodLog</harvestedThingDef>`（`harvestFailable=false`），树木砍伐与收获共用产量乘算分支且非药物产出用 `PlantHarvestYield`，因此砍树木材产量同样受 `PlantHarvestYield` 加成（原版「植物收获效率」固有行为）。
 
-### 3.2 移动速度 +0.3（`MoveSpeed` `statOffsets` `0.3`）
+### 3.2 种植工作速度 +21%（`PlantWorkSpeed` `statOffsets` `0.21`）
+
+- Core `Stats_Pawns_WorkGeneral.xml`：`PlantWorkSpeed`（官方简中 label「种植工作速度」）`defaultBaseValue=1`、`minValue=0.1`、`toStringStyle=PercentZero`、`neverDisabled=true`，`statFactors` 含 `WorkSpeedGlobal`，`skillNeedFactors` 为 `SkillNeed_BaseBonus`（`Plants` 技能），并有 `capacityFactors`。
+- 按 `StatWorker.GetValueUnfinalized` 结算顺序，`statOffsets 0.21` 在基础值 1 上加算，再乘 `WorkSpeedGlobal`、种植技能与身体能力系数；绿字显示 `+21%`，作用于播种与收获工作速度。
+- 2027-01-01 修订：按玩家要求恢复 `PlantWorkSpeed +0.21`（原 2026-12-31 修订曾移除 `PlantWorkSpeed` 与 `WorkSpeedGlobal`）；`WorkSpeedGlobal` 仍不提供。
+
+### 3.3 移动速度 +0.3（`MoveSpeed` `statOffsets` `0.3`）
 
 - Core `Stats_Pawns_General.xml`：`MoveSpeed`（官方简中 label「移动速度」）`defaultBaseValue=3.0`、`minValue=0.15`、`toStringStyle=FloatTwo`、`formatString={0} c/s`，`capacityFactors` 含 `Moving` 等原生容量系数。
 - `statOffsets 0.3` 直接加在基础值上（基础 `3.0 → 3.3 c/s`，绿字显示 `+0.30`），再按原版规则与其他来源的 `statOffsets`/`statFactors`/`parts` 结算。
-- 2026-12-31 修订：原 `PlantWorkSpeed +0.21`、`WorkSpeedGlobal +0.1` 已移除；本特性不再提供种植/全局工作速度加成。
+- 2026-12-31 修订：原 `PlantWorkSpeed +0.21`、`WorkSpeedGlobal +0.1` 曾移除；2027-01-01 已恢复 `PlantWorkSpeed +0.21`，`WorkSpeedGlobal` 仍不提供。
 
-### 3.3 被动「丰饶」实现与挂载点选择
+### 3.4 被动「丰饶」实现与挂载点选择
 
 - **实现文件**：
   - C#：`Source/Harmony_BountifulHand.cs`，含：
@@ -107,10 +114,10 @@
 
 ## 4. 兼容性与风险
 
-- **DLC / 跨模组**：相关 StatDef（`PlantHarvestYield`、`MoveSpeed`，以及原生关联的 `DrugHarvestYield`）、`JobDefOf.Harvest`/`HarvestDesignated`/`CutPlant`/`CutPlantDesignated`、`QuestManager.Notify_PlantHarvested` 均为 Core 内容，无 DLC 硬依赖、无外部 Mod 引用、不 patch 其他 Mod 文件。
+- **DLC / 跨模组**：相关 StatDef（`PlantHarvestYield`、`PlantWorkSpeed`、`MoveSpeed`，以及原生关联的 `DrugHarvestYield`）、`JobDefOf.Harvest`/`HarvestDesignated`/`CutPlant`/`CutPlantDesignated`、`QuestManager.Notify_PlantHarvested` 均为 Core 内容，无 DLC 硬依赖、无外部 Mod 引用、不 patch 其他 Mod 文件。
 - **存档兼容**：仅新增一个可随机抽取的 `TraitDef` 和它的运行时判定代码，不修改既有 Def 的 `defName`，无需存档迁移。
 - **叠加与其他 Mod**：
-  - 两项 `statOffsets` 与其他来源的偏移原生加算，`PlantHarvestYield` 受 150% 上限约束（高种植技能或其他产量特性叠加时 +28% 的实际边际收益会被上限部分压缩）。
+  - 三项 `statOffsets` 与其他来源的偏移原生加算，`PlantHarvestYield` 受 150% 上限约束（高种植技能或其他产量特性叠加时 +28% 的实际边际收益会被上限部分压缩）；`PlantWorkSpeed +0.21` 与播种熟手等同属性偏移原生累加，并受 `WorkSpeedGlobal` 乘算。
   - 其他 Mod 若在 `Notify_PlantHarvested` 上做 Prefix 跳过原版调用，则可能连带跳过本 Postfix；若其他 Mod 修改 `Harvest`/`CutPlant` 工作的自定义 driver 但不走对应 `JobDefOf`（例如自定义新 `JobDef`），则不会触发【丰饶】。这些都属于标准被动实现的常规边界。
   - 高产量收获会增加地面物品与搬运需求（原版机制自然结果）。
 - **文件保护**：未触碰 `Miles_TraitDefs_A.xml`、兰心蕙性本地 `WorkSpeedGlobal 0.13` / `SocialImpact 0.26` 与解语配置、英文文件原有重复 `ShadowlessLamp` 键、`LoadFolders.xml`、`1.7/Mugirl/`、`About/preview.png` 等本地未提交改动。重编的 `1.7/Assemblies/MilesTraits.dll` 同时包含解语、浴血（`StatPart_BathInBlood`）与本次丰饶之手代码。
@@ -132,11 +139,16 @@
 - [x] 新 DLL 元数据核验：`BountifulHandExtension` 字段为 `chance=0.13f`、`bonusFraction=0.5f`；`Patch_BountifulHand` 保留 `[HarmonyPatch(typeof(QuestManager), "Notify_PlantHarvested")]`，额外数量计算为 `Mathf.FloorToInt(__1.stackCount * bonusFraction + 0.5f)`。
 - [x] XML 解析 `79 / 79` 通过；`Miles_S_BountifulHand` 唯一，`statOffsets` 为 `PlantHarvestYield 0.28` 与 `MoveSpeed 0.3`（已移除 `PlantWorkSpeed`/`WorkSpeedGlobal`），`modExtensions` 字段与 C# 一致；中英 Keyed `{0}` 占位匹配。
 
+### 已完成的离线验证（2027-01-01 恢复 `PlantWorkSpeed +0.21`）
+
+- [x] 1.7 Core XML 核实：`PlantWorkSpeed` 存在于 `Stats_Pawns_WorkGeneral.xml`（`defaultBaseValue=1`、`minValue=0.1`、`toStringStyle=PercentZero`、`statFactors` 含 `WorkSpeedGlobal`、`skillNeedFactors` 为 `SkillNeed_BaseBonus`、`capacityFactors` 含 `Manipulation`/`Sight`）；`PlantHarvestYield`、`MoveSpeed` 同样存在。
+- [x] XML 解析 `79 / 79` 通过；`Miles_S_BountifulHand` 的 `statOffsets` 顺序与数值为 `PlantHarvestYield 0.28` → `PlantWorkSpeed 0.21` → `MoveSpeed 0.3`；仅改 XML 与文档，C# 与 `1.7/Assemblies/MilesTraits.dll` 未改动，无需重编。
+
 ### 待游戏内实测（本环境未运行 RimWorld，保持未勾选）
 
 - [ ] 将工作区同步到游戏 Mod 目录并在 RimWorld 1.7 中启用，检查开发者控制台与 `Player.log` 无报错/警告（尤其无 Harmony patch 失败、XML Def 反序列化错误、DefInjected 报错）：
-  - 角色编辑器可搜索到橙色「丰饶之手」（英文 `bountiful hand`），描述下方有「【丰饶】」说明块，原生属性修正列表显示「植物收获效率 +28%」「移动速度 +0.30」且不再显示种植速度/全局工作速度加成；
+  - 角色编辑器可搜索到橙色「丰饶之手」（英文 `bountiful hand`），描述下方有「【丰饶】」说明块，原生属性修正列表显示「植物收获效率 +28%」「种植工作速度 +21%」「移动速度 +0.30」且不显示全局工作速度加成；
   - 收获作物或砍树成功产出时 13% 概率额外掉落当前收获数量 50%（四舍五入，如原版收 1 份→+1、收 2 份→+1、收 3 份→+2）的同款物品，并弹出「丰饶 +{额外数量}」飘字；英文语言下显示 `Bounty +{额外数量}`；
   - 收获失败、枯病/零产量植株、割草等无产出作业确认【丰饶】不触发；压缩树拆解仍不触发；
-  - 特性被压制时两项属性修正与【丰饶】额外产出同时失效；
+  - 特性被压制时三项属性修正与【丰饶】额外产出同时失效；
   - 确认「收获作物」任务计数与角色收获统计不会因额外物品而重复增加。

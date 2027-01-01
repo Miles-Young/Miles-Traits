@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 战祸心魔：心魔躁动带来的持续心情负面（常驻） -->
+	<ThoughtDef>
+		<defName>Miles_WarCalamityDemonMood</defName>
+		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<requiredTraits>
+			<li>Miles_S_WarCalamityDemon</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>战祸心魔</label>
+				<description>心底的战祸躁动不安，让人难以平静。</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

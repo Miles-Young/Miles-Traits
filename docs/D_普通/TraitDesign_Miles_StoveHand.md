@@ -5,15 +5,17 @@
 - 常驻效果：
   - 烹饪速度 +25%（`CookSpeed +0.25`）
   - 屠宰速度 +5%（`ButcheryFleshSpeed +0.05`）
+  - 普通工作速度 -5%（`GeneralLaborSpeed -0.05`）
 
 ## 实现方式（最小侵入）
-- 使用 `TraitDef` 原生 `statOffsets`（`CookSpeed`、`ButcheryFleshSpeed`），纯 XML 实现。
+- 使用 `TraitDef` 原生 `statOffsets`（`CookSpeed`、`ButcheryFleshSpeed`、`GeneralLaborSpeed`），纯 XML 实现。
 - 不新增 C#、不新增 Harmony、不新增 Thought/Hediff。
 - 英文本地化单独放在 `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_D.xml`。
 
 ## 数值/范围说明
 - `CookSpeed` 影响烹饪相关工作速度（按 RimWorld 1.7 Core StatDef）。
 - `ButcheryFleshSpeed` 仅影响屠宰生物速度；不包含 `ButcheryFleshEfficiency`、`DrugCookingSpeed` 等其他属性。
+- `GeneralLaborSpeed` 影响普通劳动速度（按 RimWorld 1.7 Core StatDef）。
 
 ## 兼容性与风险
 - 无新增依赖，无 Harmony。
