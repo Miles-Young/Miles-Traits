@@ -36,7 +36,9 @@ public class CompAbilityEffect_MilesBioResurrection : CompAbilityEffect_Resurrec
 			return false;
 
 		Pawn inner = corpse.InnerPawn;
-		if (inner == null || inner.RaceProps == null || !inner.RaceProps.Humanlike || inner.Discarded)
+		if (inner == null || inner.Discarded)
+			return false;
+		if (!MilesAbilityUtility.IsValidHumanlikeTarget(inner))
 			return false;
 
 		if (Find.TickManager == null)
@@ -58,9 +60,7 @@ public class CompAbilityEffect_MilesBioResurrection : CompAbilityEffect_Resurrec
 		if (pawn.Dead)
 			return;
 
-		MilesHediffUtility.ApplyOrRefresh(pawn, BioProps.revivedHediff);
-		Pawn caster = parent?.pawn;
-		if (caster != null)
-			MilesHediffUtility.ApplyOrRefresh(caster, BioProps.casterHediff);
+		MilesAbilityUtility.ApplyCasterAndTargetHediffs(parent?.pawn, pawn,
+			BioProps.casterHediff, BioProps.revivedHediff);
 	}
 }

@@ -30,9 +30,7 @@ namespace MilesTraits
 			ThoughtDef mourning = MilesLeaderDefs.DeathMourning;
 			if (leaderTrait == null || mourning == null)
 				return;
-			if (victim == null || victim.story == null || victim.story.traits == null)
-				return;
-			if (!victim.story.traits.HasTrait(leaderTrait))
+			if (!MilesTraitUtil.HasTrait(victim, leaderTrait))
 				return;
 
 			Map map = victim.Map;

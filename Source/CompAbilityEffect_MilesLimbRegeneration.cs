@@ -34,13 +34,11 @@ public class CompAbilityEffect_MilesLimbRegeneration : CompAbilityEffect
 			return false;
 
 		Pawn targetPawn = target.Thing as Pawn;
-		if (targetPawn == null)
-			return false;
-		if (targetPawn == parent?.pawn)
+		if (targetPawn == null || targetPawn == parent?.pawn)
 			return false;
 		if (targetPawn.Dead)
 			return false;
-		if (targetPawn.RaceProps == null || !targetPawn.RaceProps.Humanlike)
+		if (!MilesAbilityUtility.IsValidHumanlikeTarget(targetPawn))
 			return false;
 		if (targetPawn.health == null || targetPawn.health.hediffSet == null)
 			return false;
@@ -65,11 +63,8 @@ public class CompAbilityEffect_MilesLimbRegeneration : CompAbilityEffect
 
 		targetPawn.health.RestorePart(chosen.Part, null, true);
 
-		MilesHediffUtility.ApplyOrRefresh(targetPawn, LimbProps.targetHediff);
-
-		Pawn caster = parent?.pawn;
-		if (caster != null)
-			MilesHediffUtility.ApplyOrRefresh(caster, LimbProps.casterHediff);
+		MilesAbilityUtility.ApplyCasterAndTargetHediffs(parent?.pawn, targetPawn,
+			LimbProps.casterHediff, LimbProps.targetHediff);
 	}
 
 	private static List<Hediff_MissingPart> MissingParts(Pawn pawn)

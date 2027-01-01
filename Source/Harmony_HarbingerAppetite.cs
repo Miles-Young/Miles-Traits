@@ -10,59 +10,14 @@ namespace MilesTraits
 		private const string TraitName = "Miles_Anomaly_HarbingerAppetite";
 		private const string HediffName = "Miles_HarbingerSatiety";
 
-		private static TraitDef trait;
-		private static bool traitResolved;
-		private static HediffDef hediff;
-		private static bool hediffResolved;
+		internal static TraitDef Trait => MilesDefCache.Get<TraitDef>(TraitName);
 
-		internal static TraitDef Trait
-		{
-			get
-			{
-				if (!traitResolved)
-				{
-					trait = DefDatabase<TraitDef>.GetNamedSilentFail(TraitName);
-					traitResolved = true;
-				}
-				return trait;
-			}
-		}
-
-		internal static HediffDef Hediff
-		{
-			get
-			{
-				if (!hediffResolved)
-				{
-					hediff = DefDatabase<HediffDef>.GetNamedSilentFail(HediffName);
-					hediffResolved = true;
-				}
-				return hediff;
-			}
-		}
+		internal static HediffDef Hediff => MilesDefCache.Get<HediffDef>(HediffName);
 
 		internal static void ApplyOrRefreshSatiety(Pawn pawn)
 		{
-			if (pawn == null || pawn.health == null || pawn.health.hediffSet == null)
-				return;
-
-			HediffDef def = Hediff;
-			if (def == null)
-				return;
-
-			Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);
-			if (existing == null)
-			{
-				existing = HediffMaker.MakeHediff(def, pawn);
-				pawn.health.AddHediff(existing);
-			}
-
-			HediffComp_Disappears disappears = existing.TryGetComp<HediffComp_Disappears>();
-			if (disappears != null)
-			{
-				// 1 day = 60000 ticks.
-				disappears.ticksToDisappear = 60000;
-			}
+			// 1 day = 60000 ticks.
+			MilesHediffUtility.ApplyOrRefreshTimed(pawn, Hediff, 60000);
 		}
 	}
 
@@ -82,11 +37,7 @@ namespace MilesTraits
 				return;
 
 			TraitDef trait = MilesHarbingerAppetiteDefs.Trait;
-			if (trait == null)
-				return;
-			if (ingester.story == null || ingester.story.traits == null)
-				return;
-			if (!ingester.story.traits.HasTrait(trait))
+			if (!MilesTraitUtil.HasTrait(ingester, trait))
 				return;
 
 			MilesHarbingerAppetiteDefs.ApplyOrRefreshSatiety(ingester);

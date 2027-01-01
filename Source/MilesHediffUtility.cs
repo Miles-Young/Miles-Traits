@@ -20,5 +20,24 @@ namespace MilesTraits
 
 			pawn.health.AddHediff(def);
 		}
+
+		// Same, for hediffs that expire through a timer instead of a severity decay: the remaining
+		// time is refreshed to a full duration so the effect lasts its whole duration again.
+		internal static void ApplyOrRefreshTimed(Pawn pawn, HediffDef def, int durationTicks)
+		{
+			if (pawn == null || def == null || durationTicks <= 0 || pawn.Dead || pawn.health == null || pawn.health.hediffSet == null)
+				return;
+
+			Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def, false);
+			if (existing == null)
+			{
+				existing = HediffMaker.MakeHediff(def, pawn);
+				pawn.health.AddHediff(existing);
+			}
+
+			HediffComp_Disappears disappears = existing.TryGetComp<HediffComp_Disappears>();
+			if (disappears != null)
+				disappears.ticksToDisappear = durationTicks;
+		}
 	}
 }

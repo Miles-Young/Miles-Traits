@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
+using MilesTraits;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -499,7 +500,7 @@ internal static class MilesPathUpgradeLogic
 			string moteText = string.Format("Miles_PathUpgrade_RankMote".Translate().ToString(), nextRankText);
 			// Path label color #8FE8FF.
 			Color pathColor = new Color(0.5608f, 0.9098f, 1f, 1f);
-			MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, moteText, pathColor, 2.2f);
+			MilesMote.ThrowText(pawn, moteText, pathColor, 2.2f);
 
 			if (props.upgradeSound != null)
 				SoundStarter.PlayOneShot(props.upgradeSound, SoundInfo.InMap(new TargetInfo(pawn.Position, pawn.Map, false), MaintenanceType.None));

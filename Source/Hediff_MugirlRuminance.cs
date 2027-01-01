@@ -14,35 +14,14 @@ namespace MilesTraits
 	{
 		internal const string TraitDefName = "Miles_EX_MugirlRuminance";
 
-		private static TraitDef trait;
-		private static bool traitResolved;
-
 		// Resolve Def reference lazily, only after Def loading has completed.
-		internal static TraitDef Trait
-		{
-			get
-			{
-				if (!traitResolved)
-				{
-					trait = DefDatabase<TraitDef>.GetNamedSilentFail(TraitDefName);
-					traitResolved = true;
-				}
-				return trait;
-			}
-		}
+		internal static TraitDef Trait => MilesDefCache.Get<TraitDef>(TraitDefName);
 
 		// HasTrait in RimWorld 1.7 already returns false for suppressed traits, matching the native
 		// StatWorker behavior of skipping stat modifiers of suppressed traits.
 		internal static bool HasTrait(Pawn pawn)
 		{
-			if (pawn == null || pawn.story == null || pawn.story.traits == null)
-				return false;
-
-			TraitDef traitDef = Trait;
-			if (traitDef == null)
-				return false;
-
-			return pawn.story.traits.HasTrait(traitDef);
+			return MilesTraitUtil.HasTrait(pawn, Trait);
 		}
 
 		internal static int CountCompanions(Pawn pawn)

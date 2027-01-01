@@ -18,21 +18,7 @@ namespace MilesTraits
 	{
 		private const string TraitName = "Miles_S_BountifulHand";
 
-		private static TraitDef trait;
-		private static bool traitResolved;
-
-		internal static TraitDef Trait
-		{
-			get
-			{
-				if (!traitResolved)
-				{
-					trait = DefDatabase<TraitDef>.GetNamedSilentFail(TraitName);
-					traitResolved = true;
-				}
-				return trait;
-			}
-		}
+		internal static TraitDef Trait => MilesDefCache.Get<TraitDef>(TraitName);
 	}
 
 	// RimWorld 1.7: QuestManager.Notify_PlantHarvested(Pawn, Thing) has a single call site in plant work completion,
@@ -72,7 +58,7 @@ namespace MilesTraits
 
 			TraitDef traitDef = MilesBountifulHandDefs.Trait;
 			// TraitSet.HasTrait in RimWorld 1.7 already returns false for suppressed traits.
-			if (traitDef == null || !pawn.story.traits.HasTrait(traitDef))
+			if (!MilesTraitUtil.HasTrait(pawn, traitDef))
 				return;
 
 			BountifulHandExtension ext = traitDef.GetModExtension<BountifulHandExtension>();
@@ -105,7 +91,7 @@ namespace MilesTraits
 			GenPlace.TryPlaceThing(extra, pawn.Position, map, ThingPlaceMode.Near);
 
 			string text = "Miles_BountifulHand_ExtraYield".Translate(extraCount).Resolve();
-			MoteMaker.ThrowText(pawn.DrawPos, map, text, MoteColor, 3.65f);
+			MilesMote.ThrowText(pawn, text, MoteColor, 3.65f);
 		}
 	}
 }

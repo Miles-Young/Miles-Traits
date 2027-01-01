@@ -34,7 +34,7 @@
 - C#：`Source/Harmony_WarCalamity.cs`
   - `Patch_WarCalamity`：Postfix `RimWorld.RecordsUtility.Notify_PawnKilled(Pawn killed, Pawn killer)`（1.7 DLL 已核实签名）。
   - `Patch_WarCalamity_ClearOnSleep`：Postfix `RimWorld.Need_Rest.TickResting(float)`，睡觉/休息时清除战祸层数。
-  - `HediffComp_WarCalamity`：周期检查，若特性已被移除则清理残留战祸 Hediff（防外部工具改特性后残留）。
+  - `HediffComp_TraitOwned`（通用，`Source/HediffComp_TraitOwned.cs`）：周期检查，若特性已被移除则清理残留战祸 Hediff（comp 上以 `<trait>` 声明归属特性）；特性临时被压制时保留层数。
 - 语言：
   - `Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_S.xml`
   - `Languages/English/DefInjected/HediffDefs/Miles_WarCalamity.xml`

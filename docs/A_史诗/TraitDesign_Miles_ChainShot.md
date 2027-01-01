@@ -25,7 +25,7 @@
 - XML：`1.7/Defs/TraitDefs/Miles_TraitDefs_A.xml`（`statOffsets` + `modExtensions`）。
 - C#：`Source/Harmony_ChainShot.cs`
   - `ChainShotExtension : DefModExtension`（`chance`）。
-  - `MilesChainShotDefs`：延迟解析 `TraitDef`（DefDatabase，非静态构造期）。
+  - `MilesDefCache`（`Source/MilesUtility.cs`）：延迟解析 `TraitDef`（DefDatabase，非静态构造期），并缓存所有带 `ChainShotExtension` 的 `TraitDef` 列表。
   - `Patch_ChainShot`：Postfix `Verse.Verb.TryCastNextBurstShot()`；当 `state == VerbState.Idle`（一次开火动作结束）时判定；`[ThreadStatic] chainDepth` 防重入溢出。
 - 语言：`Languages/English/DefInjected/TraitDefs/Miles_TraitDefs_A.xml`、Keyed `Languages/ChineseSimplified/Keyed/Miles_ChainShot.xml` 与 `Languages/English/Keyed/Miles_ChainShot.xml`。
 

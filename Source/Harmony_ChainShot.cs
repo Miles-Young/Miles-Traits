@@ -17,27 +17,6 @@ namespace MilesTraits
 		public float moteB = 1f;
 	}
 
-	internal static class MilesChainShotUtility
-	{
-		private static List<TraitDef> cached;
-
-		internal static List<TraitDef> GetTraits()
-		{
-			if (cached == null)
-			{
-				cached = new List<TraitDef>();
-				List<TraitDef> defs = DefDatabase<TraitDef>.AllDefsListForReading;
-				for (int i = 0; i < defs.Count; i++)
-				{
-					TraitDef def = defs[i];
-					if (def != null && def.GetModExtension<ChainShotExtension>() != null)
-						cached.Add(def);
-				}
-			}
-			return cached;
-		}
-	}
-
 	// RimWorld 1.7: Verb.TryCastNextBurstShot() fires one shot and, when the burst/action is
 	// finished, sets state back to Idle. Postfix detects "action finished" (state == Idle)
 	// so it rolls once per fire action (including burst weapons, not once per pellet).
@@ -77,12 +56,12 @@ namespace MilesTraits
 			if (props == null || !props.Ranged)
 				return;
 
-			List<TraitDef> traits = MilesChainShotUtility.GetTraits();
+			List<TraitDef> traits = MilesDefCache.GetTraitsWithExtension<ChainShotExtension>();
 			ChainShotExtension ext = null;
 			for (int i = 0; i < traits.Count; i++)
 			{
 				TraitDef traitDef = traits[i];
-				if (traitDef == null || !pawn.story.traits.HasTrait(traitDef))
+				if (!MilesTraitUtil.HasTrait(pawn, traitDef))
 					continue;
 
 				ChainShotExtension candidate = traitDef.GetModExtension<ChainShotExtension>();
@@ -105,12 +84,8 @@ namespace MilesTraits
 			chainDepth++;
 			try
 			{
-				if (pawn.Spawned && pawn.Map != null)
-				{
-					MoteMaker.ThrowText(pawn.DrawPos, pawn.Map,
-						ext.messageKey.Translate().ToString(),
-						new UnityEngine.Color(ext.moteR, ext.moteG, ext.moteB), 2f);
-				}
+				MilesMote.ThrowTextKey(pawn, ext.messageKey,
+					new UnityEngine.Color(ext.moteR, ext.moteG, ext.moteB), 2f);
 
 				// Immediate extra fire action: no warmup, normal shot resolution.
 				verb.WarmupComplete();

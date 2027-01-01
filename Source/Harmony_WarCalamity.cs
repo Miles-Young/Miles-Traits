@@ -11,60 +11,15 @@ namespace MilesTraits
 		private const string TraitName = "Miles_S_WarCalamityDemon";
 		private const string HediffName = "Miles_WarCalamity";
 
-		private static TraitDef trait;
-		private static bool traitResolved;
-		private static HediffDef hediff;
-		private static bool hediffResolved;
+		internal static TraitDef Trait => MilesDefCache.Get<TraitDef>(TraitName);
 
-		internal static TraitDef Trait
-		{
-			get
-			{
-				if (!traitResolved)
-				{
-					trait = DefDatabase<TraitDef>.GetNamedSilentFail(TraitName);
-					traitResolved = true;
-				}
-				return trait;
-			}
-		}
-
-		internal static HediffDef Hediff
-		{
-			get
-			{
-				if (!hediffResolved)
-				{
-					hediff = DefDatabase<HediffDef>.GetNamedSilentFail(HediffName);
-					hediffResolved = true;
-				}
-				return hediff;
-			}
-		}
-	}
-
-	public class HediffCompProperties_WarCalamity : HediffCompProperties
-	{
-		public HediffCompProperties_WarCalamity()
-		{
-			compClass = typeof(HediffComp_WarCalamity);
-		}
+		internal static HediffDef Hediff => MilesDefCache.Get<HediffDef>(HediffName);
 	}
 
 	// Removes stale stacks if the owning trait is no longer present (e.g. removed by external tools).
-	public class HediffComp_WarCalamity : HediffComp
-	{
-		public override void CompPostTick(ref float severityAdjustment)
-		{
-			Pawn pawn = Pawn;
-			if (pawn == null || !pawn.IsHashIntervalTick(2500))
-				return;
-
-			TraitDef traitDef = MilesWarCalamityDefs.Trait;
-			if (traitDef == null || pawn.story == null || pawn.story.traits == null || pawn.story.traits.GetTrait(traitDef) == null)
-				pawn.health.RemoveHediff(parent);
-		}
-	}
+	// The cleanup itself is the shared HediffComp_TraitOwned; see Source/HediffComp_TraitOwned.cs.
+	// A temporarily suppressed trait keeps its stacks, so they are only dropped when the trait is
+	// really gone.
 
 	// RimWorld 1.7: RecordsUtility.Notify_PawnKilled(Pawn killed, Pawn killer) is invoked for kill records.
 	// Postfix grants one "War Calamity" stack (max 5) when a pawn with the trait personally kills a hostile target.
@@ -84,7 +39,7 @@ namespace MilesTraits
 					return;
 
 				TraitDef traitDef = MilesWarCalamityDefs.Trait;
-				if (traitDef == null || !killer.story.traits.HasTrait(traitDef))
+				if (!MilesTraitUtil.HasTrait(killer, traitDef))
 					return;
 
 				if (!killed.HostileTo(killer))
@@ -94,7 +49,7 @@ namespace MilesTraits
 				if (hediffDef == null || killer.health == null || killer.health.hediffSet == null)
 					return;
 
-				Hediff hediff = killer.health.hediffSet.GetFirstHediffOfDef(hediffDef);
+				Hediff hediff = killer.health.hediffSet.GetFirstHediffOfDef(hediffDef, false);
 				if (hediff == null)
 				{
 					hediff = killer.health.AddHediff(hediffDef);
@@ -109,12 +64,7 @@ namespace MilesTraits
 					hediff.Severity = Mathf.Min(MaxStacks, hediff.Severity + 1f);
 				}
 
-				if (killer.Spawned && killer.Map != null)
-				{
-					MoteMaker.ThrowText(killer.DrawPos, killer.Map,
-						"Miles_WarCalamity_Triggered".Translate().ToString(),
-						MoteColor, 2f);
-				}
+				MilesMote.ThrowTextKey(killer, "Miles_WarCalamity_Triggered", MoteColor, 2f);
 			}
 			catch (Exception ex)
 			{
@@ -139,7 +89,7 @@ namespace MilesTraits
 				if (hediffDef == null)
 					return;
 
-				Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
+				Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef, false);
 				if (hediff != null)
 					pawn.health.RemoveHediff(hediff);
 			}

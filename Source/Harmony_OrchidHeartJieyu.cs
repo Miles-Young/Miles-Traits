@@ -17,21 +17,7 @@ namespace MilesTraits
 	{
 		private const string TraitName = "Miles_S_OrchidHeart";
 
-		private static TraitDef trait;
-		private static bool traitResolved;
-
-		internal static TraitDef Trait
-		{
-			get
-			{
-				if (!traitResolved)
-				{
-					trait = DefDatabase<TraitDef>.GetNamedSilentFail(TraitName);
-					traitResolved = true;
-				}
-				return trait;
-			}
-		}
+		internal static TraitDef Trait => MilesDefCache.Get<TraitDef>(TraitName);
 	}
 
 	[HarmonyPatch(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.TryInteractWith))]
@@ -50,11 +36,11 @@ namespace MilesTraits
 				return;
 
 			Pawn initiator = ___pawn;
-			if (initiator == null || initiator.Dead || initiator.story == null || initiator.story.traits == null)
+			if (initiator == null || initiator.Dead)
 				return;
 
 			TraitDef traitDef = MilesOrchidHeartJieyuDefs.Trait;
-			if (traitDef == null || !initiator.story.traits.HasTrait(traitDef))
+			if (!MilesTraitUtil.HasTrait(initiator, traitDef))
 				return;
 
 			OrchidHeartJieyuExtension ext = traitDef.GetModExtension<OrchidHeartJieyuExtension>();
@@ -67,24 +53,7 @@ namespace MilesTraits
 			if (!Rand.Chance(ext.chance))
 				return;
 
-			ApplyOrRefresh(recipient, ext);
-		}
-
-		private static void ApplyOrRefresh(Pawn pawn, OrchidHeartJieyuExtension ext)
-		{
-			Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(ext.hediff);
-			if (existing == null)
-			{
-				existing = HediffMaker.MakeHediff(ext.hediff, pawn);
-				pawn.health.AddHediff(existing);
-			}
-
-			HediffComp_Disappears disappears = existing.TryGetComp<HediffComp_Disappears>();
-			if (disappears != null)
-			{
-				// Refresh remaining time to a full duration (1 day = 60000 ticks) without stacking stats.
-				disappears.ticksToDisappear = ext.durationTicks;
-			}
+			MilesHediffUtility.ApplyOrRefreshTimed(recipient, ext.hediff, ext.durationTicks);
 		}
 	}
 }

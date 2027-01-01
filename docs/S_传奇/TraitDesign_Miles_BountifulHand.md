@@ -90,7 +90,7 @@
 - **实现文件**：
   - C#：`Source/Harmony_BountifulHand.cs`，含：
     - `MilesTraits.BountifulHandExtension : Verse.DefModExtension`（字段 `public float chance = 0.13f;`、`public float bonusFraction = 0.5f;`）；
-    - 内部懒加载持有类 `MilesBountifulHandDefs`（首次访问时才 `DefDatabase<TraitDef>.GetNamedSilentFail("Miles_S_BountifulHand")` 并缓存，不在构造函数/静态初始化器查 `DefDatabase`）；
+    - Def 解析统一走 `MilesDefCache`（`Source/MilesUtility.cs`）：首次访问时才 `DefDatabase<TraitDef>.GetNamedSilentFail("Miles_S_BountifulHand")` 并缓存，不在构造函数/静态初始化器查 `DefDatabase`）；
     - `[HarmonyPatch(typeof(QuestManager), nameof(QuestManager.Notify_PlantHarvested))]` 类 `Patch_BountifulHand`（`Postfix(Pawn __0, Thing __1)`，位置注入不依赖参数名）。
   - Harmony 启动：由项目既有 `Source/Harmony_LeaderDeathMourning.cs` 中 `[StaticConstructorOnStartup]` 的 `new Harmony("Miles.Traits").PatchAll(Assembly.GetExecutingAssembly())` 自动扫描注册，无需修改启动文件。
 - **为什么不用其他挂载点（1.7 IL 对比结论）**：

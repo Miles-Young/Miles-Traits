@@ -16,7 +16,9 @@
 		<makesAlert>false</makesAlert>
 		<scenarioCanAdd>false</scenarioCanAdd>
 		<comps>
-			<li Class="MilesTraits.HediffCompProperties_WarCalamity" />
+			<li Class="MilesTraits.HediffCompProperties_TraitOwned">
+				<trait>Miles_S_WarCalamityDemon</trait>
+			</li>
 		</comps>
 		<stages>
 			<li>

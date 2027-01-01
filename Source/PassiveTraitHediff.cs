@@ -26,7 +26,7 @@ namespace MilesTraits
 				return;
 
 			cachedPairs = new List<KeyValuePair<TraitDef, HediffDef>>();
-			List<TraitDef> defs = DefDatabase<TraitDef>.AllDefsListForReading;
+			List<TraitDef> defs = MilesDefCache.GetTraitsWithExtension<PassiveTraitHediffExtension>();
 			for (int i = 0; i < defs.Count; i++)
 			{
 				TraitDef def = defs[i];
@@ -53,7 +53,7 @@ namespace MilesTraits
 
 		private static void SyncPair(Pawn pawn, TraitDef traitDef, HediffDef hediffDef)
 		{
-			if (pawn.story.traits.HasTrait(traitDef))
+			if (MilesTraitUtil.HasTrait(pawn, traitDef))
 			{
 				if (pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef) == null)
 					pawn.health.AddHediff(hediffDef);

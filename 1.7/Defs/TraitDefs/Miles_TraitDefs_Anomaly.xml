@@ -36,5 +36,14 @@
 				</abilities>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 名称颜色动画：脉动（pulse），周期 3 秒、幅度 35%，以标签自带的 #FF4D4D 为基准；时钟=game 表示暂停时静止 -->
+			<li Class="MilesTraits.TraitLabelColorExtension">
+				<mode>pulse</mode>
+				<clock>game</clock>
+				<period>3</period>
+				<amplitude>0.35</amplitude>
+			</li>
+		</modExtensions>
 	</TraitDef>
 </Defs>

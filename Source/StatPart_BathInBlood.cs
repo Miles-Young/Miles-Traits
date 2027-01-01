@@ -12,44 +12,13 @@ namespace MilesTraits
 
 		public float factorPerInjury = 0.05f;
 
-		private static TraitDef bloodFightTrait;
-		private static bool bloodFightTraitResolved;
-
 		// Resolve Def reference lazily, only after Def loading has completed.
-		private static TraitDef BloodFightTrait
-		{
-			get
-			{
-				if (!bloodFightTraitResolved)
-				{
-					bloodFightTrait = DefDatabase<TraitDef>.GetNamedSilentFail(BloodFightTraitDefName);
-					bloodFightTraitResolved = true;
-				}
-				return bloodFightTrait;
-			}
-		}
+		private static TraitDef BloodFightTrait => MilesDefCache.Get<TraitDef>(BloodFightTraitDefName);
 
 		private static bool ActiveFor(Pawn pawn)
 		{
-			if (pawn == null || pawn.health == null || pawn.story == null || pawn.story.traits == null)
-				return false;
-
-			TraitDef traitDef = BloodFightTrait;
-			if (traitDef == null)
-				return false;
-
 			// Match native StatWorker behavior: suppressed traits do not contribute stat modifiers.
-			var traits = pawn.story.traits.allTraits;
-			if (traits == null)
-				return false;
-
-			for (int i = 0; i < traits.Count; i++)
-			{
-				Trait t = traits[i];
-				if (t != null && t.def == traitDef && !t.Suppressed)
-					return true;
-			}
-			return false;
+			return MilesTraitUtil.HasTrait(pawn, BloodFightTrait);
 		}
 
 		// Count unhealed physical wounds (Hediff_Injury instances not yet turned into permanent scars).

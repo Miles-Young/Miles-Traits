@@ -76,7 +76,7 @@
 
 ### 4.2 设计文档目录
 
-- `docs/` 根目录保留总索引类文档：`TraitStatistics.md`（特性统计总表）、`TraitTiers.md`（本文档）、`Performance.md`（运行期性能与代码审计：各补丁的调用频率、已做的优化、新增特性时的约定）。
+- `docs/` 根目录保留总索引类文档：`TraitStatistics.md`（特性统计总表）、`TraitTiers.md`（本文档）、`Performance.md`（运行期性能与代码审计：各补丁的调用频率、已做的优化、新增特性时的约定）、`AbilityImplementation.md`（特殊能力实现手段分类总览与统一写法，新增能力时先查此表选型）。
 - 各特性的设计文档 `TraitDesign_*.md` 按档位放入子目录（文件名保留原命名，正文中的 `defName` 与 XML 文件路径已同步为当前值）。
 
 | 档位目录 | 对应档位合并 XML | 包含的设计文档 |

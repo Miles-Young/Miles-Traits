@@ -10,21 +10,7 @@ namespace MilesTraits
 	{
 		private const string DoctorTraitName = "Miles_EX_MiracleDoctor";
 
-		private static TraitDef doctorTrait;
-		private static bool doctorTraitResolved;
-
-		internal static TraitDef DoctorTrait
-		{
-			get
-			{
-				if (!doctorTraitResolved)
-				{
-					doctorTrait = DefDatabase<TraitDef>.GetNamedSilentFail(DoctorTraitName);
-					doctorTraitResolved = true;
-				}
-				return doctorTrait;
-			}
-		}
+		internal static TraitDef DoctorTrait => MilesDefCache.Get<TraitDef>(DoctorTraitName);
 	}
 
 	[HarmonyPatch(typeof(TendUtility), nameof(TendUtility.DoTend),
@@ -38,9 +24,7 @@ namespace MilesTraits
 		private static void Prefix(Pawn doctor, Pawn patient, Medicine medicine, ref object __state)
 		{
 			TraitDef trait = MilesMiracleDoctorDefs.DoctorTrait;
-			if (trait == null || doctor == null || doctor.story == null || doctor.story.traits == null)
-				return;
-			if (!doctor.story.traits.HasTrait(trait))
+			if (!MilesTraitUtil.HasTrait(doctor, trait))
 				return;
 			if (patient == null || patient.health == null || patient.health.hediffSet == null)
 				return;
@@ -85,9 +69,7 @@ namespace MilesTraits
 					continue;
 
 				injury.Heal(severity);
-				if (patient.Spawned && patient.Map != null)
-					MoteMaker.ThrowText(patient.DrawPos, patient.Map,
-						"Miles_MiracleDoctor_CureMote".Translate().ToString(), 2f);
+				MilesMote.ThrowTextKey(patient, "Miles_MiracleDoctor_CureMote", UnityEngine.Color.white, 2f);
 			}
 		}
 	}
