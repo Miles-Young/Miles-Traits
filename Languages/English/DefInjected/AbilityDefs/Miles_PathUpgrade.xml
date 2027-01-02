@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<LanguageData>
-	<Miles_PathUpgrade.label>path advance</Miles_PathUpgrade.label>
-	<Miles_PathUpgrade.description>Advance the character's current Path trait to its next rank, automatically removing any other held ranks of the same chain. Click the button to preview stat changes before and after advancing and confirm.</Miles_PathUpgrade.description>
-</LanguageData>

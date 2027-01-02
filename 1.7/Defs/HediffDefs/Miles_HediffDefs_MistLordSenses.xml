@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 朦胧面雾：迷雾之主带来的感知扭曲（由 Miles_Anomaly_MistLord 特性自动挂载/移除；常驻显示在健康面板「病症 - 全身」中） -->
+	<!-- PawnCapacity（意识/听觉/视觉）无法由 TraitDef 直接改写，只能通过隐藏 Hediff 的 stages.capMods 生效 -->
+	<HediffDef>
+		<defName>Miles_MistLordSenses</defName>
+		<label>朦胧面雾</label>
+		<description>异象扭曲了感知：意识 +70%、听觉能力 +47%，视觉能力 -100%。</description>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>1</maxSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<makesAlert>false</makesAlert>
+		<priceImpact>false</priceImpact>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<forceRemoveOnResurrection>false</forceRemoveOnResurrection>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.70</offset>
+					</li>
+					<li>
+						<capacity>Hearing</capacity>
+						<offset>0.47</offset>
+					</li>
+					<li>
+						<capacity>Sight</capacity>
+						<offset>-1.0</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 非人体魄：厄兆胃口带来的异象体魄加成（由 Miles_Anomaly_HarbingerAppetite 特性自动挂载/移除；常驻显示在健康面板「病症 - 全身」中） -->
+	<!-- 非人循环：厄兆胃口带来的异象体魄加成（由 Miles_Anomaly_HarbingerAppetite 特性自动挂载/移除；常驻显示在健康面板「病症 - 全身」中） -->
 	<!-- PawnCapacity（血液循环 / 消化能力）无法由 TraitDef 直接改写，只能通过隐藏 Hediff 的 stages.capMods 生效 -->
 	<HediffDef>
 		<defName>Miles_HarbingerFeralBody</defName>
-		<label>非人体魄</label>
-		<description>异象饥渴改造出的躯体：血液循环 +37%、消化能力 +27%。</description>
+		<label>非人循环</label>
+		<description>异象改造出的躯体：血液循环 +37%、消化能力 +27%。</description>
 		<initialSeverity>1</initialSeverity>
 		<minSeverity>0</minSeverity>
 		<maxSeverity>1</maxSeverity>

@@ -54,27 +54,21 @@
 				<period>3</period>
 				<amplitude>0.35</amplitude>
 			</li>
-			<!-- 非人体魄：PawnCapacity（血液循环 / 消化能力）加成，由隐藏 Hediff 的 capMods 提供 -->
+			<!-- 非人循环：PawnCapacity（血液循环 / 消化能力）加成，由隐藏 Hediff 的 capMods 提供 -->
 			<li Class="MilesTraits.PassiveTraitHediffExtension">
 				<hediff>Miles_HarbingerFeralBody</hediff>
 			</li>
 		</modExtensions>
 	</TraitDef>
 
-	<!-- 迷雾之主：异象风味特性，行动敏捷但社交影响力更低；对灰帷与死灵尘免疫，可主动唤起死灵迷雾 -->
+	<!-- 迷雾之主：异象风味特性，感知被异象扭曲；对灰帷与死灵尘免疫，可主动唤起死灵迷雾 -->
 	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>Miles_Anomaly_MistLord</defName>
 		<commonality>0</commonality>
 		<degreeDatas>
 			<li>
 				<label>&lt;color=#DC143C&gt;迷雾之主&lt;/color&gt;</label>
-				<description>{PAWN_nameDef}行走于迷雾之间，如渊薮之主。{PAWN_pronoun}的步伐比常人更快，却也更难与他人建立联结；灰雾与死灵尘对{PAWN_objective}而言不过是寻常天气。\n\n&lt;color=#00FF00&gt; - 不受灰帷（gray pall）造成的负面心情影响\n - 不受死灵尘（deadlife dust）造成的负面心情影响\n - 主动技能“唤起迷雾”：在自身周围释放半径5格的死灵尘&lt;/color&gt;\n\n&lt;color=#FF7070&gt; - 社交影响力 -25%&lt;/color&gt;</description>
-				<statOffsets>
-					<MoveSpeed>0.5</MoveSpeed>
-				</statOffsets>
-				<statFactors>
-					<SocialImpact>0.75</SocialImpact>
-				</statFactors>
+				<description>{PAWN_nameDef}行走于迷雾之间，如渊薮之主。\n\n&lt;color=#DC143C&gt;【唤起迷雾】\n在自身周围释放半径5格的死灵尘\n    意识 +70%\n    听觉能力 +47%\n    视觉能力 -100%&lt;/color&gt;</description>
 				<abilities>
 					<li>Miles_SummonMist</li>
 				</abilities>
@@ -94,7 +88,10 @@
 				<period>3</period>
 				<amplitude>0.35</amplitude>
 			</li>
+			<!-- 朦胧面雾：PawnCapacity（意识/听觉/视觉）加成，由隐藏 Hediff 的 capMods 提供 -->
+			<li Class="MilesTraits.PassiveTraitHediffExtension">
+				<hediff>Miles_MistLordSenses</hediff>
+			</li>
 		</modExtensions>
 	</TraitDef>
 </Defs>
-
