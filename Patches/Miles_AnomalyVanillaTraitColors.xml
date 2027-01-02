@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 给原版 Anomaly DLC 的 6 个特性名称添加颜色（与模组异象特性一致的 #DC143C 脉动）；仅在 Anomaly 启用时生效，不改动其他内容 -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Anomaly</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<!-- PerfectMemory / 博闻强识 -->
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/TraitDef[defName="PerfectMemory"]/degreeDatas/li/label</xpath>
+					<value>
+						<label>&lt;color=#DC143C&gt;perfect memory&lt;/color&gt;</label>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/TraitDef[defName="PerfectMemory"]/modExtensions</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>/Defs/TraitDef[defName="PerfectMemory"]</xpath>
+						<value>
+							<modExtensions />
+						</value>
+					</nomatch>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/TraitDef[defName="PerfectMemory"]/modExtensions</xpath>
+					<value>
+						<li Class="MilesTraits.TraitLabelColorExtension">
+							<mode>pulse</mode>
+							<clock>game</clock>
+							<period>3</period>
+							<amplitude>0.35</amplitude>
+						</li>
+					</value>
+				</li>
+
+				<!-- Occultist / 神秘学者 -->
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/TraitDef[defName="Occultist"]/degreeDatas/li/label</xpath>
+					<value>
+						<label>&lt;color=#DC143C&gt;occultist&lt;/color&gt;</label>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/TraitDef[defName="Occultist"]/modExtensions</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>/Defs/TraitDef[defName="Occultist"]</xpath>
+						<value>
+							<modExtensions />
+						</value>
+					</nomatch>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/TraitDef[defName="Occultist"]/modExtensions</xpath>
+					<value>
+						<li Class="MilesTraits.TraitLabelColorExtension">
+							<mode>pulse</mode>
+							<clock>game</clock>
+							<period>3</period>
+							<amplitude>0.35</amplitude>
+						</li>
+					</value>
+				</li>
+
+				<!-- Joyous / 开心果 -->
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/TraitDef[defName="Joyous"]/degreeDatas/li/label</xpath>
+					<value>
+						<label>&lt;color=#DC143C&gt;joyous&lt;/color&gt;</label>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/TraitDef[defName="Joyous"]/modExtensions</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>/Defs/TraitDef[defName="Joyous"]</xpath>
+						<value>
+							<modExtensions />
+						</value>
+					</nomatch>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/TraitDef[defName="Joyous"]/modExtensions</xpath>
+					<value>
+						<li Class="MilesTraits.TraitLabelColorExtension">
+							<mode>pulse</mode>
+							<clock>game</clock>
+							<period>3</period>
+							<amplitude>0.35</amplitude>
+						</li>
+					</value>
+				</li>
+
+				<!-- BodyMastery / 极致体能 -->
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/TraitDef[defName="BodyMastery"]/degreeDatas/li/label</xpath>
+					<value>
+						<label>&lt;color=#DC143C&gt;body mastery&lt;/color&gt;</label>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/TraitDef[defName="BodyMastery"]/modExtensions</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>/Defs/TraitDef[defName="BodyMastery"]</xpath>
+						<value>
+							<modExtensions />
+						</value>
+					</nomatch>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/TraitDef[defName="BodyMastery"]/modExtensions</xpath>
+					<value>
+						<li Class="MilesTraits.TraitLabelColorExtension">
+							<mode>pulse</mode>
+							<clock>game</clock>
+							<period>3</period>
+							<amplitude>0.35</amplitude>
+						</li>
+					</value>
+				</li>
+
+				<!-- Disturbing / 怪诞不经 -->
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/TraitDef[defName="Disturbing"]/degreeDatas/li/label</xpath>
+					<value>
+						<label>&lt;color=#DC143C&gt;disturbing&lt;/color&gt;</label>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/TraitDef[defName="Disturbing"]/modExtensions</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>/Defs/TraitDef[defName="Disturbing"]</xpath>
+						<value>
+							<modExtensions />
+						</value>
+					</nomatch>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/TraitDef[defName="Disturbing"]/modExtensions</xpath>
+					<value>
+						<li Class="MilesTraits.TraitLabelColorExtension">
+							<mode>pulse</mode>
+							<clock>game</clock>
+							<period>3</period>
+							<amplitude>0.35</amplitude>
+						</li>
+					</value>
+				</li>
+
+				<!-- VoidFascination / 痴迷虚空 -->
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/TraitDef[defName="VoidFascination"]/degreeDatas/li/label</xpath>
+					<value>
+						<label>&lt;color=#DC143C&gt;void fascination&lt;/color&gt;</label>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/TraitDef[defName="VoidFascination"]/modExtensions</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>/Defs/TraitDef[defName="VoidFascination"]</xpath>
+						<value>
+							<modExtensions />
+						</value>
+					</nomatch>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/TraitDef[defName="VoidFascination"]/modExtensions</xpath>
+					<value>
+						<li Class="MilesTraits.TraitLabelColorExtension">
+							<mode>pulse</mode>
+							<clock>game</clock>
+							<period>3</period>
+							<amplitude>0.35</amplitude>
+						</li>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

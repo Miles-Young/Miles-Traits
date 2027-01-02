@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <!-- 给原版 Anomaly 特性名称添加颜色（仅 label，不改其他内容） -->
+  <PerfectMemory.degreeDatas.0.label>&lt;color=#DC143C&gt;perfect memory&lt;/color&gt;</PerfectMemory.degreeDatas.0.label>
+  <Occultist.degreeDatas.0.label>&lt;color=#DC143C&gt;occultist&lt;/color&gt;</Occultist.degreeDatas.0.label>
+  <Joyous.degreeDatas.0.label>&lt;color=#DC143C&gt;joyous&lt;/color&gt;</Joyous.degreeDatas.0.label>
+  <BodyMastery.degreeDatas.0.label>&lt;color=#DC143C&gt;body mastery&lt;/color&gt;</BodyMastery.degreeDatas.0.label>
+  <Disturbing.degreeDatas.0.label>&lt;color=#DC143C&gt;disturbing&lt;/color&gt;</Disturbing.degreeDatas.0.label>
+  <VoidFascination.degreeDatas.0.label>&lt;color=#DC143C&gt;void fascination&lt;/color&gt;</VoidFascination.degreeDatas.0.label>
+</LanguageData>
